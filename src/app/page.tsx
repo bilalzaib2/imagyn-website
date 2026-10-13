@@ -42,6 +42,11 @@ const CAPABILITIES = [
     description: "Auto publish trustworthy reviews and hold the rest for a quick manual look.",
   },
   {
+    title: "Video reviews carousel",
+    description:
+      "A swipeable row of real customer video, vertical first and tap to play. Included in Pro.",
+  },
+  {
     title: "Beautiful widgets",
     description: "Review lists, rating badges and star summaries that match your storefront, pixel for pixel.",
   },

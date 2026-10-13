@@ -66,11 +66,16 @@ export default function WidgetsPage() {
 
       <section className="border-t border-border py-[var(--section-y)]">
         <Container>
-          <SectionHeading eyebrow="Five widgets" title="Reviews, wherever a customer is looking." align="left" />
+          <SectionHeading eyebrow="Six widgets" title="Reviews, wherever a customer is looking." align="left" />
           <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {WIDGET_SURFACES.map((widget, index) => (
               <Reveal key={widget.slug} delayMs={index * 80}>
-                <LinkCard href={`/widgets/${widget.slug}`} title={widget.name} description={widget.summary} />
+                <LinkCard
+                  href={`/widgets/${widget.slug}`}
+                  title={widget.name}
+                  description={widget.summary}
+                  badge={widget.plan === "pro" ? "Pro" : undefined}
+                />
               </Reveal>
             ))}
           </div>

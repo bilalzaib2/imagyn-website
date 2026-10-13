@@ -10,6 +10,10 @@ export interface WidgetSurface {
   description: string;
   placement: string;
   capabilities: string[];
+  /** Omitted for the widgets included on every plan. "pro" renders the plan label on the
+   *  hub, the detail page and the pricing table — set it only when the app genuinely gates
+   *  the widget server-side, so the marketing claim and the entitlement can't drift apart. */
+  plan?: "pro";
 }
 
 export const WIDGET_SURFACES: WidgetSurface[] = [
@@ -64,6 +68,21 @@ export const WIDGET_SURFACES: WidgetSurface[] = [
       "Pulls approved reviews from across your entire catalog",
       "Scrollable card layout, styled through Brand Studio",
       "Choose which fields show: rating, photo, reviewer name and more",
+    ],
+  },
+  {
+    slug: "video-reviews-carousel",
+    name: "Video Reviews Carousel",
+    summary: "A swipeable row of real customer video reviews, vertical first and tap to play.",
+    description:
+      "Customer video, shown the way people already watch it: a horizontal row of vertical clips a shopper can swipe through and tap to play. Each card pairs the video with that customer's rating, their words and the product they actually bought, so a shopper sees the product in use and the context around it in one place. Nothing autoplays, and only one clip plays at a time.",
+    placement: "Typically the homepage, or any page section that accepts an app block.",
+    plan: "pro",
+    capabilities: [
+      "Only approved reviews that genuinely have a video",
+      "Vertical first cards, tap to play, one at a time",
+      "Rating, review text, verified badge and product link on every card",
+      "Light or dark, with every other style choice from Brand Studio",
     ],
   },
   {

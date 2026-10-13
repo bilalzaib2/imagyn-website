@@ -48,11 +48,24 @@ export default async function WidgetSurfacePage({ params }: { params: Promise<{ 
       />
       <section className="pt-24 pb-16 md:pt-32 md:pb-20">
         <Container>
-          <Eyebrow>Widgets</Eyebrow>
+          <Eyebrow>{widget.plan === "pro" ? "Widgets · Included in Pro" : "Widgets"}</Eyebrow>
           <h1 className="mt-4 text-hero font-semibold leading-[1.08] tracking-[-0.035em] text-foreground">
             {widget.name}.
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{widget.description}</p>
+          {widget.plan === "pro" ? (
+            <p className="mt-4 text-[15px] text-muted-foreground">
+              This widget is included in Pro. Everything else on the{" "}
+              <Link href="/widgets" className="underline underline-offset-4 hover:text-foreground">
+                widgets list
+              </Link>{" "}
+              works on the free plan — see{" "}
+              <Link href="/pricing" className="underline underline-offset-4 hover:text-foreground">
+                pricing
+              </Link>
+              .
+            </p>
+          ) : null}
           <div className="mt-6 flex flex-wrap gap-4">
             <Button href={siteConfig.appStoreUrl} size="lg">
               Get Started

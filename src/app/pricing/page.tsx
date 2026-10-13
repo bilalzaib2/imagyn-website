@@ -65,6 +65,7 @@ const PLANS: {
     tagline: "For stores that want AI, deeper automation, and full brand control.",
     features: [
       { label: "Everything in Free" },
+      { label: "Video Reviews Carousel" },
       { label: "AI review summaries" },
       { label: "Automatic email reminders (3 & 7 days)" },
       { label: "Multiple email templates & reminder emails" },
@@ -108,6 +109,11 @@ const COMPARISON: ComparisonCategory[] = [
     name: "Display and brand",
     rows: [
       { label: "Review widgets and rating badges", free: true, pro: true },
+      // Collecting video reviews is free on every plan; the dedicated carousel that displays
+      // them is the Pro surface. Both halves are stated so the row can't read as "video
+      // reviews are paid".
+      { label: "Photo and video reviews", free: true, pro: true },
+      { label: "Video Reviews Carousel widget", free: false, pro: true },
       { label: "Multiple widget themes", free: false, pro: true },
       { label: "Brand Studio and custom branding", free: false, pro: true },
     ],
