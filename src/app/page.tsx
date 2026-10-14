@@ -346,7 +346,7 @@ export default async function Home() {
               </div>
               <p className="text-[15px] leading-relaxed text-muted-foreground">
                 Everything in Free, plus AI review summaries, automatic reminder emails and
-                full Brand Studio customization. 14-day free trial.
+                full Brand Studio customization. 7-day free trial.
               </p>
               <Button href={siteConfig.appStoreUrl} size="md" className="mt-auto w-fit">
                 Start Pro

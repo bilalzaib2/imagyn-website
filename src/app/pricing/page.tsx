@@ -61,7 +61,7 @@ const PLANS: {
     id: "growth",
     name: "Pro",
     price: "$9.99",
-    trial: "14-day free trial",
+    trial: "7-day free trial",
     tagline: "For stores that want AI, deeper automation, and full brand control.",
     features: [
       { label: "Everything in Free" },
@@ -153,7 +153,7 @@ const COMPARISON: ComparisonCategory[] = [
 const FAQS = [
   {
     q: "Do I need a credit card to start?",
-    a: "No. The Free plan has no time limit and no card required. Pro includes a 14-day free trial before you're charged.",
+    a: "No. The Free plan has no time limit and no card required. Pro includes a 7-day free trial before you're charged.",
   },
   {
     q: "Can I change plans later?",

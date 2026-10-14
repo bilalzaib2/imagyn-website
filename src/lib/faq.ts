@@ -20,7 +20,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   },
   {
     q: "Is Imagyn Reviews free?",
-    a: "Yes. The Free plan includes unlimited reviews and review requests, photo and video reviews, review widgets, moderation, unlimited CSV imports, and a Verified Buyer badge, with no time limit and no credit card required. Pro is $9.99/month with a 14-day free trial and adds AI review summaries, automatic reminder emails, and Brand Studio.",
+    a: "Yes. The Free plan includes unlimited reviews and review requests, photo and video reviews, review widgets, moderation, unlimited CSV imports, and a Verified Buyer badge, with no time limit and no credit card required. Pro is $9.99/month with a 7-day free trial and adds AI review summaries, automatic reminder emails, and Brand Studio.",
   },
   {
     q: "Does Imagyn Reviews support photo and video reviews?",

@@ -32,7 +32,7 @@ export const COMPARISONS: Comparison[] = [
     rows: [
       {
         label: "Pricing",
-        imagyn: "Free (unlimited reviews) or Pro at $9.99/mo with a 14-day trial",
+        imagyn: "Free (unlimited reviews) or Pro at $9.99/mo with a 7-day trial",
         competitor: "Free plan, plus a single flat-rate Awesome plan publicly reported around $15/mo regardless of order volume",
       },
       {
@@ -80,7 +80,7 @@ export const COMPARISONS: Comparison[] = [
     rows: [
       {
         label: "Pricing",
-        imagyn: "Free (unlimited reviews) or Pro at $9.99/mo with a 14-day trial",
+        imagyn: "Free (unlimited reviews) or Pro at $9.99/mo with a 7-day trial",
         competitor: "No free plan; three tiers publicly listed at $14.99/mo, $49.99/mo and $299.99/mo",
       },
       {
@@ -128,7 +128,7 @@ export const COMPARISONS: Comparison[] = [
     rows: [
       {
         label: "Pricing",
-        imagyn: "Free (unlimited reviews) or Pro at $9.99/mo with a 14-day trial",
+        imagyn: "Free (unlimited reviews) or Pro at $9.99/mo with a 7-day trial",
         competitor: "No free plan reported currently; entry Reviews tier publicly reported around $23/mo for stores up to 200 orders/month, scaling with volume",
       },
       {

@@ -26,7 +26,7 @@ and video reviews) without a separate dashboard, an iframe embed, or a data expo
 - Free: unlimited reviews and review requests, photo and video reviews, review widgets and
   rating badges, moderation and merchant replies, unlimited CSV imports, Verified Buyer badge,
   core analytics, SEO structured data. No time limit, no credit card required.
-- Pro: $9.99/month with a 14-day free trial. Everything in Free, plus AI review summaries,
+- Pro: $9.99/month with a 7-day free trial. Everything in Free, plus AI review summaries,
   automatic email reminders, multiple email templates, custom branding, multiple widget
   themes, Brand Studio, and priority support.
 - Full pricing detail: ${url}/pricing
