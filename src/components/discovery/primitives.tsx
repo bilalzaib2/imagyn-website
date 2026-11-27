@@ -60,7 +60,7 @@ function CheckIcon({ size = 11 }: { size?: number }) {
 export function VerifiedBadge({ compact = false }: { compact?: boolean }) {
   return (
     <span
-      className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold tracking-[-0.01em] text-lime"
+      className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold tracking-[-0.01em] text-brand"
       title="Imagyn verified this review against a real order"
     >
       <CheckIcon />
@@ -120,7 +120,7 @@ export function RatingBars({
             <span className="w-3 text-right text-[11px] tabular-nums text-muted-foreground">{star}</span>
             <span className="h-[5px] overflow-hidden rounded-full bg-border">
               <span
-                className="block h-full rounded-full bg-lime transition-[width] duration-500 motion-reduce:transition-none"
+                className="block h-full rounded-full bg-brand transition-[width] duration-500 motion-reduce:transition-none"
                 style={{ width: total > 0 ? `${Math.round((count / max) * 100)}%` : "0%" }}
               />
             </span>

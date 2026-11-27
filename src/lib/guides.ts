@@ -72,7 +72,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Trust and Certification, separately",
         body: [
-          "Trust and Certification is a different, store level signal: four independent checks (transparent review practices, secure payment methods, a transparent shipping and refund policy, and verified store history), calculated from your store's own real data on their own schedule.",
+          "Trust and Certification is a different, store level signal: four independent checks (transparent review practices, payment and checkout availability, a transparent shipping and refund policy, and verified store history), calculated from your store's own real data on their own schedule.",
           "A store's certification status has no effect on whether an individual review shows a Verified Buyer badge, and the reverse is also true. The two systems are deliberately separate.",
         ],
       },

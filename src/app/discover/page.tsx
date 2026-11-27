@@ -43,11 +43,11 @@ export default async function HomePage() {
   const featured = [...reviews].sort((a, b) => b.media.length - a.media.length).slice(0, 6);
 
   return (
-    <main>
+    <div>
       <section className="border-b border-border">
         <Container className="py-[var(--section-y-tight)]">
           <div className="mx-auto max-w-[760px] text-center">
-            <h1 className="text-hero font-semibold leading-[1.04] tracking-[-0.045em]">
+            <h1 className="text-hero font-medium leading-[1.04] tracking-[-0.045em]">
               Explore real customer experiences
             </h1>
             <p className="mx-auto mt-4 max-w-[52ch] text-[16px] leading-relaxed text-muted-foreground">
@@ -123,7 +123,7 @@ export default async function HomePage() {
           and it states the count plainly rather than implying every review carries it. */}
       <section className="border-y border-border bg-surface">
         <Container className="py-12 md:py-16">
-          <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
             <div>
               <h2 className="text-[20px] font-semibold tracking-[-0.025em]">What &ldquo;verified&rdquo; means here</h2>
               <p className="mt-3 max-w-[50ch] text-[14px] leading-relaxed text-muted-foreground">
@@ -136,7 +136,7 @@ export default async function HomePage() {
                 {stats && stats.verifiedReviews > 0 ? (
                   <Link
                     href="/reviews?verified=true"
-                    className="text-[13px] font-medium underline underline-offset-4 transition-colors hover:text-lime"
+                    className="text-[13px] font-medium underline underline-offset-4 transition-colors hover:text-brand"
                   >
                     See verified reviews
                   </Link>
@@ -164,7 +164,7 @@ export default async function HomePage() {
 
       <Container className="py-[var(--section-y-tight)]">
         <div className="mx-auto max-w-[640px] text-center">
-          <h2 className="text-section font-semibold leading-[1.1] tracking-[-0.035em]">
+          <h2 className="text-section font-medium leading-[1.1] tracking-[-0.035em]">
             Collect reviews like these for your store
           </h2>
           <p className="mx-auto mt-4 max-w-[48ch] text-[15px] leading-relaxed text-muted-foreground">
@@ -181,6 +181,6 @@ export default async function HomePage() {
           </div>
         </div>
       </Container>
-    </main>
+    </div>
   );
 }

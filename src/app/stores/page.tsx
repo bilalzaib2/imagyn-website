@@ -23,9 +23,9 @@ export default async function StoresPage() {
   const stores = data?.stores ?? [];
 
   return (
-    <Container as="main" className="py-8 md:py-12">
+    <Container as="div" className="py-8 md:py-12">
       <header className="mb-6 max-w-[62ch]">
-        <h1 className="text-hero font-semibold leading-[1.05] tracking-[-0.04em]">Stores and their reputations</h1>
+        <h1 className="text-hero font-medium leading-[1.05] tracking-[-0.04em]">Stores and their reputations</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
           {stores.length > 0
             ? `${formatCount(stores.length)} ${plural(stores.length, "store", "stores")} with published customer reviews. Ratings are calculated from every approved review, not a selected few.`

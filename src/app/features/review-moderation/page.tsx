@@ -1,154 +1,105 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container } from "@/components/Container";
-import { Eyebrow } from "@/components/Section";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
-import { JsonLd } from "@/components/JsonLd";
-import { ModerationFlow } from "@/components/visuals/ModerationFlow";
-import { pageMetadata, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
+import { ManageDemo } from "@/components/home/Lifecycle";
+import { DemoNote } from "@/components/home/parts";
+import { Block, CloseCta, LinkIndex, PageHero, Questions, Rows, Stage } from "@/components/page/kit";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Review Moderation",
+  title: "Review moderation for Shopify",
   description:
-    "Rule-based review moderation for Shopify: auto-publish trustworthy reviews, hold the rest for a quick look, and reply publicly, all included on the Free plan.",
+    "Auto-publish reviews that meet your minimum rating, require verified buyers, and hold anything with a link, profanity or a banned word. Every hide records a reason. Included on the Free plan.",
   path: "/features/review-moderation",
 });
 
-const RULES = [
-  "Auto-publish reviews at or above a minimum star rating you set.",
-  "Optionally require the reviewer to be a verified buyer before a review can auto-publish.",
-  "Always hold reviews that contain a link, profanity, or a banned word or phrase you define.",
-  "Get an email notification whenever a review is held for your review.",
+// Each rule is a field of ModerationSettings in the app's app/services/moderationRules.server.ts:
+// minRating, requireVerified, holdLinks, holdProfanity, bannedWords, notifyOnHold. Hide reasons
+// and archive are documented in docs/JUDGEME_GAP_MATRIX.md §6. AI reply drafts are Pro
+// (aiReplyDraft.server.ts asserts canUseAI).
+
+const QUESTIONS = [
+  { q: "Is moderation on the Free plan?", a: "Yes. Moderation rules, the review queue, replies, hiding and archiving are on every plan. AI reply drafts are part of Pro." },
+  {
+    q: "Do I have to approve every review by hand?",
+    a: "No. A review that meets your minimum rating and passes your link, profanity and banned-word checks publishes on its own. Only what does not clear the bar waits in the queue.",
+  },
+  {
+    q: "Why does hiding a review ask for a reason?",
+    a: "So the record of what was hidden, and why, stays honest and consistent. Reasons come from a fixed list, a hidden review keeps its reason until it is restored, and restoring clears it.",
+  },
+  {
+    q: "What is the difference between hiding and archiving?",
+    a: "Hiding is a moderation decision: the review leaves the storefront and counts as rejected. Archiving files a review out of the working queue without changing its status. Both are reversible, one at a time or in bulk.",
+  },
+  {
+    q: "Can I be told when a review is held?",
+    a: "Yes. Turn on held-review notifications and an email goes to the address you choose whenever a review waits for you.",
+  },
 ];
 
-const FAQS = [
-  {
-    q: "Is moderation included on the Free plan?",
-    a: "Yes. Moderation rules and merchant replies are included on every plan, including Free.",
-  },
-  {
-    q: "Do I have to review every single review by hand?",
-    a: "No. Reviews that clear your own rules auto-publish; only what doesn't clear the bar lands in one queue for a quick manual decision.",
-  },
-  {
-    q: "Can I reply to a review publicly?",
-    a: "Yes, from the same moderation queue screen, without switching to a different part of the app.",
-  },
-];
-
-export default function ReviewModerationPage() {
+export default function ModerationPage() {
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Features", path: "/features" },
-          { name: "Review Moderation", path: "/features/review-moderation" },
-        ])}
-      />
-      <JsonLd data={faqJsonLd(FAQS)} />
-
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-        <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <Eyebrow>Review Moderation</Eyebrow>
-            <h1 className="text-hero font-semibold leading-[1.08] tracking-[-0.035em] text-foreground">
-              A moderation queue that respects your time.
-            </h1>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              Configure once, minimum rating, verified purchase requirement, banned words and
-              links, and let trustworthy reviews auto-publish while everything else waits for a
-              quick look. Included on every plan, including Free.
-            </p>
-            <div className="mt-2 flex flex-wrap gap-4">
-              <Button href={siteConfig.appStoreUrl} size="lg">
-                Get Started Free
-              </Button>
-              <Button href="/docs#moderation" variant="secondary" size="lg">
-                See setup docs
-              </Button>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Features", href: "/features" },
+          { name: "Moderation", href: "/features/review-moderation" },
+        ]}
+        label="Moderation · Every plan"
+        title="Publish the trustworthy. Look at the rest."
+        lede="Set your rules once. Reviews that clear them go live on their own; anything that does not waits in one queue, with the reason it was held written beside it."
+        secondary={{ label: "Moderation guide", href: "/docs" }}
+        aside={
+          <div>
+            <Stage>
+              <ManageDemo />
+            </Stage>
+            <div className="mt-3">
+              <DemoNote>Sample reviews and a sample reply draft.</DemoNote>
             </div>
           </div>
-          <Reveal>
-            <ModerationFlow />
-          </Reveal>
-        </Container>
-      </section>
+        }
+      />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="Moderation rules" title="Rules you set once, that keep working." align="left" />
-          <ul className="mt-10 flex max-w-2xl flex-col gap-4">
-            {RULES.map((rule) => (
-              <li key={rule} className="flex items-start gap-3 text-[15px] text-foreground">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                {rule}
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <Block index="01" label="Rules" title="Five checks, run on every review." lede="Applied the moment a review arrives, from your storefront, a request or an import.">
+        <Rows
+          columns={2}
+          items={[
+            { title: "Minimum rating", body: "Reviews at or above the star rating you choose can publish on their own." },
+            { title: "Verified buyers only", body: "Optionally let only reviews tied to a real order auto-publish." },
+            { title: "Links", body: "Hold any review containing a web address." },
+            { title: "Profanity", body: "Hold reviews with profanity for a human look." },
+            { title: "Banned words and phrases", body: "Your own list, for competitor names, product codes or anything else." },
+            { title: "Notification when held", body: "An email to the address you choose whenever a review waits." },
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <h2 className="text-subsection font-semibold leading-[1.15] tracking-[-0.035em] text-foreground">
-              One scannable queue for everything that needs a human decision.
-            </h2>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              Everything that doesn&apos;t clear your rules lands in a single queue, not scattered
-              across tabs. Reply publicly to any review right from the same screen.
-            </p>
-          </div>
-        </Container>
-      </section>
+      <Block index="02" label="The queue" title="One place for every decision." tone="surface">
+        <Rows
+          columns={3}
+          items={[
+            { title: "Counted tabs", body: "All, pending, approved, rejected and archived, each with a live count." },
+            { title: "Bulk actions", body: "Approve, hide with a reason, archive or restore many reviews at once." },
+            { title: "Reply in place", body: "Publish a reply from the review itself. On Pro, start from an AI draft in a friendly, direct or elegant voice.", pro: true },
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="Questions" title="Frequently asked questions" align="left" />
-          <div className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
-            {FAQS.map((item) => (
-              <div key={item.q} className="flex flex-col gap-2">
-                <h3 className="text-base font-semibold text-foreground">{item.q}</h3>
-                <p className="text-[15px] leading-relaxed text-muted-foreground">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <Questions items={QUESTIONS} index="03" />
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Related</p>
-          <div className="flex flex-wrap gap-6">
-            <Link href="/features/photo-video-reviews" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Photo & Video Reviews →
-            </Link>
-            <Link href="/trust" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Trust & Certification →
-            </Link>
-            <Link href="/pricing" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Pricing →
-            </Link>
-          </div>
-        </Container>
-      </section>
+      <Block index="04" label="Related" title="What moderation feeds into.">
+        <LinkIndex
+          links={[
+            { label: "Trust and certification", href: "/trust", note: "Publishing what you collect is one of the four checks." },
+            { label: "AI summaries and replies", href: "/ai", note: "Draft replies and summaries from approved reviews.", pro: true },
+            { label: "Photo and video reviews", href: "/features/photo-video-reviews", note: "Media is moderated with its review." },
+            { label: "Analytics", href: "/analytics", note: "What was published, pending and not shown." },
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <div className="flex flex-col items-center gap-6 rounded-[32px] bg-surface px-8 py-16 text-center shadow-soft md:px-16">
-            <h2 className="max-w-2xl text-section font-semibold leading-[1.1] tracking-[-0.035em] text-foreground">
-              Spend less time moderating, not more.
-            </h2>
-            <Button href={siteConfig.appStoreUrl} size="lg">
-              Get Started Free
-            </Button>
-          </div>
-        </Container>
-      </section>
+      <CloseCta title="Spend less time moderating." secondary={{ label: "See pricing", href: "/pricing" }} />
     </>
   );
 }

@@ -30,7 +30,7 @@ export function Section({
   const TONES = {
     default: "",
     surface: "bg-surface",
-    dark: "bg-foreground text-white",
+    dark: "bg-forest text-white",
   };
 
   const RHYTHM = {
@@ -48,8 +48,9 @@ export function Section({
   );
 }
 
-/** A section label. Uppercase, tracked, muted, with a hairline rule — reads as editorial
- *  structure rather than as a coloured marketing pill.
+/** A section label. Small, monospaced, sentence case, with a hairline rule — reads as
+ *  editorial structure rather than as a coloured marketing pill. Not uppercase and not
+ *  tracked: the redesigned app's own rule is hierarchy from size and weight alone.
  *
  *  The rule is drawn on one side when the label is left-aligned and on both when it is
  *  centered. A single leading rule under a centered heading reads as a mistake rather than
@@ -63,12 +64,12 @@ export function Eyebrow({
   tone?: "default" | "light";
   align?: "left" | "center";
 }) {
-  const rule = <span className={`h-px w-6 ${tone === "light" ? "bg-white/30" : "bg-border"}`} aria-hidden="true" />;
+  const rule = <span className={`h-px w-6 ${tone === "light" ? "bg-art-mint/40" : "bg-border-strong"}`} aria-hidden="true" />;
 
   return (
     <span
-      className={`inline-flex items-center gap-2.5 text-[length:var(--text-eyebrow)] font-semibold uppercase tracking-[var(--tracking-eyebrow)] ${
-        tone === "light" ? "text-white/55" : "text-muted-foreground"
+      className={`inline-flex items-center gap-2.5 text-[length:var(--text-eyebrow)] font-mono font-medium tracking-[var(--tracking-eyebrow)] ${
+        tone === "light" ? "text-art-mint/80" : "text-muted-foreground"
       }`}
     >
       {rule}

@@ -36,7 +36,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
   },
   {
     q: "How is Imagyn Reviews different from Judge.me, Loox or Stamped?",
-    a: "The short version: built natively on Shopify's own APIs rather than an iframe embed, honest verification (an imported review never becomes a Verified Buyer review by itself), and simple two-plan pricing. See the full, factual, feature-by-feature comparison for specifics on each platform.",
+    a: "The short version: one flat price that never counts your orders, honest verification (an imported review never becomes a Verified Buyer review by itself), and simple two-plan pricing. See the full, factual, feature-by-feature comparison for specifics on each platform.",
   },
   {
     q: "Does Imagyn Reviews work with my Shopify theme?",

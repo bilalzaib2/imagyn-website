@@ -1,204 +1,105 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container } from "@/components/Container";
-import { Eyebrow } from "@/components/Section";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
-import { ClosingCTA } from "@/components/ClosingCTA";
-import { JsonLd } from "@/components/JsonLd";
-import { COMPARISONS, getComparison } from "@/lib/comparisons";
-import { pageMetadata, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
+import { Block, CloseCta, LinkIndex, PageHero } from "@/components/page/kit";
+import { COMPARISONS, getComparison, type Edge } from "@/lib/comparisons";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return COMPARISONS.map((c) => ({ competitor: c.slug }));
+  return COMPARISONS.map((comparison) => ({ competitor: comparison.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ competitor: string }> }): Promise<Metadata> {
-  const { competitor: slug } = await params;
-  const comparison = getComparison(slug);
-  if (!comparison) {
-    return pageMetadata({ title: "Compare", description: "", path: `/compare/${slug}` });
-  }
+  const { competitor } = await params;
+  const comparison = getComparison(competitor);
+  if (!comparison) return pageMetadata({ title: "Compare", description: "", path: `/compare/${competitor}` });
   return pageMetadata({
-    title: `vs ${comparison.name}`,
-    description: `A factual comparison of Imagyn Reviews and ${comparison.name}: pricing, review collection, photo and video reviews, moderation, AI features and customization.`,
+    title: `Imagyn Reviews and ${comparison.name} compared`,
+    description: `A dated, side-by-side comparison of Imagyn Reviews and ${comparison.name} for Shopify: price, reviews, widgets, AI, rewards and switching, including where ${comparison.name} does more.`,
     path: `/compare/${comparison.slug}`,
   });
 }
 
-export default async function ComparisonPage({ params }: { params: Promise<{ competitor: string }> }) {
-  const { competitor: slug } = await params;
-  const comparison = getComparison(slug);
-  if (!comparison) {
-    notFound();
-  }
+const EDGE_LABEL: Record<Edge, string> = { imagyn: "Imagyn", competitor: "", even: "Similar" };
 
-  const otherComparisons = COMPARISONS.filter((c) => c.slug !== comparison.slug);
-
-  const faqs = [
-    {
-      q: `Is this comparison biased toward Imagyn Reviews?`,
-      a: `We built it, so read it with that in mind. Every Imagyn fact here matches the Features and Pricing pages exactly, and every ${comparison.name} fact is sourced and dated rather than guessed — see the note below the table.`,
-    },
-    {
-      q: `How current is the ${comparison.name} pricing shown here?`,
-      a: `${comparison.pricingSourceNote} This page was last checked on ${comparison.researchedOn}.`,
-    },
-    {
-      q: `Can I bring my ${comparison.name} reviews to Imagyn?`,
-      a: `Yes. See the Import & Migration guide for ${comparison.name} for exactly what transfers, what doesn't, and how verification is handled.`,
-    },
-  ];
+export default async function ComparePage({ params }: { params: Promise<{ competitor: string }> }) {
+  const { competitor } = await params;
+  const comparison = getComparison(competitor);
+  if (!comparison) notFound();
+  const others = COMPARISONS.filter((item) => item.slug !== comparison.slug);
 
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
-          { name: `vs ${comparison.name}`, path: `/compare/${comparison.slug}` },
-        ])}
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Compare", href: "/compare" },
+          { name: comparison.name, href: `/compare/${comparison.slug}` },
+        ]}
+        label="Compare"
+        title={`Imagyn Reviews and ${comparison.name}.`}
+        lede={`${comparison.whatItIs} Here is how the two compare, including where ${comparison.name} does more.`}
+        primary={{ label: `Switch from ${comparison.name}`, href: comparison.migrationHref }}
+        secondary={{ label: "See pricing", href: "/pricing" }}
       />
-      <JsonLd data={faqJsonLd(faqs)} />
 
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-        <Container>
-          <Eyebrow>Compare</Eyebrow>
-          <h1 className="mt-4 text-hero font-semibold leading-[1.08] tracking-[-0.035em] text-foreground">
-            Imagyn Reviews vs {comparison.name}.
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            {comparison.whatItIs}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Button href={siteConfig.appStoreUrl} size="lg">
-              Get Started Free
-            </Button>
-            <Button href={comparison.migrationHref} variant="secondary" size="lg">
-              How migration works
-            </Button>
-          </div>
-        </Container>
-      </section>
+      <Block
+        index="01"
+        label="Side by side"
+        title="What each one offers today."
+        lede={`${comparison.name}'s column is from ${comparison.source}, read on ${new Date(comparison.researchedOn + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Plans change; check their page before deciding.`}
+      >
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] border-collapse text-left">
+            <caption className="sr-only">
+              Imagyn Reviews compared with {comparison.name}
+            </caption>
+            <thead>
+              <tr className="border-b border-border-strong">
+                <th scope="col" className="w-[18%] py-4 pr-4 font-mono text-[12px] font-normal text-muted-foreground">
+                  <span className="sr-only">Feature</span>
+                </th>
+                <th scope="col" className="w-[37%] py-4 pr-6 text-[15px] font-medium text-foreground">
+                  Imagyn Reviews
+                </th>
+                <th scope="col" className="w-[37%] py-4 pr-6 text-[15px] font-medium text-foreground">
+                  {comparison.name}
+                </th>
+                <th scope="col" className="py-4 font-mono text-[12px] font-normal text-muted-foreground">
+                  Ahead
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.rows.map((row) => (
+                <tr key={row.label} className="border-b border-border align-top">
+                  <th scope="row" className="py-5 pr-4 text-[15px] font-medium text-foreground">
+                    {row.label}
+                  </th>
+                  <td className="py-5 pr-6 text-[15px] leading-[1.55] text-foreground">{row.imagyn}</td>
+                  <td className="py-5 pr-6 text-[15px] leading-[1.55] text-muted-foreground">{row.competitor}</td>
+                  <td className="py-5 font-mono text-[12px] text-muted-foreground">
+                    {row.edge === "competitor" ? comparison.name : EDGE_LABEL[row.edge]}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="Side by side" title="Feature by feature." align="left" />
-          <div className="mt-12 overflow-hidden rounded-2xl border border-border">
-            <div className="relative overflow-x-auto">
-              <table className="w-full min-w-[640px] border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-border bg-surface">
-                    <th className="py-4 pl-6 pr-4 text-sm font-semibold text-muted-foreground">Category</th>
-                    <th className="border-l-2 border-accent py-4 pr-4 pl-4 text-sm font-semibold text-foreground">
-                      <span className="inline-flex items-center gap-2">
-                        Imagyn Reviews
-                        <span className="rounded-full bg-lime-soft px-2 py-0.5 text-[11px] font-semibold text-lime-ink">
-                          This app
-                        </span>
-                      </span>
-                    </th>
-                    <th className="py-4 pr-6 text-sm font-semibold text-foreground">{comparison.name}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparison.rows.map((row) => (
-                    <tr key={row.label} className="border-b border-border align-top last:border-b-0">
-                      <td className="py-4 pl-6 pr-4 text-[15px] font-semibold text-foreground">{row.label}</td>
-                      <td className="border-l-2 border-accent/30 py-4 pr-4 pl-4 text-[15px] font-medium leading-relaxed text-foreground">
-                        {row.imagyn}
-                      </td>
-                      <td className="py-4 pr-6 text-[15px] leading-relaxed text-muted-foreground">{row.competitor}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            {comparison.pricingSourceNote} Last checked {comparison.researchedOn}. Pricing and
-            features on any SaaS product change — confirm current details directly with{" "}
-            {comparison.name} before deciding.
-          </p>
-        </Container>
-      </section>
+      <Block index="02" label="Honestly" title={`When ${comparison.name} is the better fit.`} tone="surface" lede={comparison.whoShouldStay} />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <h2 className="text-subsection font-semibold leading-[1.15] tracking-[-0.035em] text-foreground">
-              Switching from {comparison.name}?
-            </h2>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              Import & Migration brings your existing reviews over with a full preview before
-              anything is committed, nothing fabricated along the way, and every import can be
-              undone on its own.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href={comparison.migrationHref} className="text-[15px] font-medium text-foreground hover:text-accent">
-                Migration guide for {comparison.name} →
-              </Link>
-              <Link href={comparison.importHref} className="text-[15px] font-medium text-foreground hover:text-accent">
-                Import details →
-              </Link>
-            </div>
-          </div>
-          <Reveal>
-            <div className="rounded-[28px] border border-border bg-surface p-8">
-              <p className="text-sm font-semibold text-foreground">What never changes when you switch</p>
-              <ul className="mt-4 flex flex-col gap-3 text-[14px] leading-relaxed text-muted-foreground">
-                <li>An imported review never becomes an Imagyn Verified Buyer review by itself.</li>
-                <li>A row that can&apos;t be matched to a product is reported, never guessed.</li>
-                <li>Nothing imports until you&apos;ve seen the full preview and approved it.</li>
-              </ul>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <Block index="03" label="Switching" title={`Moving from ${comparison.name}.`}>
+        <LinkIndex
+          links={[
+            { label: `Migration guide: ${comparison.name}`, href: comparison.migrationHref, note: "What moves, what does not, and each step." },
+            { label: `Import from ${comparison.name}`, href: comparison.importHref, note: "How the importer reads the export." },
+            ...others.map((item) => ({ label: `Imagyn and ${item.name}`, href: `/compare/${item.slug}`, note: item.whatItIs })),
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="Questions" title="Frequently asked questions" align="left" />
-          <div className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
-            {faqs.map((item) => (
-              <div key={item.q} className="flex flex-col gap-2">
-                <h3 className="text-base font-semibold text-foreground">{item.q}</h3>
-                <p className="text-[15px] leading-relaxed text-muted-foreground">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Other comparisons</p>
-          <div className="flex flex-wrap gap-6">
-            {otherComparisons.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/compare/${other.slug}`}
-                className="text-[15px] font-medium text-foreground hover:text-accent"
-              >
-                vs {other.name} →
-              </Link>
-            ))}
-            <Link href="/features" className="text-[15px] font-medium text-foreground hover:text-accent">
-              All features →
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      <ClosingCTA
-        variant="dark"
-        title="See the difference on your own store."
-        description="Free to install. Switch from your current app whenever you're ready."
-        primaryLabel="Get Started Free"
-      />
+      <CloseCta title={`Try Imagyn alongside ${comparison.name}.`} lede="Install the Free plan, import a copy of your reviews and compare the widgets on your own store before you switch anything off." />
     </>
   );
 }

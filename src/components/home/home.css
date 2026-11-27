@@ -1,0 +1,1214 @@
+/* Homepage demonstrations.
+
+   Layout and type are Tailwind in the components; this file holds what utilities are poor at:
+   choreography keyed off a state attribute, and the stage compositions. Every block is
+   prefixed by its section (hs- hero stage, lc- lifecycle, pg- playground, ai-, mg- migration)
+   and every animation has a reduced-motion rule beside it, not in a list at the bottom where
+   it can be forgotten. */
+
+/* ============================================================== Hero stage (hs-) */
+
+.hs {
+  container-type: inline-size;
+  width: 100%;
+}
+
+/* The stage is designed at 620 x 720 and scaled as one object, so the composition is
+   identical at every desktop and tablet width. tan(atan2()) divides two lengths into a plain
+   number, which calc() alone cannot do. Below 480px it stops scaling and reflows instead
+   (see the container query further down): widget text scaled to 60% is not readable. */
+.hs-stage {
+  --hs-scale: tan(atan2(100cqw, 620px));
+  position: relative;
+  width: 620px;
+  height: 720px;
+  transform: scale(var(--hs-scale));
+  transform-origin: top left;
+  margin-bottom: calc(720px * (var(--hs-scale) - 1));
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--art-pale-green);
+  isolation: isolate;
+}
+
+.hs-glow {
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  z-index: -1;
+}
+
+.hs-paper {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 16px;
+  /* One shadow, tinted forest, so it belongs to the ground instead of greying it. */
+  box-shadow:
+    0 1px 1px rgba(30, 61, 53, 0.05),
+    0 14px 28px -8px rgba(30, 61, 53, 0.16),
+    0 36px 60px -24px rgba(30, 61, 53, 0.2);
+  transition:
+    transform 900ms var(--ease-out-expo),
+    opacity 600ms ease-out;
+}
+
+/* ---- product page fragment */
+.hs-product {
+  left: 28px;
+  top: 26px;
+  width: 272px;
+  overflow: hidden;
+  transform: rotate(-2.5deg);
+  color: #23211d;
+}
+
+.hs-product-image {
+  display: block;
+  width: 100%;
+  height: 138px;
+}
+
+.hs-product-body {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px 18px;
+}
+
+.hs-product-store {
+  margin: 0;
+  font-size: 11.5px;
+  color: #6f6a60;
+}
+
+.hs-product-name {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hs-product-badge {
+  font-size: 14px;
+}
+
+.hs-product-buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.hs-product-price {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hs-product-button {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #23211d;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---- the review request */
+.hs-mail {
+  right: 22px;
+  top: 44px;
+  width: 284px;
+  padding: 16px 18px 15px;
+  transform: rotate(3deg);
+  z-index: 3;
+  color: #1e1f1c;
+}
+
+.hs-mail-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hs-mail-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--art-forest);
+  color: var(--art-mint);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hs-mail-from {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.hs-mail-sender {
+  font-size: 11.5px;
+  color: #666b63;
+}
+
+.hs-mail-subject {
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hs-mail-stars {
+  display: flex;
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.hs-mail-star {
+  width: 32px;
+  height: 32px;
+  fill: transparent;
+  stroke: #cfcbc1;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  transition:
+    fill 260ms ease-out,
+    stroke 260ms ease-out,
+    transform 420ms var(--ease-out-expo);
+}
+
+.hs:not([data-phase="0"]) .hs-mail-star {
+  fill: #f5a623;
+  stroke: #f5a623;
+  transform: scale(1.06);
+}
+
+.hs-mail-note {
+  position: relative;
+  margin: 10px 0 0;
+  height: 16px;
+  font-size: 11.5px;
+  color: #666b63;
+}
+
+.hs-mail-note span {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 300ms ease-out,
+    transform 400ms var(--ease-out-expo);
+}
+
+.hs-mail-note-done {
+  opacity: 0;
+  transform: translateY(4px);
+  color: var(--art-teal);
+  font-weight: 500;
+}
+
+.hs:not([data-phase="0"]) .hs-mail-note-idle {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.hs:not([data-phase="0"]) .hs-mail-note-done {
+  opacity: 1;
+  transform: none;
+}
+
+/* Once the review has landed the request has done its job: it steps back. */
+.hs[data-phase="2"] .hs-mail,
+.hs[data-phase="3"] .hs-mail {
+  transform: rotate(5deg) translate(10px, -14px) scale(0.96);
+  opacity: 0.62;
+}
+
+/* ---- the Product Reviews widget */
+.hs-widget {
+  left: 66px;
+  top: 300px;
+  width: 528px;
+  padding: 22px 24px 24px;
+  transform: rotate(1deg);
+  z-index: 2;
+}
+
+.hs[data-phase="2"] .hs-widget,
+.hs[data-phase="3"] .hs-widget {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+/* The hero widget shows one review, so the list's own top padding is tightened to fit the
+   stage. Spacing inside the card is untouched. */
+.hs-widget .imagyn-summary {
+  margin-bottom: 14px;
+  gap: 14px;
+}
+
+.hs-widget .imagyn-reviews--layout-list .imagyn-review-card {
+  padding-top: 16px;
+}
+
+.hs-arrival {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 500ms ease-out,
+    transform 800ms var(--ease-out-expo);
+}
+
+.hs-arrival.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* A number that has just changed rises into place. Keyed by its value in the component, so
+   the animation runs exactly when the count moves and never otherwise. */
+.hs-tick {
+  display: inline-block;
+  animation: hs-tick 520ms var(--ease-out-expo) both;
+}
+
+.hs[data-settled] .hs-tick {
+  animation: none;
+}
+
+@keyframes hs-tick {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+
+/* ---- captions */
+.hs-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.hs-step {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  transition: color 400ms ease-out;
+}
+
+.hs-step-index {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+/* The current step is ink and a step heavier; the others stay the secondary grey, which
+   already clears AA on paper. Emphasis by weight and colour, not by fading text out. */
+.hs-step[data-active] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+/* Narrow containers: stop scaling, reflow. The widget is the subject; the request overlaps
+   its corner and the product fragment is dropped. */
+@container (max-width: 479px) {
+  .hs-stage {
+    transform: none;
+    width: 100%;
+    height: auto;
+    margin-bottom: 0;
+    padding: 116px 14px 16px;
+    border-radius: 22px;
+  }
+
+  .hs-product {
+    display: none;
+  }
+
+  .hs-mail {
+    right: 14px;
+    top: 14px;
+    width: min(240px, 72%);
+    padding: 12px 14px;
+    transform: rotate(2deg);
+  }
+
+  .hs-mail-star {
+    width: 26px;
+    height: 26px;
+  }
+
+  .hs-widget {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    padding: 18px 16px 18px;
+    transform: none;
+  }
+
+  .hs[data-phase="2"] .hs-widget,
+  .hs[data-phase="3"] .hs-widget {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-paper,
+  .hs-mail-star,
+  .hs-mail-note span,
+  .hs-arrival,
+  .hs-step {
+    transition: none;
+  }
+
+  .hs-tick {
+    animation: none;
+  }
+}
+
+/* ============================================================== Playground (pg-) */
+
+.pg-controls {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--background);
+}
+
+.pg-group {
+  min-width: 0;
+  margin: 0;
+  padding: 14px 14px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.pg-legend {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+/* A <legend> is laid out on its fieldset's border by default. Floating it puts it back in
+   the flow, so a group reads the same whether it is a fieldset or a plain block. */
+legend.pg-legend {
+  float: left;
+}
+
+legend.pg-legend + * {
+  clear: both;
+}
+
+.pg-legend:has(.pg-hint) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.pg-hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.pg-value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.pg-row,
+.pg-chip,
+.pg-theme,
+.pg-segment label {
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+/* A visually hidden radio still has to show focus somewhere: on its label. */
+.pg-row:has(:focus-visible),
+.pg-chip:has(:focus-visible),
+.pg-theme:has(:focus-visible),
+.pg-segment label:has(:focus-visible) {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.pg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: var(--muted-foreground);
+}
+
+.pg-row:hover {
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.pg-row[data-selected] {
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-weight: 500;
+}
+
+.pg-row-swatch {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid;
+  border-radius: 6px;
+}
+
+.pg-row-swatch i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.pg-theme {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted-foreground);
+}
+
+.pg-theme:hover {
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+
+.pg-theme[data-selected] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-weight: 500;
+}
+
+.pg-theme-swatch {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(30, 31, 28, 0.12);
+}
+
+.pg-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: var(--muted-foreground);
+}
+
+.pg-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+
+.pg-chip[data-selected] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-weight: 500;
+}
+
+.pg-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(30, 31, 28, 0.14);
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.pg-dot:hover {
+  transform: scale(1.1);
+}
+
+.pg-dot[aria-pressed="true"] {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.pg-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 3px 9px 3px 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pg-color input {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.pg-color input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.pg-color input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.pg-color input::-moz-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.pg-warning {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(176, 106, 6, 0.12);
+  font-size: 12px;
+  line-height: 1.45;
+  color: #975b05;
+}
+
+.pg-slider {
+  display: block;
+}
+
+.pg-slider .pg-legend {
+  margin-bottom: 6px;
+}
+
+.pg-slider input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.pg-segment {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+}
+
+.pg-segment label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.pg-segment label[data-selected] {
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(30, 31, 28, 0.08);
+}
+
+.pg-reset {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.pg-preview {
+  position: sticky;
+  top: 84px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--art-fog);
+  overflow: hidden;
+}
+
+.pg-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.pg-browser-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.pg-browser-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.pg-url {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--surface-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pg-device {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface-muted);
+}
+
+.pg-device button {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.pg-device button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(30, 31, 28, 0.08);
+}
+
+.pg-canvas {
+  display: flex;
+  justify-content: center;
+  max-height: 760px;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition: padding 500ms var(--ease-out-expo);
+}
+
+.pg-page {
+  width: 100%;
+  max-width: 100%;
+  transition:
+    max-width 600ms var(--ease-out-expo),
+    border-radius 600ms var(--ease-out-expo),
+    box-shadow 600ms ease-out;
+}
+
+.pg-canvas[data-device="phone"] {
+  padding: 22px 16px;
+}
+
+.pg-canvas[data-device="phone"] .pg-page {
+  max-width: 390px;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--border),
+    var(--shadow-elevated);
+}
+
+/* A change of look should read as one movement, not a jump: the storefront's own widgets
+   ease their colours and corners while a control is being dragged. Scoped to the playground
+   so no other demonstration inherits it. */
+.pg-page .sf,
+.pg-page .imagyn-review-card,
+.pg-page .imagyn-star,
+.pg-page .imagyn-trust-badge,
+.pg-page .imagyn-histogram__fill,
+.pg-page .imagyn-summary__quickbar-write {
+  transition:
+    background-color 350ms ease-out,
+    color 350ms ease-out,
+    border-color 350ms ease-out,
+    border-radius 350ms ease-out,
+    padding 350ms var(--ease-out-expo),
+    box-shadow 350ms ease-out;
+}
+
+@media (max-width: 639px) {
+  .pg-device {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .pg-preview {
+    position: static;
+  }
+
+  .pg-canvas {
+    max-height: 640px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-canvas,
+  .pg-page,
+  .pg-page .sf,
+  .pg-page .imagyn-review-card,
+  .pg-page .imagyn-star,
+  .pg-page .imagyn-trust-badge,
+  .pg-page .imagyn-histogram__fill,
+  .pg-page .imagyn-summary__quickbar-write,
+  .pg-dot {
+    transition: none;
+  }
+}
+
+/* ============================================================== Media (md-) */
+
+.md-stage {
+  position: relative;
+  padding: 0 0 72px;
+}
+
+.md-video {
+  width: 86%;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.md-review {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(380px, 78%);
+  padding: 4px 20px 20px;
+  border-radius: 16px;
+  background: #fffafb;
+  box-shadow: var(--shadow-elevated);
+}
+
+.md-review .imagyn-reviews--layout-list .imagyn-review-card {
+  border: 0;
+  padding: 16px 0 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .md-stage {
+    padding-bottom: 0;
+  }
+
+  .md-video {
+    width: 100%;
+  }
+
+  .md-review {
+    position: relative;
+    width: auto;
+    margin: -36px 12px 0;
+  }
+}
+
+/* ============================================================== AI (ai-) */
+
+.ai-reviews {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-review {
+  display: grid;
+  gap: 3px;
+  padding: 14px 16px;
+  border: 1px solid var(--forest-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--sage);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 600ms ease-out,
+    transform 800ms var(--ease-out-expo);
+}
+
+.ai-review-name {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--sage);
+}
+
+.ai[data-inview] .ai-review {
+  opacity: 1;
+  transform: none;
+}
+
+/* A phrase the summary is built from. The highlight draws left to right, like a pen. */
+.ai-mark {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(var(--ai-ink), var(--ai-ink));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 100%;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 1px 2px;
+  margin: 0 -2px;
+  transition:
+    background-size 900ms var(--ease-out-expo),
+    color 500ms ease-out;
+}
+
+.ai-mark[data-theme="a"],
+.ai-summary-text b[data-theme="a"] {
+  --ai-ink: rgba(191, 230, 203, 0.26);
+  --ai-paper: #cfeeda;
+}
+
+.ai-mark[data-theme="b"],
+.ai-summary-text b[data-theme="b"] {
+  --ai-ink: rgba(215, 190, 106, 0.3);
+  --ai-paper: #f0e3b4;
+}
+
+.ai-mark[data-theme="c"],
+.ai-summary-text b[data-theme="c"] {
+  --ai-ink: rgba(255, 255, 255, 0.16);
+  --ai-paper: #e4e1da;
+}
+
+.ai[data-inview] .ai-mark {
+  background-size: 100% 100%;
+  color: #ffffff;
+}
+
+.ai-flow {
+  width: 60px;
+  height: 200px;
+  justify-self: center;
+}
+
+.ai-flow path {
+  stroke: var(--art-sage);
+  stroke-width: 1;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  opacity: 0.7;
+  transition: stroke-dashoffset 1100ms var(--ease-standard) 1500ms;
+}
+
+.ai[data-inview] .ai-flow path {
+  stroke-dashoffset: 0;
+}
+
+.ai-summary {
+  padding: 24px 26px 22px;
+  border-radius: 18px;
+  background: var(--art-ivory);
+  color: var(--foreground);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  transition:
+    opacity 700ms ease-out 2000ms,
+    transform 1000ms var(--ease-out-expo) 2000ms;
+}
+
+.ai[data-inview] .ai-summary {
+  opacity: 1;
+  transform: none;
+}
+
+.ai-summary-text {
+  margin: 16px 0 0;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.ai-summary-text b {
+  font-weight: 500;
+  background-image: linear-gradient(var(--ai-paper), var(--ai-paper));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 1px 3px;
+  margin: 0 -3px;
+  transition: background-size 900ms var(--ease-out-expo) 2600ms;
+}
+
+.ai[data-inview] .ai-summary-text b {
+  background-size: 100% 100%;
+}
+
+@media (max-width: 1023px) {
+  .ai-flow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-review,
+  .ai-mark,
+  .ai-flow path,
+  .ai-summary,
+  .ai-summary-text b {
+    transition: none;
+  }
+
+  .ai-review,
+  .ai-summary {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ai-mark,
+  .ai-summary-text b {
+    background-size: 100% 100%;
+  }
+
+  .ai-mark {
+    color: #ffffff;
+  }
+
+  .ai-flow path {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ============================================================== Migration (mg-) */
+
+.mg {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.mg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+.mg-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--foreground);
+}
+
+.mg-rows {
+  margin: 0;
+  padding: 6px 20px;
+  list-style: none;
+}
+
+.mg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1.1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  opacity: 0.35;
+  transition: opacity 500ms ease-out;
+}
+
+.mg-row + .mg-row {
+  border-top: 1px solid var(--border);
+}
+
+.mg[data-inview] .mg-row {
+  opacity: 1;
+}
+
+.mg-from {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mg-arrow {
+  color: var(--border-strong);
+}
+
+.mg-to {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.mg-check {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--art-mint);
+  transform: scale(0);
+  transition: transform 500ms var(--ease-out-expo);
+}
+
+.mg[data-inview] .mg-check {
+  transform: scale(1);
+}
+
+.mg-report {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--border);
+  background: var(--brand-soft);
+}
+
+.mg-report div {
+  padding: 16px 20px;
+}
+
+.mg-report div + div {
+  border-left: 1px solid var(--brand-border);
+}
+
+.mg-report dt {
+  font-size: 12.5px;
+  color: var(--brand);
+}
+
+.mg-report dd {
+  margin: 2px 0 0;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--brand-strong);
+}
+
+@media (max-width: 480px) {
+  .mg-row {
+    grid-template-columns: minmax(0, 1fr) 20px;
+  }
+
+  .mg-arrow,
+  .mg-from {
+    display: none;
+  }
+
+  .mg-report dd {
+    font-size: 22px;
+  }
+
+  .mg-report div {
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-row,
+  .mg-check {
+    transition: none;
+  }
+
+  .mg-row {
+    opacity: 1;
+  }
+
+  .mg-check {
+    transform: none;
+  }
+}
+
+
+/* The lifecycle demonstrations are also used on their own, outside the tab panel that
+   normally switches their motion off (feature pages, /trust, /review-requests). Every staged
+   entrance and the typing caret hold still under reduced motion wherever they appear. */
+@media (prefers-reduced-motion: reduce) {
+  .lc-node,
+  .lc-node-dot,
+  .lc-email-stars svg,
+  .lc-queue-row,
+  .lc-badge-swap > *,
+  .lc-reply,
+  .lc-place,
+  .lc-pillar,
+  .lc-panel-inner,
+  .lc-caret {
+    animation: none !important;
+  }
+}

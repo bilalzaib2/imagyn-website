@@ -1,167 +1,98 @@
-// Source of truth for /compare and /compare/[competitor]. Every Imagyn fact here mirrors
-// constants.ts, pricing/page.tsx and features/page.tsx exactly. Every competitor fact is
-// either sourced from that competitor's own public pricing page (see `pricingSourceNote`
-// when fetched directly) or from independent third-party review sites when the vendor's own
-// site blocked automated fetching (Judge.me and Stamped both return Cloudflare 403s to
-// scripted requests) — never guessed, never copied verbatim, and always dated so a stale
-// figure is obvious rather than presented as current fact. Pricing and feature sets on any
-// SaaS product change; this file states what was publicly verifiable at the time it was
-// written, not a live feed.
-export type ComparisonRow = { label: string; imagyn: string; competitor: string };
+// Source of truth for /compare and /compare/[competitor].
+//
+// Imagyn's side mirrors the app (billing/plans.ts, permissions.ts, the widget catalog) and
+// lib/plans.ts. Every competitor fact was read from that competitor's own public listing on the
+// Shopify App Store on 2026-11-27 (apps.shopify.com/judgeme, /loox, /product-reviews-addon),
+// paraphrased rather than copied, and dated on the page. Where Imagyn does less, the row says so:
+// a comparison that only lists wins is not one a merchant can trust.
+
+export type Edge = "imagyn" | "competitor" | "even";
+export type ComparisonRow = { label: string; imagyn: string; competitor: string; edge: Edge };
 
 export interface Comparison {
   slug: string;
   name: string;
   whatItIs: string;
-  pricingSourceNote: string;
+  source: string;
   researchedOn: string;
   rows: ComparisonRow[];
+  /** One sentence on who might reasonably stay where they are. */
+  whoShouldStay: string;
   migrationHref: string;
   importHref: string;
 }
+
+const IMAGYN_PRICE = "Free, or Pro at $9.99 a month after a 7-day free trial. Neither plan counts orders.";
 
 export const COMPARISONS: Comparison[] = [
   {
     slug: "judge-me",
     name: "Judge.me",
     whatItIs:
-      "Judge.me is one of the longest-running Shopify review apps, best known for a genuinely usable free tier and a single flat-rate paid plan that doesn't scale with order volume.",
-    pricingSourceNote:
-      "Judge.me's own pricing page blocks automated fetching (Cloudflare), so the figures below are drawn from multiple independent, dated review-site sources rather than fetched directly — treat them as directionally reliable, not as a live quote, and confirm on judge.me before deciding.",
-    researchedOn: "2026-09-16",
+      "Judge.me is one of the longest-running Shopify review apps, with a generous free plan and one flat-rate paid plan.",
+    source: "Judge.me's Shopify App Store listing and judge.me/pricing",
+    researchedOn: "2026-11-27",
     rows: [
-      {
-        label: "Pricing",
-        imagyn: "Free (unlimited reviews) or Pro at $9.99/mo with a 7-day trial",
-        competitor: "Free plan, plus a single flat-rate Awesome plan publicly reported around $15/mo regardless of order volume",
-      },
-      {
-        label: "Review collection",
-        imagyn: "Manual and automated review requests, timed after fulfillment, on every plan",
-        competitor: "Automated review request emails, widely reported as available on its free plan",
-      },
-      {
-        label: "Photo & video reviews",
-        imagyn: "Included on the Free plan",
-        competitor: "Photo and video reviews reported as included on its free plan",
-      },
-      {
-        label: "Moderation",
-        imagyn: "Rule-based auto-publish/auto-hold with a single review queue, on every plan",
-        competitor: "Moderation tools available; specific automation rules not independently verified for this comparison",
-      },
-      {
-        label: "AI features",
-        imagyn: "AI-generated product and store review summaries (Pro), built only from a store's own approved reviews",
-        competitor: "AI-assisted reply suggestions and translation reported on its paid plan",
-      },
-      {
-        label: "Customization",
-        imagyn: "Brand Studio: five starting styles plus full control over color, type, spacing and radius (Pro)",
-        competitor: "Widget customization available; extent of no-code control not independently verified",
-      },
-      {
-        label: "Migration",
-        imagyn: "A verified import adapter tested against real Judge.me export files, not just its documented format",
-        competitor: "Its own export tools are what Imagyn's importer reads from",
-      },
+      { label: "Price", imagyn: IMAGYN_PRICE, competitor: "Free, or Awesome at $15 a month after a 15-day free trial. Flat, not tied to orders.", edge: "imagyn" },
+      { label: "Reviews and photos", imagyn: "Unlimited reviews, photo and video on Free.", competitor: "Unlimited product and store reviews, photo and video on Free.", edge: "even" },
+      { label: "Reminders", imagyn: "Two automatic reminders on Pro.", competitor: "Automatic reminders on Awesome.", edge: "even" },
+      { label: "Widgets", imagyn: "Seven on Free, ten on Pro.", competitor: "Review widget, badge, carousels and trust badge on Free; 16 widgets including Q&A and a reviews page on Awesome.", edge: "competitor" },
+      { label: "AI", imagyn: "Product and store summaries, and reply drafts, on Pro.", competitor: "Replies, summaries and translation on Awesome.", edge: "competitor" },
+      { label: "Rewards", imagyn: "Review rewards, coupons and referrals on Free.", competitor: "Coupons and referrals on Awesome.", edge: "imagyn" },
+      { label: "Design control", imagyn: "Email Studio on Free; Brand Studio themes and styles on Pro.", competitor: "Widget and email design, including CSS, on Awesome.", edge: "even" },
+      { label: "Channels", imagyn: "Google Shopping feed, structured data, JSON feed, public review site.", competitor: "Google, Shop app, Etsy and Amazon sync on Free; Meta and TikTok Shop on Awesome; 130+ integrations.", edge: "competitor" },
+      { label: "Switching", imagyn: "Importer tested against real Judge.me export files, with a dry run and undo.", competitor: "Exports reviews to CSV.", edge: "imagyn" },
     ],
+    whoShouldStay:
+      "If you rely on Q&A, review translation, or syncing reviews to Meta, TikTok Shop or Etsy, Judge.me does things Imagyn does not yet.",
     migrationHref: "/migrate/judge-me",
     importHref: "/import/judge-me",
   },
   {
     slug: "loox",
     name: "Loox",
-    whatItIs:
-      "Loox is a Shopify review app built around visual, photo-and-video-led social proof, with a large installed base and a tiered, usage-based pricing structure.",
-    pricingSourceNote:
-      "Figures below were fetched directly from Loox's own published pricing page.",
-    researchedOn: "2026-09-16",
+    whatItIs: "Loox is a Shopify review app built around photo and video social proof, priced by order volume above its free plan.",
+    source: "Loox's Shopify App Store listing",
+    researchedOn: "2026-11-27",
     rows: [
       {
-        label: "Pricing",
-        imagyn: "Free (unlimited reviews) or Pro at $9.99/mo with a 7-day trial",
-        competitor: "No free plan; three tiers publicly listed at $14.99/mo, $49.99/mo and $299.99/mo",
+        label: "Price",
+        imagyn: IMAGYN_PRICE,
+        competitor: "Free up to 500 orders; Convert at $49.99 a month for 300 orders plus $50 per additional 300; Unlimited at $299.99. 14-day trial.",
+        edge: "imagyn",
       },
-      {
-        label: "Review collection",
-        imagyn: "Unlimited reviews and review requests on every plan, including Free",
-        competitor: "Review request emails included from its entry tier",
-      },
-      {
-        label: "Photo & video reviews",
-        imagyn: "Both included on the Free plan",
-        competitor: "Photo reviews from its entry tier; video reviews reported as a mid-tier feature",
-      },
-      {
-        label: "Moderation",
-        imagyn: "Rule-based auto-publish/auto-hold with a single review queue, on every plan",
-        competitor: "Public reply functionality reported; detailed rule-based automation not independently verified",
-      },
-      {
-        label: "AI features",
-        imagyn: "AI-generated product and store review summaries (Pro), built only from a store's own approved reviews",
-        competitor: "AI-generated review story summaries and AI reply suggestions reported on its mid and top tiers",
-      },
-      {
-        label: "Customization",
-        imagyn: "Brand Studio: five starting styles plus full control over color, type, spacing and radius (Pro)",
-        competitor: "Multiple widget formats (carousels, popups, badges) reported; removing its own branding reported as a mid-tier feature",
-      },
-      {
-        label: "Migration",
-        imagyn: "An import adapter built against Loox's documented export format",
-        competitor: "Its own export tools are what Imagyn's importer reads from",
-      },
+      { label: "Video reviews", imagyn: "Collected and shown on Free; the Video Reviews Carousel on Pro.", competitor: "Video reviews on Convert.", edge: "imagyn" },
+      { label: "Reminders", imagyn: "Two automatic reminders on Pro.", competitor: "Request emails and reminders on the free plan.", edge: "competitor" },
+      { label: "Widgets", imagyn: "Seven on Free, ten on Pro.", competitor: "17 or more widgets on the free plan.", edge: "competitor" },
+      { label: "AI", imagyn: "Product and store summaries, and reply drafts, on Pro.", competitor: "Summaries, review stories, highlights, translation and replies on Convert.", edge: "competitor" },
+      { label: "Referrals", imagyn: "On Free, with review rewards and coupons.", competitor: "On Convert.", edge: "imagyn" },
+      { label: "Channels", imagyn: "Google Shopping feed, structured data, JSON feed, public review site.", competitor: "Shop app on Free; Google, Meta and TikTok on Convert.", edge: "competitor" },
+      { label: "Switching", imagyn: "Importer built against Loox's documented export, with a dry run and undo.", competitor: "Exports reviews to CSV.", edge: "even" },
     ],
+    whoShouldStay:
+      "If you need review translation, Meta or TikTok syndication, or more widget formats than Imagyn's ten, Loox covers them on its paid plans.",
     migrationHref: "/migrate/loox",
     importHref: "/import/loox",
   },
   {
     slug: "stamped",
     name: "Stamped",
-    whatItIs:
-      "Stamped is a multi-product commerce platform spanning reviews, loyalty and lifecycle marketing, with its Reviews module also sold as a standalone, order-volume-tiered product.",
-    pricingSourceNote:
-      "Stamped's own pricing page also blocks automated fetching; figures below are drawn from independent, dated review-site sources rather than fetched directly, and Stamped has publicly changed its plan structure in the recent past — confirm current pricing on stamped.io before deciding.",
-    researchedOn: "2026-09-16",
+    whatItIs: "Stamped sells reviews alongside loyalty and marketing products, with its reviews plans priced by monthly order volume.",
+    source: "Stamped's Shopify App Store listing",
+    researchedOn: "2026-11-27",
     rows: [
       {
-        label: "Pricing",
-        imagyn: "Free (unlimited reviews) or Pro at $9.99/mo with a 7-day trial",
-        competitor: "No free plan reported currently; entry Reviews tier publicly reported around $23/mo for stores up to 200 orders/month, scaling with volume",
+        label: "Price",
+        imagyn: IMAGYN_PRICE,
+        competitor: "No free plan listed. From $23 a month up to 200 orders, rising to $399 a month up to 20,000 orders.",
+        edge: "imagyn",
       },
-      {
-        label: "Review collection",
-        imagyn: "Unlimited reviews and review requests on every plan, including Free",
-        competitor: "Review request automation available; exact free-tier availability not applicable since no free tier is currently reported",
-      },
-      {
-        label: "Photo & video reviews",
-        imagyn: "Both included on the Free plan",
-        competitor: "Photo and video review support reported as part of its Reviews module",
-      },
-      {
-        label: "Moderation",
-        imagyn: "Rule-based auto-publish/auto-hold with a single review queue, on every plan",
-        competitor: "Moderation tools available as part of its Reviews module; specific automation rules not independently verified",
-      },
-      {
-        label: "AI features",
-        imagyn: "AI-generated product and store review summaries (Pro), built only from a store's own approved reviews",
-        competitor: "AI-related features not independently verified for this comparison",
-      },
-      {
-        label: "Customization",
-        imagyn: "Brand Studio: five starting styles plus full control over color, type, spacing and radius (Pro)",
-        competitor: "Widget customization available as part of its Reviews module; extent not independently verified",
-      },
-      {
-        label: "Migration",
-        imagyn: "An import adapter built against Stamped's documented export format",
-        competitor: "Its own export tools are what Imagyn's importer reads from",
-      },
+      { label: "Photo and video", imagyn: "Collected on Free.", competitor: "Photo and video collection on every plan.", edge: "even" },
+      { label: "Review requests", imagyn: "Automatic after fulfilment on Free.", competitor: "In-email review collection on every plan.", edge: "even" },
+      { label: "Integrations", imagyn: "Native Shopify, Shopify Flow, Google Shopping feed.", competitor: "Google, Klaviyo and more.", edge: "competitor" },
+      { label: "Switching", imagyn: "Importer built against Stamped's documented export, with a dry run and undo.", competitor: "Exports reviews to CSV.", edge: "even" },
     ],
+    whoShouldStay: "If your reviews feed Klaviyo flows or Stamped's own loyalty program, moving them is a larger change than reviews alone.",
     migrationHref: "/migrate/stamped",
     importHref: "/import/stamped",
   },

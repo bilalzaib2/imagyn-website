@@ -1,80 +1,102 @@
+import Link from "next/link";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
-import { FOOTER_LINKS, siteConfig } from "@/lib/constants";
+import { FOOTER_COLUMNS, FOOTER_LINKS, siteConfig } from "@/lib/constants";
 
-// Dark (forest), large and multi column, matching the visual weight a mature review
-// platform's footer carries — every column here is a real, built destination (see
-// constants.ts's own comment on FOOTER_LINKS). No "Consumers" or "Changelog" column: neither
-// exists yet, and a footer link to a page that does not exist is exactly the kind of dead
-// link this whole redesign has been careful to avoid.
+// The footer is the site's full index, on the brand's deepest forest. Every link is a real,
+// built destination (see FOOTER_COLUMNS). There is deliberately no social row, no awards strip
+// and no partner badges: none of those exist yet, and an empty claim in a footer is still a
+// claim.
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-forest">
-      <Container className="py-[var(--section-y-tight)]">
-        {/* Company + Legal merged into one column (was five link columns, now four): both
-            are short, both are "about the business" rather than "about the product," and
-            the merge is what actually reads as designed instead of a sitemap dumped into
-            the page. Every link below is unchanged, still crawlable, nothing removed. */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-6">
-          <div className="col-span-2 flex flex-col gap-4 pr-6">
-            <Logo variant="light" />
-            <p className="max-w-[26ch] text-[14.5px] leading-relaxed text-sage">{siteConfig.description}</p>
-          </div>
+    <footer className="relative overflow-hidden bg-forest text-white">
+      {/* The brand's emblem, drawn very large and very quiet behind the index. */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 54.86 54.58"
+        className="pointer-events-none absolute -right-24 -top-16 h-[440px] w-[440px] text-white opacity-[0.035]"
+        fill="currentColor"
+      >
+        <circle cx="27.46" cy="7.01" r="7.01" />
+        <circle cx="27.4" cy="47.57" r="7.01" />
+        <circle cx="47.85" cy="7.01" r="4.67" />
+        <circle cx="47.85" cy="47.57" r="4.67" />
+        <circle cx="47.85" cy="27.32" r="7.01" />
+        <circle cx="7.01" cy="7.01" r="4.67" />
+        <circle cx="7.01" cy="47.57" r="4.67" />
+        <circle cx="7.01" cy="27.26" r="7.01" />
+      </svg>
 
-          <FooterColumn title="Product" links={FOOTER_LINKS.product} />
-          <FooterColumn title="Solutions" links={FOOTER_LINKS.solutions} />
-          <FooterColumn title="Resources" links={FOOTER_LINKS.resources} />
-          <FooterColumn title="Company" links={FOOTER_LINKS.company}>
-            <div className="mt-5 flex flex-col gap-2.5 border-t border-forest-border pt-5">
-              {FOOTER_LINKS.legal.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-[13px] text-sage/70 transition-colors hover:text-sage focus-visible:outline-lime"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </FooterColumn>
+      <Container className="relative pt-[var(--section-y-tight)] pb-10">
+        <div className="flex flex-col gap-8 border-b border-forest-border pb-14 md:flex-row md:items-end md:justify-between">
+          <div className="flex max-w-[30rem] flex-col gap-5">
+            <Logo variant="light" />
+            <p className="text-[15px] leading-relaxed text-sage">
+              Reviews for Shopify, collected honestly and shown in your own brand. Free to start, and
+              $9.99 a month for everything.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href={siteConfig.appStoreUrl}
+              className="focus-on-forest inline-flex h-11 items-center gap-2 rounded-[10px] bg-art-mint px-5 text-[14.5px] font-medium text-brand-strong transition-colors duration-200 hover:bg-white"
+            >
+              Install on Shopify
+            </Link>
+            <Link
+              href={siteConfig.appUrl}
+              className="focus-on-forest inline-flex h-11 items-center rounded-[10px] border border-white/25 px-5 text-[14.5px] font-medium text-white transition-colors duration-200 hover:border-white/60"
+            >
+              Merchant log in
+            </Link>
+          </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-forest-border pt-8 text-[13px] text-sage/70 md:flex-row md:items-center">
-          <p>© {year} {siteConfig.name}. Built for modern Shopify brands.</p>
-          <p>Made by Imagyn Studios</p>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-12 py-14 sm:grid-cols-3 lg:grid-cols-6">
+          {FOOTER_COLUMNS.map((column) => (
+            <div key={column.title}>
+              <p className="font-mono text-[12px] text-art-mint/75">{column.title}</p>
+              <ul className="mt-4 flex flex-col gap-2.5">
+                {column.links.map((link) => (
+                  <li key={link.href + link.label}>
+                    <Link
+                      href={link.href}
+                      className="focus-on-forest text-[14px] leading-snug text-sage transition-colors duration-150 hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className="flex flex-col gap-4 border-t border-forest-border pt-8 text-[13px] text-sage/80 md:flex-row md:items-center md:justify-between">
+          <p>
+            © {year} {siteConfig.name}. Made by Imagyn Studios.
+          </p>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {FOOTER_LINKS.legal.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="focus-on-forest transition-colors duration-150 hover:text-white">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a
+                href={`mailto:${siteConfig.supportEmail}`}
+                className="focus-on-forest transition-colors duration-150 hover:text-white"
+              >
+                {siteConfig.supportEmail}
+              </a>
+            </li>
+          </ul>
         </div>
       </Container>
     </footer>
-  );
-}
-
-function FooterColumn({
-  title,
-  links,
-  children,
-}: {
-  title: string;
-  links: { label: string; href: string }[];
-  children?: React.ReactNode;
-}) {
-  return (
-    <div>
-      <p className="text-[13px] font-semibold tracking-[0.01em] text-white">{title}</p>
-      <ul className="mt-4 flex flex-col gap-2.5">
-        {links.map((link) => (
-          <li key={link.href}>
-            <a
-              href={link.href}
-              className="text-[14px] text-sage transition-colors hover:text-white focus-visible:outline-lime"
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      {children}
-    </div>
   );
 }

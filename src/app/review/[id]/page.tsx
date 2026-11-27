@@ -52,7 +52,7 @@ export default async function ReviewPage({ params }: { params: Params }) {
   };
 
   return (
-    <Container as="main" className="py-8 md:py-12">
+    <Container as="div" className="py-8 md:py-12">
       <JsonLd data={jsonLd} />
 
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[12px] text-muted-foreground">
@@ -61,7 +61,7 @@ export default async function ReviewPage({ params }: { params: Params }) {
         <Link href={`/product/${review.product.slug}`} className="transition-colors hover:text-foreground">{review.product.name}</Link>
       </nav>
 
-      <article className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,300px)] lg:gap-12">
+      <article className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,300px)] lg:gap-12">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <Stars value={review.rating} size={17} />
@@ -69,9 +69,11 @@ export default async function ReviewPage({ params }: { params: Params }) {
             {review.importedFrom ? <ImportedBadge source={review.importedFrom} /> : null}
           </div>
 
-          {review.title ? (
-            <h1 className="mt-4 text-panel font-semibold leading-[1.15] tracking-[-0.035em]">{review.title}</h1>
-          ) : null}
+          {/* Every page needs one h1. A review without a title gets the same descriptive line
+              the page title uses, so the heading never disappears. */}
+          <h1 className="mt-4 text-panel font-semibold leading-[1.15] tracking-[-0.035em]">
+            {review.title || `${review.rating}-star review of ${review.product.name}`}
+          </h1>
 
           <p className="mt-4 whitespace-pre-wrap text-[16px] leading-relaxed">{review.content}</p>
 
@@ -113,7 +115,7 @@ export default async function ReviewPage({ params }: { params: Params }) {
             <Link href={`/product/${review.product.slug}`} className="mt-3 block">
               <div className="relative aspect-square overflow-hidden rounded-xl bg-accent-soft">
                 {review.product.image ? (
-                  <Image src={review.product.image} alt={review.product.name} fill sizes="300px" className="object-cover" />
+                  <Image src={review.product.image} alt="" fill sizes="300px" className="object-cover" />
                 ) : (
                   <span className="flex h-full w-full items-center justify-center text-[40px] font-semibold text-muted-foreground/50" aria-hidden="true">
                     {review.product.name.charAt(0).toUpperCase()}

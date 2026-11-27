@@ -1,64 +1,44 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/Container";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
-import { LinkCard } from "@/components/LinkCard";
-import { ClosingCTA } from "@/components/ClosingCTA";
+import { Block, CloseCta, LinkIndex, PageHero } from "@/components/page/kit";
 import { MERCHANT_SEGMENTS } from "@/lib/merchantSegments";
 import { pageMetadata } from "@/lib/seo";
+import { WidgetLab } from "@/widget-demo/WidgetLab";
 
 export const metadata: Metadata = pageMetadata({
   title: "Solutions",
-  description:
-    "Imagyn Reviews for wherever your Shopify store is today: a brand new store, a growing store automating its workflow, or a store switching platforms and bringing its reviews along.",
+  description: "Imagyn Reviews for new Shopify stores, growing stores and stores switching review apps, and how its widgets look on fashion, beauty, home, wellness and electronics stores.",
   path: "/solutions",
 });
 
 export default function SolutionsPage() {
   return (
     <>
-      <section className="pt-24 pb-20 md:pt-32 md:pb-24">
-        <Container>
-          <SectionHeading
-            level="h1"
-            eyebrow="Solutions"
-            title="The same platform, three different priorities."
-            description="What matters most from a review platform changes as a store grows. Find where your store is today."
-          />
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Solutions", href: "/solutions" },
+        ]}
+        label="Solutions"
+        title="The same product, a different first priority."
+        lede="A new store needs its first review, a growing store needs time back, and a store that is switching needs its history. Start from where you are."
+        secondary={{ label: "See pricing", href: "/pricing" }}
+      />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {MERCHANT_SEGMENTS.map((segment, index) => (
-            <Reveal key={segment.slug} delayMs={index * 80}>
-              <LinkCard
-                headingLevel="h2"
-                href={`/solutions/${segment.slug}`}
-                title={segment.name}
-                description={segment.summary}
-                ctaLabel="See priorities"
-              />
-            </Reveal>
-          ))}
-        </Container>
-      </section>
+      <Block index="01" label="By stage" title="Where is your store today?">
+        <LinkIndex links={MERCHANT_SEGMENTS.map((segment) => ({ label: segment.name, href: `/solutions/${segment.slug}`, note: segment.headline }))} />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Related</p>
-          <div className="flex flex-wrap gap-6">
-            <a href="/pricing" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Pricing →
-            </a>
-            <a href="/why-imagyn" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Why Imagyn →
-            </a>
-          </div>
-        </Container>
-      </section>
+      <Block
+        index="02"
+        label="By kind of store"
+        title="See it on a store like yours."
+        tone="surface"
+        lede="Five sample stores, each starting from the Brand Studio theme that suits it. Switch store, theme and screen size."
+      >
+        <WidgetLab slug="product-reviews" initialStore="fashion" label="Product Reviews widget on sample stores from five industries" />
+      </Block>
 
-      <ClosingCTA title="Wherever you are, start free." />
+      <CloseCta title="Start from where your store is." secondary={{ label: "See pricing", href: "/pricing" }} />
     </>
   );
 }

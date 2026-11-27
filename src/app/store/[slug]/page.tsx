@@ -51,16 +51,16 @@ export default async function StorePage({ params }: { params: Params }) {
   };
 
   return (
-    <Container as="main" className="py-8 md:py-12">
+    <Container as="div" className="py-8 md:py-12">
       <JsonLd data={jsonLd} />
 
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-[12px] text-muted-foreground">
         <Link href="/stores" className="transition-colors hover:text-foreground">Stores</Link>
       </nav>
 
-      <header className="grid gap-6 rounded-2xl border border-border bg-surface p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,280px)] md:p-8">
+      <header className="grid grid-cols-1 gap-6 rounded-2xl border border-border bg-surface p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,280px)] md:p-8">
         <div>
-          <h1 className="text-section font-semibold leading-[1.05] tracking-[-0.04em]">{store.name}</h1>
+          <h1 className="text-section font-medium leading-[1.05] tracking-[-0.04em]">{store.name}</h1>
           <div className="mt-4">
             <RatingSummary rating={store.averageRating} count={store.reviewCount} size="lg" />
           </div>

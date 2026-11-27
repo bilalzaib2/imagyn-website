@@ -120,7 +120,7 @@ export function ReviewCard({ review, showProduct = true }: { review: Review; sho
             <span className="min-w-0 flex-1">
               <Link
                 href={`/product/${review.product.slug}`}
-                className="block truncate text-[12px] font-medium transition-colors hover:text-lime"
+                className="block truncate text-[12px] font-medium transition-colors hover:text-brand"
               >
                 {review.product.name}
               </Link>
@@ -160,7 +160,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
           <ImageFallback name={product.name} className="h-full w-full text-[34px]" />
         )}
         {product.verifiedCount > 0 ? (
-          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-[3px] text-[10px] font-semibold text-lime backdrop-blur-sm">
+          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-[3px] text-[10px] font-semibold text-brand backdrop-blur-sm">
             {formatCount(product.verifiedCount)} verified
           </span>
         ) : null}
@@ -214,7 +214,7 @@ export function StoreCard({ store }: { store: StoreSummary }) {
       </div>
 
       {store.verifiedCount > 0 ? (
-        <p className="mt-2.5 text-[11px] font-medium text-lime">
+        <p className="mt-2.5 text-[11px] font-medium text-brand">
           {formatCount(store.verifiedCount)} verified {plural(store.verifiedCount, "purchase", "purchases")}
         </p>
       ) : null}

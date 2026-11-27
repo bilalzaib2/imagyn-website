@@ -1,98 +1,86 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container } from "@/components/Container";
-import { Eyebrow } from "@/components/Section";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
-import { LinkCard } from "@/components/LinkCard";
-import { NumberedList } from "@/components/NumberedList";
-import { ClosingCTA } from "@/components/ClosingCTA";
-import { AISummaryVisual } from "@/components/visuals/AISummaryVisual";
-import { AI_SURFACES } from "@/lib/aiSurfaces";
+import { AiBand } from "@/components/home/AiBand";
+import { ManageDemo } from "@/components/home/Lifecycle";
+import { Block, CloseCta, LinkIndex, PageHero, Questions, Rows, Stage } from "@/components/page/kit";
+import { PLAN_PRICE, PLAN_TRIAL_DAYS } from "@/lib/plans";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Insights",
+  title: "AI review summaries and replies",
   description:
-    "Every product gets a plain language AI summary of what reviewers consistently praise and flag, refreshed automatically as new reviews come in.",
+    "AI review summaries for each product and for the whole store, and reply drafts in three voices. Built only from your approved reviews, shown nothing until generated. Part of Imagyn Reviews Pro.",
   path: "/ai",
 });
 
-const DETAILS = [
-  { title: "Generated from real reviews", description: "Every summary is built only from your store's own approved reviews, never invented, never generic." },
-  { title: "Refreshes automatically", description: "As enough new approved reviews accumulate on a product, the summary regenerates on its own." },
-  { title: "Surfaced where you already work", description: "Shown in the moderation queue, the product detail page, and the dashboard's AI Spotlight, no separate report to check." },
+// What exists: ProductAiSummary and StoreAiSummary (app/services/aiSummary.server.ts, both
+// gated on canUseAI, product summaries regenerate automatically past a review threshold), and
+// AI reply drafts with three tones (aiReplyDraft.server.ts, ai/replyTone.shared.ts). No
+// translation, no sentiment scores, no keyword extraction: none of those ship.
+
+const QUESTIONS = [
+  { q: "Which plan includes the AI features?", a: `Pro, at ${PLAN_PRICE} a month after a ${PLAN_TRIAL_DAYS}-day free trial. Summaries, reply drafts and the two AI summary widgets are all part of Pro.` },
+  { q: "What does the AI read?", a: "Only your store's own approved reviews. A product summary reads that product's reviews; the store summary reads all of them. Hidden and pending reviews are left out." },
+  { q: "Does a summary update by itself?", a: "A product summary regenerates on its own once enough new approved reviews have arrived. You can also regenerate a summary from the app at any time." },
+  { q: "Will it reply to customers for me?", a: "No. It drafts a reply for you to read, edit and send. Nothing is ever posted automatically." },
+  { q: "Will the summary replace individual reviews?", a: "No. It sits above or beside the reviews, says how many it read, and every review stays visible." },
 ];
 
 export default function AiPage() {
   return (
     <>
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-        <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <Eyebrow>AI Insights</Eyebrow>
-            <h1 className="text-hero font-semibold leading-[1.08] tracking-[-0.035em] text-foreground">
-              Know what customers think, without reading every review.
-            </h1>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              A plain language summary of the themes across every approved review for a product, what people
-              consistently praise, what they flag, and a clear recommendation. Generated from your real data, never
-              fabricated.
-            </p>
-            <div className="mt-2 flex flex-wrap gap-4">
-              <Button href={siteConfig.appStoreUrl} size="lg">
-                Get Started
-              </Button>
-              <Button href="/features" variant="secondary" size="lg">
-                See all features
-              </Button>
-            </div>
-          </div>
-          <Reveal>
-            <AISummaryVisual />
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Features", href: "/features" },
+          { name: "AI", href: "/ai" },
+        ]}
+        label="AI · Pro"
+        title="A hundred reviews, read for the shopper who will not."
+        lede="Imagyn reads your approved reviews and writes down what they agree on, including the criticism. It drafts replies in your chosen voice. Nothing appears on your store until you have generated it."
+        secondary={{ label: "See pricing", href: "/pricing" }}
+        note={`Part of Pro: ${PLAN_PRICE} a month after a ${PLAN_TRIAL_DAYS}-day free trial.`}
+      />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="Two summaries" title="One for a product, one for your whole store." align="left" />
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {AI_SURFACES.map((surface, index) => (
-              <Reveal key={surface.slug} delayMs={index * 80}>
-                <LinkCard href={`/ai/${surface.slug}`} title={surface.name} description={surface.summary} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <AiBand index="01" />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="How it works" title="From review volume to a decision, automatically." align="left" />
-          <div className="mt-14">
-            <NumberedList items={DETAILS} />
-          </div>
-        </Container>
-      </section>
+      <Block index="02" label="Summaries" title="One for each product, one for the store.">
+        <LinkIndex
+          links={[
+            { label: "Product AI Summary", href: "/ai/product-summary", note: "What reviewers of one product agree on, with a recommendation.", pro: true },
+            { label: "Store AI Summary", href: "/ai/store-summary", note: "Every approved review in the store, synthesised once.", pro: true },
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Related</p>
-          <div className="flex flex-wrap gap-6">
-            <Link href="/widgets" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Widgets →
-            </Link>
-            <a href="/features" className="text-[15px] font-medium text-foreground hover:text-accent">
-              All features →
-            </a>
-          </div>
-        </Container>
-      </section>
+      <Block index="03" label="Replies" title="A draft in your voice, never an automatic reply." tone="surface" lede="Choose friendly, direct or elegant. The draft responds to what the customer actually said, and waits for you to edit and send it.">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-center">
+          <Rows
+            items={[
+              { title: "Friendly", body: "Warm and specific. Thanks them for what they actually said." },
+              { title: "Direct", body: "Short and plain. Leads with the answer and skips the pleasantries." },
+              { title: "Elegant", body: "Composed and measured, the way a long-established boutique writes." },
+            ]}
+          />
+          <Stage>
+            <ManageDemo />
+          </Stage>
+        </div>
+      </Block>
 
-      <ClosingCTA title="Let your reviews tell you what's working." />
+      <Block index="04" label="Where it appears" title="In the app and on your storefront.">
+        <Rows
+          columns={3}
+          items={[
+            { title: "On the product page", body: "In the Product Reviews widget, or as its own Product AI Summary block." },
+            { title: "Across the store", body: "The Store AI Summary block, and optionally inside Store Reviews and the Review Carousel." },
+            { title: "In the app", body: "Beside each review in the queue, and as the dashboard's AI Spotlight." },
+          ]}
+        />
+      </Block>
+
+      <Questions items={QUESTIONS} index="05" />
+
+      <CloseCta title="Let your reviews tell you what's working." secondary={{ label: "See pricing", href: "/pricing" }} />
     </>
   );
 }

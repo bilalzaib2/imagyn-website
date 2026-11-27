@@ -1,105 +1,75 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container } from "@/components/Container";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
-import { InfoCard } from "@/components/InfoCard";
-import { ClosingCTA } from "@/components/ClosingCTA";
-import { DistributionVisual } from "@/components/visuals/DistributionVisual";
+import { Block, CloseCta, LinkIndex, PageHero, Rows } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Integrations",
   description:
-    "Imagyn Reviews is built natively on Shopify, and distributes your reviews to Google Shopping, a public review site, and any system that reads plain JSON.",
+    "Native on Shopify: theme blocks, an admin customer block, a Shopify Flow trigger and Shopify discounts, plus a Google Shopping feed, JSON feed and structured data.",
   path: "/integrations",
 });
 
-const INTEGRATIONS = [
-  {
-    name: "Shopify",
-    status: "Native",
-    description: "Built directly on the Shopify Admin API and Theme App Extensions, no separate account, no iframe hack, no data export required.",
-  },
-  {
-    name: "Google Shopping",
-    status: "Live",
-    description: "A Merchant Center ready review feed, kept in sync with your approved reviews, no manual export.",
-  },
-  {
-    name: "Public Review Site",
-    status: "Live",
-    description: "A shareable, public review page for every product, for an email signature, social bio, or ad landing page.",
-  },
-  {
-    name: "JSON Feed",
-    status: "Live",
-    description: "A plain JSON review feed for any ad network, affiliate feed, or script that isn't Google Merchant Center.",
-  },
-];
+// Every row is a shipped piece of the app: the theme extension (extensions/imagyn-review-widgets),
+// the admin block (extensions/customer-reviews-admin-block, admin.customer-details.block.render),
+// the Flow trigger (extensions/review-created-flow-trigger, "Review Created"), discounts
+// (services/shopifyDiscount.server.ts), feeds (routes/feeds.google-reviews.$token and
+// feeds.reviews-json.$token), structured data (services/structuredData) and the public review
+// site (routes/reviews-site.$slug). This page deliberately lists a handful of real connections
+// rather than a directory: there is no third-party integration marketplace.
 
 export default function IntegrationsPage() {
   return (
     <>
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-        <Container>
-          <SectionHeading
-            level="h1"
-            eyebrow="Integrations"
-            title="Native on Shopify. Distributed everywhere else."
-            description="Imagyn Reviews doesn't just live on your storefront, your reviews reach the channels that actually drive traffic."
-          />
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Features", href: "/features" },
+          { name: "Integrations", href: "/integrations" },
+        ]}
+        label="Integrations"
+        title="Native on Shopify. Published where shoppers look."
+        lede="Imagyn is built on Shopify's own extension points, so there is no separate account, no script tag and no data export. The same approved reviews then reach Google and anything that reads a feed."
+        secondary={{ label: "See all features", href: "/features" }}
+      />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          <Reveal>
-            <DistributionVisual />
-          </Reveal>
-          <div className="flex flex-col gap-5 order-1 lg:order-2">
-            <h2 className="text-subsection font-semibold leading-[1.15] tracking-[-0.035em] text-foreground">
-              The same approved reviews, everywhere a customer might look.
-            </h2>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              A review your customer leaves once shows up on your product page, your storefront widgets, Google
-              Shopping search results, and your public review site, kept in sync automatically as reviews are
-              approved, edited or removed.
-            </p>
-          </div>
-        </Container>
-      </section>
+      <Block index="01" label="Inside Shopify" title="Built on the platform, not bolted onto it.">
+        <Rows
+          columns={2}
+          items={[
+            { title: "Theme app blocks and embeds", body: "All ten widgets are added from the Theme Editor, with no theme code and nothing left behind if you uninstall." },
+            { title: "Customer reviews in Shopify admin", body: "A block on each customer's page in Shopify admin shows the reviews they have left." },
+            { title: "Shopify Flow", body: "A “Review Created” trigger fires when a customer submits a review, so you can notify a team, tag a customer or start any Flow." },
+            { title: "Shopify discounts", body: "Review rewards, coupons and referral codes are real Shopify discounts, redeemed at your normal checkout." },
+            { title: "Orders and fulfilment", body: "Requests are sent after Shopify marks an order fulfilled, and Verified Buyer marks come from real orders." },
+            { title: "Shopify billing", body: "Pro is billed on your regular Shopify invoice. There is no separate payment method." },
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {INTEGRATIONS.map((item, index) => (
-              <Reveal key={item.name} delayMs={index * 80}>
-                <InfoCard title={item.name} description={item.description} badge={item.status} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <Block index="02" label="Beyond the storefront" title="The same reviews, everywhere else." tone="surface" lede="Kept in sync as reviews are approved, edited or removed.">
+        <Rows
+          columns={2}
+          items={[
+            { title: "Google Shopping review feed", body: "A product review feed in the format Google Merchant Center accepts, from a private URL." },
+            { title: "Structured data", body: "Product, rating and review markup on your product pages, which search engines use for star ratings in results." },
+            { title: "JSON feed", body: "The same approved reviews as JSON, for an ad platform, an affiliate network or your own script." },
+            { title: "Public review site", body: "A shareable page of your approved reviews for each product, for an email signature, a social profile or an ad." },
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Related</p>
-          <div className="flex flex-wrap gap-6">
-            <a href="/public-review-site" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Public Review Site →
-            </a>
-            <Link href="/import" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Import & Migration →
-            </Link>
-            <a href="/features" className="text-[15px] font-medium text-foreground hover:text-accent">
-              All features →
-            </a>
-          </div>
-        </Container>
-      </section>
+      <Block index="03" label="Related" title="Where to go next.">
+        <LinkIndex
+          links={[
+            { label: "Public review site", href: "/public-review-site", note: "Your reviews, off your storefront." },
+            { label: "Rewards, coupons and referrals", href: "/rewards", note: "Built on Shopify discounts." },
+            { label: "Review requests", href: "/review-requests", note: "Triggered by Shopify fulfilment." },
+            { label: "Import and migration", href: "/import", note: "Bring reviews from another app." },
+          ]}
+        />
+      </Block>
 
-      <ClosingCTA title="Reviews that work as hard as your storefront." />
+      <CloseCta title="Reviews that work as hard as your storefront." secondary={{ label: "See pricing", href: "/pricing" }} />
     </>
   );
 }

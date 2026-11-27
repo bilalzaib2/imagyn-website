@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
+// The demonstration styles (hero stage, lifecycle, playground, AI, migration). Shared by the
+// homepage and the feature pages that reuse its demonstrations, so loaded once here.
+import "@/components/home/home.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { MotionProvider } from "@/components/MotionProvider";
 import { siteConfig } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -47,7 +51,7 @@ const softwareApplicationJsonLd = {
   operatingSystem: "Web",
   description: siteConfig.description,
   url: siteConfig.url,
-  image: `${siteConfig.url}/logo.svg`,
+  image: `${siteConfig.url}/logo-mono.svg`,
   // Both real, live plans — see /pricing. Never add a rating/review count here without a
   // genuine, displayed aggregate to back it.
   offers: [
@@ -76,7 +80,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Imagyn Studios",
   url: siteConfig.url,
-  logo: `${siteConfig.url}/logo.svg`,
+  logo: `${siteConfig.url}/logo-mono.svg`,
 };
 
 const websiteJsonLd = {
@@ -92,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`h-full antialiased ${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <script
           type="application/ld+json"
@@ -112,13 +116,11 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <MotionProvider>
-          <Header />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </MotionProvider>
+        <Header />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

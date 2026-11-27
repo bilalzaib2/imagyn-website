@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Container } from "@/components/Container";
-import { Eyebrow } from "@/components/Section";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
-import { ClosingCTA } from "@/components/ClosingCTA";
-import { JsonLd } from "@/components/JsonLd";
+import { Block, Checklist, CloseCta, LinkIndex, PageHero } from "@/components/page/kit";
 import { IMPORT_SOURCES, getImportSource } from "@/lib/importSources";
-import { getMigrationGuide } from "@/lib/migrationGuides";
-import { getComparison } from "@/lib/comparisons";
-import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
+import { MIGRATION_GUIDES } from "@/lib/migrationGuides";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return IMPORT_SOURCES.map((source) => ({ source: source.slug }));
@@ -20,12 +12,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ source: string }> }): Promise<Metadata> {
   const { source: slug } = await params;
   const source = getImportSource(slug);
-  if (!source) {
-    return pageMetadata({ title: "Import source", description: "", path: `/import/${slug}` });
-  }
+  if (!source) return pageMetadata({ title: "Import source", description: "", path: `/import/${slug}` });
   return pageMetadata({
-    title: `Import from ${source.name}`,
-    description: `${source.summary} Bring your ${source.name} reviews to Imagyn with a full preview before anything is committed.`,
+    title: `Import reviews from ${source.slug === "csv" ? "a CSV" : source.name}`,
+    description: `${source.summary} Product matching, duplicate protection, a dry run and undo, on every Imagyn Reviews plan.`,
     path: `/import/${source.slug}`,
   });
 }
@@ -33,100 +23,39 @@ export async function generateMetadata({ params }: { params: Promise<{ source: s
 export default async function ImportSourcePage({ params }: { params: Promise<{ source: string }> }) {
   const { source: slug } = await params;
   const source = getImportSource(slug);
-  if (!source) {
-    notFound();
-  }
-
-  const otherSources = IMPORT_SOURCES.filter((s) => s.slug !== source.slug);
-  const migrationGuide = getMigrationGuide(source.slug);
-  const comparison = getComparison(source.slug);
+  if (!source) notFound();
+  const guide = MIGRATION_GUIDES.find((item) => item.slug === source.slug);
+  const name = source.slug === "csv" ? "a CSV" : source.name;
 
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Import & Migration", path: "/import" },
-          { name: source.name, path: `/import/${source.slug}` },
-        ])}
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Import", href: "/import" },
+          { name: source.slug === "csv" ? "CSV" : source.name, href: `/import/${source.slug}` },
+        ]}
+        label={source.status === "verified" ? "Import · Verified on real exports" : "Import · Built to the documented format"}
+        title={`Import reviews from ${name}.`}
+        lede={source.description}
+        secondary={guide ? { label: "Full migration guide", href: `/migrate/${guide.slug}` } : { label: "All sources", href: "/import" }}
       />
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-        <Container>
-          <Eyebrow>Import & Migration</Eyebrow>
-          <h1 className="mt-4 text-hero font-semibold leading-[1.08] tracking-[-0.035em] text-foreground">
-            Import from {source.name}.
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{source.description}</p>
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Button href={siteConfig.appStoreUrl} size="lg">
-              Get Started
-            </Button>
-            <Button href="/import" variant="secondary" size="lg">
-              See every source
-            </Button>
-          </div>
-          {migrationGuide ? (
-            <p className="mt-6 text-[15px] text-muted-foreground">
-              Migrating from {source.name}?{" "}
-              <a href={`/migrate/${migrationGuide.slug}`} className="font-medium text-foreground hover:text-accent">
-                Read the full step by step migration guide →
-              </a>
-            </p>
-          ) : null}
-        </Container>
-      </section>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="What imports" title="What a real import brings over." align="left" />
-          <ul className="mt-10 flex max-w-2xl flex-col gap-4">
-            {source.whatImports.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[15px] text-foreground">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <Block index="01" label="What imports" title="Every field the export carries." lede={source.honestNote}>
+        <Checklist items={source.whatImports} />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <Reveal className="rounded-[28px] border border-border bg-surface p-8 md:p-10">
-            <p className="text-sm font-semibold text-foreground">
-              {source.status === "verified" ? "Verified status" : "Honest status"}
-            </p>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{source.honestNote}</p>
-          </Reveal>
-        </Container>
-      </section>
+      <Block index="02" label="Other sources" title="Coming from somewhere else?" tone="surface">
+        <LinkIndex
+          links={IMPORT_SOURCES.filter((item) => item.slug !== source.slug).map((item) => ({
+            label: item.slug === "csv" ? "Any CSV" : item.name,
+            href: `/import/${item.slug}`,
+            note: item.summary,
+          }))}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Other sources</p>
-          <div className="flex flex-wrap gap-6">
-            {otherSources.map((other) => (
-              <a
-                key={other.slug}
-                href={`/import/${other.slug}`}
-                className="text-[15px] font-medium text-foreground hover:text-accent"
-              >
-                {other.name} →
-              </a>
-            ))}
-            <a href="/trust" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Trust & Certification →
-            </a>
-            {comparison ? (
-              <a href={`/compare/${comparison.slug}`} className="text-[15px] font-medium text-foreground hover:text-accent">
-                Imagyn Reviews vs {comparison.name} →
-              </a>
-            ) : null}
-          </div>
-        </Container>
-      </section>
-
-      <ClosingCTA title={`Bring your ${source.name} reviews with you.`} />
+      <CloseCta title={`Bring your reviews from ${name}.`} lede="Imports are unlimited on every plan. A dry run shows every row before anything is written." />
     </>
   );
 }

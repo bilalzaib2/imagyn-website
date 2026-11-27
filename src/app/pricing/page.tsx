@@ -1,337 +1,234 @@
-import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { ClosingCTA } from "@/components/ClosingCTA";
-import { JsonLd } from "@/components/JsonLd";
-import { pageMetadata, faqJsonLd } from "@/lib/seo";
+import { Container } from "@/components/Container";
+import { ProLabel } from "@/components/home/parts";
+import { Block, Checklist, CloseCta, PageHero, Questions, Rows } from "@/components/page/kit";
 import { siteConfig } from "@/lib/constants";
+import { FREE_FEATURES as FREE, PLAN_PRICE, PLAN_TRIAL_DAYS, PRO_FEATURES as PRO } from "@/lib/plans";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing",
-  description:
-    "Simple, transparent pricing for Imagyn Reviews. Free plan with unlimited reviews, or Pro for AI summaries and full brand control.",
+  description: `Imagyn Reviews is free for unlimited reviews and review requests. Pro is ${PLAN_PRICE} a month after a ${PLAN_TRIAL_DAYS}-day free trial, for AI summaries, automatic reminders and Brand Studio.`,
   path: "/pricing",
 });
 
-type PlanFeature = { label: string; comingSoon?: boolean };
+// Every row is checked against the app: app/services/billing/plans.ts for what each plan is
+// sold as, and app/services/permissions.ts plus the enforcement point named beside each Pro row
+// for what each plan can actually do. A capability with no enforcement point and no shipped UI
+// is not listed. Nothing is marked "coming soon": unbuilt features are simply absent.
 
-// Mirrors app/services/billing/plans.ts in the imagyn-reviews repo exactly, a separate
-// codebase, so this is kept in sync by hand. Only two plans are ever merchant-facing there
-// (PLAN_ORDER = ["starter", "growth"]); a third "Scale" tier exists in that file only to
-// preserve existing subscribers' entitlements and must never appear here. `comingSoon`
-// mirrors that file's own flag, a feature only renders without the tag if it has a real
-// enforcement point in the app today. Update both files together.
-const PLANS: {
-  id: string;
-  name: string;
-  price: string;
-  trial: string | null;
-  tagline: string;
-  features: PlanFeature[];
-  popular: boolean;
-}[] = [
-  {
-    id: "starter",
-    name: "Free",
-    price: "Free",
-    trial: null,
-    tagline: "Everything you need to start collecting reviews, free, no limits on the core.",
-    features: [
-      { label: "Unlimited reviews" },
-      { label: "Unlimited review requests" },
-      { label: "Automated initial review request emails" },
-      { label: "Email Studio, customize your review request email" },
-      { label: "Photo reviews" },
-      { label: "Video reviews" },
-      { label: "Review widgets & rating badges" },
-      { label: "Moderation & merchant replies" },
-      { label: "Unlimited CSV imports" },
-      { label: "Verified buyer badge" },
-      { label: "Helpful voting" },
-      { label: "Core analytics" },
-      { label: "SEO structured data" },
-      { label: "Community support" },
-    ],
-    popular: false,
-  },
-  {
-    id: "growth",
-    name: "Pro",
-    price: "$9.99",
-    trial: "7-day free trial",
-    tagline: "For stores that want AI, deeper automation, and full brand control.",
-    features: [
-      { label: "Everything in Free" },
-      { label: "Video Reviews Carousel" },
-      { label: "AI review summaries" },
-      { label: "Automatic email reminders (3 & 7 days)" },
-      { label: "Multiple email templates & reminder emails" },
-      { label: "Advanced email styling", comingSoon: true },
-      { label: "Advanced analytics", comingSoon: true },
-      { label: "Custom branding" },
-      { label: "Multiple widget themes" },
-      { label: "Brand Studio" },
-      { label: "Priority support" },
-    ],
-    popular: true,
-  },
-];
 
-type ComparisonRow = { label: string; free: boolean | "soon"; pro: boolean | "soon" };
-type ComparisonCategory = { name: string; rows: ComparisonRow[] };
 
-// A category grouped comparison, not a flat feature dump, so a merchant can scan by the job
-// they actually have rather than an alphabetical list. Mirrors app/services/billing/plans.ts
-// and permissions.ts (kept in sync by hand, same as PLANS above): a row shows Free as
-// available whenever permissions.ts grants it with no plan gate at all.
-const COMPARISON: ComparisonCategory[] = [
+type Cell = boolean | string;
+const TABLE: { name: string; rows: { label: string; free: Cell; pro: Cell }[] }[] = [
   {
     name: "Collect",
     rows: [
-      { label: "Unlimited reviews and review requests", free: true, pro: true },
-      { label: "Automated initial review request emails", free: true, pro: true },
-      { label: "Automatic email reminders", free: false, pro: true },
-      { label: "Multiple email templates", free: false, pro: true },
+      { label: "Reviews and review requests", free: "Unlimited", pro: "Unlimited" },
+      { label: "Automatic request after fulfilment", free: true, pro: true },
+      { label: "Manual requests by order, customer or CSV", free: true, pro: true },
+      { label: "One-tap star rating in the request email", free: true, pro: true },
+      { label: "Automatic reminder emails (3 and 7 days by default)", free: false, pro: true },
       { label: "Photo and video reviews", free: true, pro: true },
+    ],
+  },
+  {
+    name: "Email",
+    rows: [
+      { label: "Email Studio: copy, colours, type, layout, logos", free: true, pro: true },
+      { label: "Edit request and reminder templates", free: true, pro: true },
+      { label: "Your brand name as the sender", free: false, pro: true },
+      { label: "Remove “Powered by Imagyn Reviews”", free: false, pro: true },
     ],
   },
   {
     name: "Manage",
     rows: [
-      { label: "Moderation rules and merchant replies", free: true, pro: true },
-      { label: "Helpful voting", free: true, pro: true },
+      { label: "Moderation by minimum rating and banned words", free: true, pro: true },
+      { label: "Merchant replies", free: true, pro: true },
+      { label: "AI reply drafts", free: false, pro: true },
+      { label: "Helpful votes", free: true, pro: true },
+      { label: "Analytics", free: true, pro: true },
+      { label: "CSV export", free: true, pro: true },
     ],
   },
   {
-    name: "Display and brand",
+    name: "Display",
     rows: [
-      { label: "Review widgets and rating badges", free: true, pro: true },
-      // Collecting video reviews is free on every plan; the dedicated carousel that displays
-      // them is the Pro surface. Both halves are stated so the row can't read as "video
-      // reviews are paid".
-      { label: "Photo and video reviews", free: true, pro: true },
-      { label: "Video Reviews Carousel widget", free: false, pro: true },
-      { label: "Multiple widget themes", free: false, pro: true },
-      { label: "Brand Studio and custom branding", free: false, pro: true },
+      { label: "Product Reviews, Rating Badge, Collection Rating Badge", free: true, pro: true },
+      { label: "Review Carousel, Store Reviews, Floating Reviews, Trust Badge", free: true, pro: true },
+      { label: "Grid and carousel layouts for the reviews widget", free: "List", pro: true },
+      { label: "Video Reviews Carousel", free: false, pro: true },
+      { label: "Product and Store AI Summary blocks", free: false, pro: true },
+      { label: "Brand Studio themes, styles and per-widget looks", free: false, pro: true },
+      { label: "Public review site", free: true, pro: true },
     ],
   },
   {
-    name: "AI and analytics",
-    rows: [
-      { label: "Core analytics", free: true, pro: true },
-      { label: "AI review summaries", free: false, pro: true },
-      { label: "Advanced analytics", free: false, pro: "soon" },
-    ],
-  },
-  {
-    name: "Grow",
-    rows: [
-      { label: "Review Rewards, Coupons and Referrals", free: true, pro: true },
-    ],
-  },
-  {
-    name: "Trust and migration",
+    name: "Trust and search",
     rows: [
       { label: "Verified Buyer badge", free: true, pro: true },
-      { label: "Trust and Certification", free: true, pro: true },
-      { label: "Import and Migration, unlimited", free: true, pro: true },
+      { label: "Trust certification", free: true, pro: true },
       { label: "SEO structured data", free: true, pro: true },
+      { label: "Google Shopping review feed", free: true, pro: true },
     ],
   },
   {
-    name: "Support",
+    name: "Grow and switch",
     rows: [
-      { label: "Community support", free: true, pro: true },
-      { label: "Priority support", free: false, pro: true },
+      { label: "Rewards, coupons and referrals", free: true, pro: true },
+      { label: "Imports from Judge.me, Loox, Stamped, Ali Reviews, CSV", free: "Unlimited", pro: "Unlimited" },
+      { label: "Support", free: "Email", pro: "Priority" },
     ],
   },
 ];
 
-const FAQS = [
+function CellMark({ value, forest = false }: { value: Cell; forest?: boolean }) {
+  if (typeof value === "string") return <span className="text-[12.5px] text-foreground sm:text-[13.5px]">{value}</span>;
+  if (!value) return <span className="text-muted-foreground" aria-label="Not included">&mdash;</span>;
+  return (
+    <svg width="16" height="16" viewBox="0 0 14 14" className={forest ? "text-brand" : "text-brand"} role="img" aria-label="Included">
+      <path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+const QUESTIONS = [
+  { q: "Do I need a card to start?", a: `No. The Free plan has no time limit and asks for no card. Pro starts with a ${PLAN_TRIAL_DAYS}-day free trial, and Shopify only charges after it ends.` },
   {
-    q: "Do I need a credit card to start?",
-    a: "No. The Free plan has no time limit and no card required. Pro includes a 7-day free trial before you're charged.",
+    q: "Is anything on Free limited by volume?",
+    a: "No. Reviews, review requests and imports are unlimited on both plans. The price does not change with your order count or your review count.",
   },
-  {
-    q: "Can I change plans later?",
-    a: "Yes, upgrade or downgrade at any time from the app's Billing page. Changes take effect immediately, and Shopify handles billing on your store's regular invoice.",
-  },
+  { q: "How am I billed?", a: "Through Shopify, on your store's regular Shopify invoice. You upgrade, downgrade or cancel from the Billing screen inside the app." },
   {
     q: "What happens to my reviews if I downgrade?",
-    a: "Nothing is ever deleted, hidden, or limited. Review collection, requests, widgets, and moderation are unlimited on the Free plan, downgrading only turns off Pro only features like AI summaries and Brand Studio.",
+    a: "Nothing is deleted or hidden. Pro features switch off: AI summaries stop showing, reminders stop sending, the reviews widget returns to the list layout, and the Video Reviews Carousel stops rendering. Every review, photo and video you collected stays.",
   },
-  {
-    q: "Is there a setup fee?",
-    a: "No setup fees, ever. Pricing is a flat monthly rate billed through Shopify.",
-  },
+  { q: "Is there a setup fee or a contract?", a: "No setup fee, no contract. Pro is billed monthly and can be cancelled at any time." },
 ];
 
 export default function PricingPage() {
   return (
     <>
-      <JsonLd data={faqJsonLd(FAQS)} />
-      <section className="pt-24 pb-20 md:pt-32 md:pb-24">
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Pricing", href: "/pricing" },
+        ]}
+        label="Pricing"
+        title="Two plans. Neither one counts your orders."
+        lede="The Free plan is the whole core product with no review limit and no time limit. Pro is one flat price for AI, automation and full brand control, billed through Shopify."
+        primary={null}
+      />
+
+      <section className="pb-[var(--section-y-tight)]">
         <Container>
-          <SectionHeading
-            level="h1"
-            eyebrow="Pricing"
-            title="Simple pricing that grows with your store."
-            description="Start free, with no limits on the core. Upgrade only when you want AI summaries and full brand control."
-          />
-        </Container>
-      </section>
-
-      <section className="pb-24 md:pb-32">
-        <Container>
-          <div className="mx-auto grid grid-cols-1 max-w-3xl gap-6 md:grid-cols-2">
-            {PLANS.map((plan) => (
-              <div
-                key={plan.id}
-                className={`flex flex-col rounded-[28px] border bg-surface p-8 ${
-                  plan.popular
-                    ? "border-accent shadow-elevated md:scale-[1.02]"
-                    : "border-border"
-                }`}
-              >
-                {plan.popular ? (
-                  <span className="mb-4 inline-flex w-fit items-center rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
-                    Most Popular
-                  </span>
-                ) : null}
-                <h2 className="text-xl font-semibold text-foreground">{plan.name}</h2>
-                <p className="mt-4 flex items-baseline gap-1">
-                  <span className="text-4xl font-semibold tracking-[-0.02em] text-foreground">
-                    {plan.price}
-                  </span>
-                  {plan.price !== "Free" ? (
-                    <span className="text-sm text-muted-foreground">/month</span>
-                  ) : null}
-                </p>
-                {plan.trial ? (
-                  <p className="mt-1 text-sm text-accent">{plan.trial}</p>
-                ) : null}
-                <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-                  {plan.tagline}
-                </p>
-
-                <ul className="mt-8 flex flex-col gap-3">
-                  {plan.features.map((feature) => (
-                    <li
-                      key={feature.label}
-                      className={`flex items-start gap-3 text-[15px] ${
-                        feature.comingSoon ? "text-muted-foreground" : "text-foreground"
-                      }`}
-                    >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>
-                        {feature.label}
-                        {feature.comingSoon ? (
-                          <span className="ml-2 inline-flex items-center rounded-full bg-surface px-2 py-0.5 text-xs font-semibold text-muted-foreground">
-                            Coming soon
-                          </span>
-                        ) : null}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Shopify apps install once from the App Store; plan selection and
-                   upgrades happen inside the app's own Billing page afterward (see the FAQ
-                   below), so both plans point new visitors to the same install listing
-                   rather than to the merchant dashboard directly. */}
-                <Button
-                  href={siteConfig.appStoreUrl}
-                  variant={plan.popular ? "primary" : "secondary"}
-                  size="md"
-                  className="mt-10 w-full"
-                >
-                  {plan.id === "starter" ? "Get Started Free" : `Start ${plan.name}`}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <article className="flex flex-col rounded-[20px] border border-border bg-surface p-8 md:p-10">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-[22px] font-medium tracking-[-0.02em] text-foreground">Free</h2>
+                <p className="font-mono text-[12px] text-muted-foreground">No card, no time limit</p>
+              </div>
+              <p className="mt-6 text-[64px] font-medium leading-none tracking-[-0.05em] tabular text-foreground">$0</p>
+              <p className="mt-4 max-w-[26rem] text-[15.5px] leading-[1.55] text-muted-foreground">Everything you need to collect, moderate and show reviews.</p>
+              <div className="mt-8 border-t border-border pt-7">
+                <Checklist items={FREE} />
+              </div>
+              <div className="mt-auto pt-9">
+                <Button href={siteConfig.appStoreUrl} variant="secondary" size="lg" className="w-full">
+                  Install free on Shopify
                 </Button>
               </div>
-            ))}
+            </article>
+
+            <article className="relative flex flex-col overflow-hidden rounded-[20px] bg-forest p-8 text-white md:p-10">
+              <span aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-art-teal opacity-60 blur-3xl" />
+              <div className="relative flex items-baseline justify-between gap-4">
+                <h2 className="text-[22px] font-medium tracking-[-0.02em]">Pro</h2>
+                <p className="font-mono text-[12px] text-art-mint">{PLAN_TRIAL_DAYS}-day free trial</p>
+              </div>
+              <p className="relative mt-6 flex items-baseline gap-2">
+                <span className="text-[64px] font-medium leading-none tracking-[-0.05em] tabular">{PLAN_PRICE}</span>
+                <span className="text-[15px] text-sage">a month</span>
+              </p>
+              <p className="relative mt-4 max-w-[26rem] text-[15.5px] leading-[1.55] text-sage">Everything in Free, plus:</p>
+              <div className="relative mt-8 border-t border-forest-border pt-7">
+                <Checklist items={PRO} tone="forest" />
+              </div>
+              <div className="relative mt-auto pt-9">
+                <Button href={siteConfig.appStoreUrl} variant="mint" size="lg" className="w-full">
+                  Start the {PLAN_TRIAL_DAYS}-day trial
+                </Button>
+              </div>
+            </article>
           </div>
         </Container>
       </section>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="Full comparison" title="Every job, and which plan covers it." align="left" />
-          <Link href="/compare" className="mt-4 inline-block text-[15px] font-medium text-foreground hover:text-accent">
-            Comparing against Judge.me, Loox or Stamped? See the full breakdown →
-          </Link>
-          <div className="relative mt-12 overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-left">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="py-3 pr-4 text-sm font-semibold text-muted-foreground">Feature</th>
-                  <th className="w-28 py-3 text-center text-sm font-semibold text-foreground">Free</th>
-                  <th className="w-28 py-3 text-center text-sm font-semibold text-foreground">Pro</th>
+      <Block index="01" label="Compare" title="Every feature, by plan." lede="Checked against what the app enforces today. Anything not built yet is not on this list.">
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left">
+            <caption className="sr-only">Features included in the Free and Pro plans</caption>
+            <thead className="sticky top-[68px] z-10 bg-background">
+              <tr className="border-b border-border-strong">
+                <th scope="col" className="py-4 pr-4 font-mono text-[12px] font-normal text-muted-foreground">
+                  Feature
+                </th>
+                <th scope="col" className="w-16 py-4 text-center text-[15px] font-medium text-foreground sm:w-28">
+                  Free
+                </th>
+                <th scope="col" className="w-16 py-4 text-center text-[15px] font-medium text-foreground sm:w-28">
+                  <span className="inline-flex flex-col items-center gap-1 sm:flex-row sm:gap-2">
+                    Pro <ProLabel />
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            {TABLE.map((group) => (
+              <tbody key={group.name}>
+                <tr>
+                  <th scope="rowgroup" colSpan={3} className="pt-9 pb-2 text-left text-[17px] font-medium tracking-[-0.01em] text-foreground">
+                    {group.name}
+                  </th>
                 </tr>
-              </thead>
-              <tbody>
-                {COMPARISON.map((category) => (
-                  <React.Fragment key={category.name}>
-                    <tr>
-                      <td colSpan={3} className="pb-2 pt-6 text-sm font-semibold text-foreground">
-                        {category.name}
-                      </td>
-                    </tr>
-                    {category.rows.map((row) => (
-                      <tr key={row.label} className="border-b border-border">
-                        <td className="py-3 pr-4 text-[15px] text-muted-foreground">{row.label}</td>
-                        <td className="py-3 text-center">
-                          <ComparisonCell value={row.free} />
-                        </td>
-                        <td className="py-3 text-center">
-                          <ComparisonCell value={row.pro} />
-                        </td>
-                      </tr>
-                    ))}
-                  </React.Fragment>
+                {group.rows.map((row) => (
+                  <tr key={row.label} className="border-t border-border">
+                    <th scope="row" className="py-3.5 pr-3 text-[14.5px] font-normal leading-snug text-foreground sm:pr-4 sm:text-[15px]">
+                      {row.label}
+                    </th>
+                    <td className="py-3.5 text-center">
+                      <span className="inline-flex justify-center">
+                        <CellMark value={row.free} />
+                      </span>
+                    </td>
+                    <td className="py-3.5 text-center">
+                      <span className="inline-flex justify-center">
+                        <CellMark value={row.pro} />
+                      </span>
+                    </td>
+                  </tr>
                 ))}
               </tbody>
-            </table>
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="Questions" title="Frequently asked questions" align="left" />
-          <div className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
-            {FAQS.map((item) => (
-              <div key={item.q} className="flex flex-col gap-2">
-                <h3 className="text-base font-semibold text-foreground">{item.q}</h3>
-                <p className="text-[15px] leading-relaxed text-muted-foreground">{item.a}</p>
-              </div>
             ))}
-          </div>
-        </Container>
-      </section>
+          </table>
+        </div>
+      </Block>
 
-      <ClosingCTA
-        variant="dark"
-        title="Start free. Upgrade only when you're ready."
-        description="No credit card required for the Free plan. Cancel or change plans anytime from your Shopify billing page."
-        primaryLabel="Get Started Free"
-      />
+      <Block index="02" label="How we price" title="One flat price, so growing never costs more." tone="surface">
+        <Rows
+          columns={3}
+          items={[
+            { title: "No order bands", body: "Many review apps raise the price as order volume grows. Neither Imagyn plan counts orders." },
+            { title: "The core is free", body: "Collecting, moderating and showing reviews is the whole Free plan, with no limit on reviews, requests or imports." },
+            { title: "Pro is the extras", body: "AI, automatic reminders and full brand control. Downgrade and every review stays." },
+          ]}
+        />
+      </Block>
+
+      <Questions items={QUESTIONS} index="03" />
+
+      <CloseCta title="Start free. Add Pro when you want it." />
     </>
   );
-}
-
-function ComparisonCell({ value }: { value: boolean | "soon" }) {
-  if (value === "soon") {
-    return <span className="text-xs font-medium text-muted-foreground">Soon</span>;
-  }
-  if (value) {
-    return (
-      <span className="inline-flex text-accent" aria-label="Included">
-        ✓
-      </span>
-    );
-  }
-  return <span className="sr-only">Not included</span>;
 }

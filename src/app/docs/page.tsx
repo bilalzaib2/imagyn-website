@@ -1,175 +1,206 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { Container } from "@/components/Container";
-import { SectionHeading } from "@/components/SectionHeading";
+import { ProLabel } from "@/components/home/parts";
+import { CloseCta, PageHero } from "@/components/page/kit";
+import { PLAN_PRICE, PLAN_TRIAL_DAYS } from "@/lib/plans";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Documentation",
-  description: "Guides for setting up Imagyn Reviews: installation, widgets, moderation rules, review requests, Brand Studio and billing.",
+  description: "Set up Imagyn Reviews: install, add widgets in the Theme Editor, moderation rules, review requests, Email Studio, Brand Studio, AI summaries, imports and billing.",
   path: "/docs",
 });
 
-const TOPICS = [
-  { id: "getting-started", title: "Getting Started", description: "Install the app and collect your first review." },
-  { id: "widgets", title: "Widgets & Theme Editor", description: "Add review widgets to your storefront." },
-  { id: "moderation", title: "Moderation Rules", description: "Auto-publish trustworthy reviews automatically." },
-  { id: "requests", title: "Review Requests", description: "Ask customers for a review, manually or on autopilot." },
-  { id: "brand-studio", title: "Brand Studio", description: "Match every widget to your storefront's look." },
-  { id: "ai-summaries", title: "AI Summaries", description: "Understand what customers are saying, at a glance." },
-  { id: "billing", title: "Billing & Plans", description: "Understand what's included in each plan." },
+// Setup documentation, one anchored section per area of the app. The section ids are linked
+// from elsewhere (#getting-started and friends), so they are kept stable. Every step names a
+// screen that exists in the app today.
+
+interface DocSection {
+  id: string;
+  title: string;
+  pro?: boolean;
+  intro: ReactNode;
+  steps?: ReactNode[];
+  more?: { label: string; href: string };
+}
+
+const SECTIONS: DocSection[] = [
+  {
+    id: "getting-started",
+    title: "Getting started",
+    intro: "Install from the Shopify App Store, then collect and show your first review.",
+    steps: [
+      "Install Imagyn Reviews from the Shopify App Store. The Free plan needs no card.",
+      "Open the app from Shopify admin. The dashboard's Getting started list checks itself off as you complete each step.",
+      "Open Products to sync your catalogue, which links your Shopify products to their reviews.",
+      "Open Widgets and add the Product Reviews widget to your product template. The app opens the Theme Editor with the block ready.",
+      "Collect a first review: send a request from Requests, import an export from another app, or add one from Reviews.",
+    ],
+  },
+  {
+    id: "widgets",
+    title: "Widgets and the Theme Editor",
+    intro: (
+      <>
+        Ten widgets, each a Shopify theme app block or app embed. The Widgets screen lists them, shows which are on your storefront where that can be
+        detected, and opens the Theme Editor for any of them.
+      </>
+    ),
+    steps: [
+      "On the product page: Product Reviews, Product Rating Badge, Product AI Summary (Pro), Trust Badge.",
+      "Across the store: Review Carousel, Video Reviews Carousel (Pro), Store Reviews, Store AI Summary (Pro).",
+      "On every page, as app embeds switched on once: Collection Rating Badge and Floating Reviews.",
+      "Each block has its own settings in the Theme Editor. The Review Carousel also has a Customize screen with a live preview inside the app.",
+    ],
+    more: { label: "All ten widgets", href: "/widgets" },
+  },
+  {
+    id: "moderation",
+    title: "Moderation rules",
+    intro: "Set rules once in Settings, and reviews that clear them publish on their own.",
+    steps: [
+      "Choose the minimum star rating that can auto-publish.",
+      "Optionally allow only verified buyers' reviews to auto-publish.",
+      "Hold reviews that contain a link, profanity, or a word or phrase on your own list.",
+      "Turn on an email notification for held reviews, and choose the address.",
+      "Everything held waits in Reviews, where you approve, hide with a reason, archive or reply.",
+    ],
+    more: { label: "Moderation", href: "/features/review-moderation" },
+  },
+  {
+    id: "requests",
+    title: "Review requests",
+    intro: "Requests go out after fulfilment automatically, or by hand from the Requests screen.",
+    steps: [
+      "In Settings, switch on automatic requests and choose the delay after fulfilment. The default is seven days.",
+      "To send by hand, open Requests and choose orders, customers, or upload a CSV. Rows that cannot be used are listed with the reason.",
+      "Track each request through scheduled, sent, clicked and completed, and resend or cancel from its detail panel.",
+      "On Pro, switch on reminders and set their timing. They default to three and seven days after the request and stop when a review arrives.",
+    ],
+    more: { label: "Review requests", href: "/review-requests" },
+  },
+  {
+    id: "email-studio",
+    title: "Email Studio",
+    intro: "Edit the request and reminder emails on every plan, with a live preview.",
+    steps: [
+      "Change the copy, colours, type, spacing and layout, and add light and dark logos.",
+      "On Pro, set your brand name as the sender and remove the “Powered by Imagyn Reviews” line.",
+    ],
+  },
+  {
+    id: "brand-studio",
+    title: "Brand Studio",
+    pro: true,
+    intro: "One look for every widget, set in Settings under Brand and appearance.",
+    steps: [
+      "Start from one of five themes (Amber, Ink, Midnight, Forest, Rose) or four widget styles (Minimal, Modern, Editorial, Luxury).",
+      "Adjust star colour, text colour, type scale, corner radius, spacing, buttons and how reviews in a list are separated.",
+      "Preview on desktop, tablet and phone, then apply. Nothing changes on your storefront until you do.",
+      "Give any widget, the public review site or the review request page its own look.",
+    ],
+    more: { label: "Brand Studio", href: "/brand-studio" },
+  },
+  {
+    id: "ai-summaries",
+    title: "AI summaries and replies",
+    pro: true,
+    intro: "Summaries are generated from approved reviews only, and nothing shows on your storefront until one exists.",
+    steps: [
+      "Generate a product's summary from its page in Products. It regenerates on its own as enough new reviews arrive.",
+      "Generate the store-wide summary from Settings, then add the Store AI Summary block or turn it on in Store Reviews.",
+      "In Reviews, draft a reply in a friendly, direct or elegant voice, then edit and send it yourself.",
+    ],
+    more: { label: "AI features", href: "/ai" },
+  },
+  {
+    id: "import",
+    title: "Importing reviews",
+    intro: "Settings, then Import. Unlimited on every plan.",
+    steps: [
+      "Choose the source (Judge.me, Loox, Stamped, Ali Reviews or CSV) and upload the export.",
+      "Check the detected columns and correct any mapping.",
+      "Run the dry run: matched rows, rows that need a product, and duplicates.",
+      "Import. The batch appears in your import history and can be undone.",
+    ],
+    more: { label: "Migration guides", href: "/migrate" },
+  },
+  {
+    id: "billing",
+    title: "Billing and plans",
+    intro: (
+      <>
+        Two plans, billed through Shopify. Free has no time limit; Pro is {PLAN_PRICE} a month after a {PLAN_TRIAL_DAYS}-day free trial. Change plan from
+        the Billing screen; downgrading never deletes a review.
+      </>
+    ),
+    more: { label: "Compare plans", href: "/pricing" },
+  },
 ];
 
 export default function DocsPage() {
   return (
     <>
-      <section className="pt-24 pb-20 md:pt-32 md:pb-24">
-        <Container>
-          <SectionHeading
-            level="h1"
-            eyebrow="Documentation"
-            title="Everything you need to set up Imagyn Reviews."
-            description="Short, practical guides, no fluff. If something isn't covered here, reach out on the Support page."
-          />
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Documentation", href: "/docs" },
+        ]}
+        label="Documentation"
+        title="Set up Imagyn Reviews."
+        lede="Short, practical steps for every part of the app. If something here does not match what you see, tell us and we will fix the page."
+        primary={null}
+        secondary={{ label: "Contact support", href: "/support" }}
+      />
 
-      <section className="pb-16">
-        <Container>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {TOPICS.map((topic) => (
-              <a
-                key={topic.id}
-                href={`#${topic.id}`}
-                className="rounded-2xl border border-border p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-soft"
-              >
-                <span className="block text-base font-semibold text-foreground">{topic.title}</span>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
-                  {topic.description}
-                </p>
-              </a>
+      <section className="border-t border-border py-[var(--section-y-tight)]">
+        <Container className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-[220px_minmax(0,1fr)]">
+          <nav aria-label="On this page" className="lg:sticky lg:top-24 lg:self-start">
+            <p className="font-mono text-[12px] text-muted-foreground">On this page</p>
+            <ol className="mt-3 grid gap-1">
+              {SECTIONS.map((section) => (
+                <li key={section.id}>
+                  <a href={`#${section.id}`} className="block py-1 text-[14.5px] text-muted-foreground transition-colors hover:text-foreground">
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <div>
+            {SECTIONS.map((section, index) => (
+              <section key={section.id} id={section.id} className="scroll-mt-24 border-t border-border py-10 first:border-t-0 first:pt-0">
+                <p className="font-mono text-[12px] tabular text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
+                <h2 className="mt-2 flex flex-wrap items-center gap-3 text-subsection font-medium tracking-[-0.03em] text-foreground">
+                  {section.title}
+                  {section.pro ? <ProLabel /> : null}
+                </h2>
+                <p className="mt-3 max-w-[44rem] text-[16.5px] leading-[1.6] text-muted-foreground">{section.intro}</p>
+                {section.steps ? (
+                  <ol className="mt-6 grid max-w-[44rem] gap-3">
+                    {section.steps.map((step, stepIndex) => (
+                      <li key={stepIndex} className="grid grid-cols-[1.75rem_minmax(0,1fr)] text-[15.5px] leading-[1.6] text-foreground">
+                        <span className="font-mono text-[12px] leading-[2.1] tabular text-muted-foreground">{stepIndex + 1}.</span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+                {section.more ? (
+                  <Link href={section.more.href} className="mt-6 inline-block text-[15px] font-medium text-foreground underline underline-offset-[5px]">
+                    {section.more.label}
+                  </Link>
+                ) : null}
+              </section>
             ))}
           </div>
         </Container>
       </section>
 
-      <Container>
-        <div className="flex flex-col divide-y divide-border border-t border-border">
-          <DocSection id="getting-started" title="Getting Started">
-            <ol className="flex list-decimal flex-col gap-3 pl-5">
-              <li>Install Imagyn Reviews from the Shopify App Store onto your store.</li>
-              <li>
-                Open the app and visit <strong className="font-semibold text-foreground">Products</strong> to sync your
-                catalog, this links your Shopify products to their reviews.
-              </li>
-              <li>
-                Create a review manually from <strong className="font-semibold text-foreground">Reviews → New Review</strong>,
-                or send a review request to a real customer to collect your first one.
-              </li>
-              <li>
-                Open <strong className="font-semibold text-foreground">Widgets</strong> and add the Product Reviews Widget
-                block to your product page template in the Shopify Theme Editor.
-              </li>
-            </ol>
-          </DocSection>
-
-          <DocSection id="widgets" title="Widgets & Theme Editor">
-            <p>
-              Imagyn Reviews ships three storefront widgets, each added as a theme app block through the
-              Shopify Theme Editor, no code required:
-            </p>
-            <ul className="flex list-disc flex-col gap-2 pl-5">
-              <li>
-                <strong className="font-semibold text-foreground">Product Reviews Widget</strong>, the full
-                experience: summary, rating histogram, review list and a write a review form.
-              </li>
-              <li>
-                <strong className="font-semibold text-foreground">Product Rating Badge</strong>, a compact
-                star-and-count signal placed near the buy box.
-              </li>
-              <li>
-                <strong className="font-semibold text-foreground">Collection Rating Badge</strong>, star
-                ratings on product cards across collection and search grids.
-              </li>
-            </ul>
-            <p>
-              From the app&apos;s <strong className="font-semibold text-foreground">Widgets</strong> page, use{" "}
-              <strong className="font-semibold text-foreground">Quick Edit</strong> for common settings, or{" "}
-              <strong className="font-semibold text-foreground">Customize</strong> for the full live-preview editor.
-            </p>
-          </DocSection>
-
-          <DocSection id="moderation" title="Moderation Rules">
-            <p>
-              Configure Moderation Rules from <strong className="font-semibold text-foreground">Settings</strong> to
-              reduce manual review work:
-            </p>
-            <ul className="flex list-disc flex-col gap-2 pl-5">
-              <li>Auto-publish reviews at or above a minimum star rating.</li>
-              <li>Optionally require the reviewer to be a verified buyer to auto-publish.</li>
-              <li>Always hold reviews that contain a link, profanity, or a banned word or phrase you define.</li>
-              <li>Get an email notification whenever a review is held for your review.</li>
-            </ul>
-            <p>
-              Everything that doesn&apos;t clear the bar lands in one queue on the{" "}
-              <strong className="font-semibold text-foreground">Reviews</strong> page for a quick manual decision.
-            </p>
-          </DocSection>
-
-          <DocSection id="requests" title="Review Requests">
-            <p>
-              Send a review request manually from the <strong className="font-semibold text-foreground">Requests</strong>{" "}
-              page with a customer&apos;s name, email and order, Imagyn Reviews emails them a link to leave a
-              review, tracked through sent, opened and completed states.
-            </p>
-            <p>
-              Automatic review requests, triggered after order fulfillment, have completed Shopify&apos;s
-              protected customer data review and are activating for eligible stores. Manual review requests are
-              unaffected and fully available today on every plan, including their full reminder-email schedule.
-            </p>
-          </DocSection>
-
-          <DocSection id="brand-studio" title="Brand Studio">
-            <p>
-              Brand Studio is a no code design surface for every review widget on your storefront. Start from a
-              preset, Minimal, Modern, Editorial, Luxury or Custom, then fine tune button style, border radius
-              and text size with an instant live preview. Changes apply the moment you save. Brand Studio is
-              included on the Pro plan.
-            </p>
-          </DocSection>
-
-          <DocSection id="ai-summaries" title="AI Summaries">
-            <p>
-              On the Pro plan, every product with approved reviews gets an AI generated summary: a plain language
-              read of what customers consistently praise and flag, refreshed automatically as new reviews come
-              in. Summaries appear in your moderation queue and on your Dashboard.
-            </p>
-          </DocSection>
-
-          <DocSection id="billing" title="Billing & Plans">
-            <p>
-              Imagyn Reviews has two plans, Free and Pro, billed through Shopify. See the{" "}
-              <a href="/pricing" className="font-medium text-accent underline-offset-4 hover:underline">
-                Pricing
-              </a>{" "}
-              page for a full feature comparison. Upgrades and downgrades take effect immediately from the
-              app&apos;s Billing page.
-            </p>
-          </DocSection>
-        </div>
-      </Container>
+      <CloseCta title="Ready to install?" secondary={{ label: "Contact support", href: "/support" }} />
     </>
-  );
-}
-
-function DocSection({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="scroll-mt-24 py-[var(--section-y-tight)]">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2fr]">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em] text-foreground">{title}</h2>
-        <div className="flex max-w-2xl flex-col gap-4 text-[15px] leading-relaxed text-muted-foreground">
-          {children}
-        </div>
-      </div>
-    </section>
   );
 }

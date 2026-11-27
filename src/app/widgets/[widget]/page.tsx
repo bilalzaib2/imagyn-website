@@ -1,15 +1,44 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container } from "@/components/Container";
-import { Eyebrow } from "@/components/Section";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { ClosingCTA } from "@/components/ClosingCTA";
-import { JsonLd } from "@/components/JsonLd";
+import { WIDGET_ARTWORK } from "@/components/artwork";
+import { Block, Checklist, CloseCta, LinkIndex, PageHero, Rows } from "@/components/page/kit";
 import { WIDGET_SURFACES, getWidgetSurface } from "@/lib/widgetSurfaces";
-import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
+import { WIDGET_SETTINGS } from "@/lib/widgetSettings";
+import { pageMetadata } from "@/lib/seo";
+import { WidgetLab } from "@/widget-demo/WidgetLab";
+import type { WidgetSlug } from "@/widget-demo/WidgetScene";
+import type { DemoStorefront } from "@/widget-demo/storefronts";
+
+// One page per storefront widget. The demonstration at the top is the real widget, painted
+// by the theme extension's stylesheets, in the part of a sample store where it lives.
+
+/** Website slug -> theme-extension block handle, the key the app's artwork is registered under. */
+const BLOCK_HANDLE: Record<string, string> = {
+  "product-reviews": "star_rating",
+  "rating-badge": "rating_badge",
+  "collection-rating-badges": "collection_rating_badges",
+  "review-carousel": "review_carousel",
+  "video-reviews-carousel": "video_reviews_carousel",
+  "store-reviews": "store_reviews",
+  "floating-reviews": "floating_reviews",
+  "product-ai-summary": "ai_review_summary",
+  "store-ai-summary": "store_ai_summary",
+  "trust-badge": "trust_badge",
+};
+
+/** The sample store each widget opens in — chosen so the ten pages do not all look alike. */
+const OPENING_STORE: Record<string, DemoStorefront["id"]> = {
+  "product-reviews": "home",
+  "rating-badge": "fashion",
+  "collection-rating-badges": "fashion",
+  "review-carousel": "beauty",
+  "video-reviews-carousel": "electronics",
+  "store-reviews": "wellness",
+  "floating-reviews": "home",
+  "product-ai-summary": "beauty",
+  "store-ai-summary": "wellness",
+  "trust-badge": "electronics",
+};
 
 export function generateStaticParams() {
   return WIDGET_SURFACES.map((widget) => ({ widget: widget.slug }));
@@ -18,106 +47,103 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ widget: string }> }): Promise<Metadata> {
   const { widget: slug } = await params;
   const widget = getWidgetSurface(slug);
-  if (!widget) {
-    return pageMetadata({ title: "Widget", description: "", path: `/widgets/${slug}` });
-  }
+  if (!widget) return pageMetadata({ title: "Widget", description: "", path: `/widgets/${slug}` });
   return pageMetadata({
-    title: widget.name,
-    description: `${widget.summary} A real Shopify theme app block, styled through Brand Studio.`,
+    title: `${widget.name} for Shopify`,
+    description: `${widget.summary} A Shopify theme block from Imagyn Reviews.`,
     path: `/widgets/${widget.slug}`,
   });
 }
 
-export default async function WidgetSurfacePage({ params }: { params: Promise<{ widget: string }> }) {
+export default async function WidgetPage({ params }: { params: Promise<{ widget: string }> }) {
   const { widget: slug } = await params;
   const widget = getWidgetSurface(slug);
-  if (!widget) {
-    notFound();
-  }
+  if (!widget) notFound();
 
-  const otherWidgets = WIDGET_SURFACES.filter((w) => w.slug !== widget.slug);
+  const settings = WIDGET_SETTINGS[widget.slug];
+  const Artwork = WIDGET_ARTWORK[BLOCK_HANDLE[widget.slug]];
+  const others = WIDGET_SURFACES.filter((item) => item.slug !== widget.slug);
+  const pro = widget.plan === "pro";
+  const embed = settings?.where.startsWith("An app embed") ?? false;
 
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Widgets", path: "/widgets" },
-          { name: widget.name, path: `/widgets/${widget.slug}` },
-        ])}
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Widgets", href: "/widgets" },
+          { name: widget.name, href: `/widgets/${widget.slug}` },
+        ]}
+        label={pro ? "Widget · Included in Pro" : "Widget · Every plan"}
+        title={widget.name}
+        lede={widget.summary}
+        secondary={{ label: "All ten widgets", href: "/widgets" }}
+        note={pro ? "Part of Pro: $9.99 a month after a 7-day free trial." : "Included on the Free plan."}
+        aside={
+          Artwork ? (
+            <div className="overflow-hidden rounded-[22px]">
+              <Artwork />
+            </div>
+          ) : undefined
+        }
       />
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-        <Container>
-          <Eyebrow>{widget.plan === "pro" ? "Widgets · Included in Pro" : "Widgets"}</Eyebrow>
-          <h1 className="mt-4 text-hero font-semibold leading-[1.08] tracking-[-0.035em] text-foreground">
-            {widget.name}.
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{widget.description}</p>
-          {widget.plan === "pro" ? (
-            <p className="mt-4 text-[15px] text-muted-foreground">
-              This widget is included in Pro. Everything else on the{" "}
-              <Link href="/widgets" className="underline underline-offset-4 hover:text-foreground">
-                widgets list
-              </Link>{" "}
-              works on the free plan — see{" "}
-              <Link href="/pricing" className="underline underline-offset-4 hover:text-foreground">
-                pricing
-              </Link>
-              .
-            </p>
-          ) : null}
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Button href={siteConfig.appStoreUrl} size="lg">
-              Get Started
-            </Button>
-            <Button href="/widgets" variant="secondary" size="lg">
-              See every widget
-            </Button>
-          </div>
-        </Container>
+
+      <section className="border-t border-border py-[var(--section-y-tight)]" aria-label={`${widget.name}, live`}>
+        <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
+          <WidgetLab slug={widget.slug as WidgetSlug} initialStore={OPENING_STORE[widget.slug]} label={`${widget.name} on a sample store`} />
+        </div>
       </section>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="Where it appears" title={widget.placement} align="left" />
-        </Container>
-      </section>
+      <Block index="01" label="What it does" title={widget.placement} lede={widget.description}>
+        <Rows items={widget.capabilities.map((item) => ({ title: item, body: null }))} columns={2} />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="What it does" title="Built to be real, not a placeholder." align="left" />
-          <ul className="mt-10 flex max-w-2xl flex-col gap-4">
-            {widget.capabilities.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[15px] text-foreground">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                {item}
-              </li>
+      {settings ? (
+        <Block
+          index="02"
+          label="Settings"
+          title="What you can change in the Theme Editor."
+          lede={`${settings.where}. Colours, type scale, corners, spacing and card style come from Brand Studio and apply to every widget at once.`}
+          tone="surface"
+        >
+          <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
+            {settings.groups.map((group) => (
+              <div key={group.label} className="border-t border-border pt-5">
+                <h3 className="font-mono text-[12.5px] text-muted-foreground">{group.label}</h3>
+                <div className="mt-4">
+                  <Checklist items={group.items} />
+                </div>
+              </div>
             ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Other widgets</p>
-          <div className="flex flex-wrap gap-6">
-            {otherWidgets.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/widgets/${other.slug}`}
-                className="text-[15px] font-medium text-foreground hover:text-accent"
-              >
-                {other.name} →
-              </Link>
-            ))}
-            <Link href="/brand-studio" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Brand Studio →
-            </Link>
           </div>
-        </Container>
-      </section>
+        </Block>
+      ) : null}
 
-      <ClosingCTA title="Add it to your store in minutes." />
+      <Block index="03" label="Adding it" title="Three steps, no theme code.">
+        <Rows
+          columns={3}
+          items={[
+            { title: "Install Imagyn Reviews", body: "From the Shopify App Store. The Free plan needs no card." },
+            {
+              title: embed ? "Switch on the embed" : "Add the block",
+              body: embed
+                ? "The Widgets screen in the app opens the Theme Editor with the embed selected. Switch it on once."
+                : "The Widgets screen in the app opens the Theme Editor with the block ready to place.",
+            },
+            { title: "Set your look", body: "Choose this widget's settings in the Theme Editor, and your colours and type once in Brand Studio." },
+          ]}
+        />
+      </Block>
+
+      <Block index="04" label="More widgets" title="Nine more places reviews can work.">
+        <LinkIndex links={others.map((item) => ({ label: item.name, href: `/widgets/${item.slug}`, note: item.summary, pro: item.plan === "pro" }))} />
+      </Block>
+
+      <CloseCta
+        title={`Add the ${widget.name} to your store.`}
+        lede="Install Imagyn Reviews, then add it from the Theme Editor. It shows nothing until there is a real review to show."
+        secondary={{ label: "Try the playground", href: "/#playground" }}
+      />
     </>
   );
 }

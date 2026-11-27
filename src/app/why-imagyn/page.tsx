@@ -1,108 +1,67 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container } from "@/components/Container";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
+import { Ledger } from "@/components/home/Ledger";
+import { Block, CloseCta, LinkIndex, PageHero, Rows } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Why Imagyn",
+  title: "Why Imagyn Reviews",
   description:
-    "Why Shopify merchants choose Imagyn Reviews: honest pricing, a review platform built natively on Shopify, practical AI, real verification, and reviews you can bring with you.",
+    "Why Shopify merchants choose Imagyn Reviews: a flat price that never counts orders, widgets that look like your store, verification that means something, and imports from the app you use now.",
   path: "/why-imagyn",
 });
 
-const REASONS = [
-  {
-    title: "Pricing that stays simple",
-    description:
-      "Free covers unlimited reviews and requests, with no usage based fees that punish you for growing. Pro is one flat price for AI and full brand control.",
-    href: "/pricing",
-    linkLabel: "See pricing",
-  },
-  {
-    title: "Built natively on Shopify",
-    description:
-      "No separate dashboard to learn, no iframe hack, no data export required. Every feature runs directly on Shopify's own Admin API and Theme App Extensions.",
-    href: "/integrations",
-    linkLabel: "See integrations",
-  },
-  {
-    title: "AI that stays practical",
-    description:
-      "Every summary is generated only from a store's own approved reviews. Never invented, never generic, never dressed up as more than it is.",
-    href: "/ai",
-    linkLabel: "See AI Insights",
-  },
-  {
-    title: "Verification you can trust",
-    description:
-      "A review only earns a Verified Buyer badge when Imagyn can check it against an actual order. Trust & Certification runs the same way, checks that actually run, never a purchased seal.",
-    href: "/trust",
-    linkLabel: "See Trust & Certification",
-  },
-  {
-    title: "Bring your reviews with you",
-    description:
-      "Switching platforms should not mean losing years of customer feedback. Import from Judge.me, Loox, Stamped, Ali Reviews or a plain CSV, with a full preview before anything is committed.",
-    href: "/import",
-    linkLabel: "See Import & Migration",
-  },
-];
-
-export default function WhyImagynPage() {
+export default function WhyPage() {
   return (
     <>
-      <section className="pt-24 pb-20 md:pt-32 md:pb-24">
-        <Container>
-          <SectionHeading
-            level="h1"
-            eyebrow="Why Imagyn"
-            title="A review platform built to be trusted, not just installed."
-            description="Five reasons Shopify merchants choose Imagyn Reviews over a generic review widget."
-          />
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Why Imagyn", href: "/why-imagyn" },
+        ]}
+        label="Why Imagyn"
+        title="Built to be trusted, not just installed."
+        lede="Imagyn Reviews is newer than the apps it competes with. It is also cheaper, and stricter about what it claims. Here is the case, without statistics we cannot back."
+        secondary={{ label: "Compare apps", href: "/compare" }}
+      />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="flex flex-col divide-y divide-border">
-          {REASONS.map((reason, index) => (
-            <Reveal key={reason.title} delayMs={index * 60} className="grid grid-cols-1 gap-4 py-10 md:grid-cols-[1fr_2fr] md:gap-14">
-              <h2 className="text-xl font-semibold text-foreground">{reason.title}</h2>
-              <div className="flex flex-col items-start gap-3">
-                <p className="max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{reason.description}</p>
-                <a href={reason.href} className="text-[15px] font-medium text-foreground hover:text-accent">
-                  {reason.linkLabel} →
-                </a>
-              </div>
-            </Reveal>
-          ))}
-        </Container>
-      </section>
+      <Ledger />
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Related</p>
-          <Link href="/compare" className="text-[15px] font-medium text-foreground hover:text-accent">
-            See a full, feature-by-feature comparison →
-          </Link>
-        </Container>
-      </section>
+      <Block index="01" label="The case" title="Five reasons, each one checkable.">
+        <Rows
+          items={[
+            { title: "A price that never counts orders", body: "Free covers unlimited reviews and requests. Pro is one flat monthly price for AI, reminders and Brand Studio, however much you sell.", href: "/pricing" },
+            { title: "Widgets that look like your store", body: "Ten theme blocks that follow your theme's type by default, and one look you set in Brand Studio on Pro.", href: "/widgets" },
+            { title: "Verification that means something", body: "Verified Buyer only on reviews tied to a real order, and a certification that is recalculated and can be lost.", href: "/trust" },
+            { title: "AI that stays practical", body: "Summaries built only from your approved reviews, that say how many they read, and reply drafts you send yourself.", href: "/ai" },
+            { title: "Your history comes with you", body: "Imports from Judge.me, Loox, Stamped, Ali Reviews and CSV, with a dry run and undo, unlimited on every plan.", href: "/import" },
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <div className="flex flex-col items-center gap-6 rounded-[32px] bg-surface px-8 py-16 text-center shadow-soft md:px-16">
-            <h2 className="max-w-2xl text-section font-semibold leading-[1.1] tracking-[-0.035em] text-foreground">
-              See it running on your own store.
-            </h2>
-            <Button href={siteConfig.appStoreUrl} size="lg">
-              Get Started
-            </Button>
-          </div>
-        </Container>
-      </section>
+      <Block index="02" label="Where it is behind" title="What Imagyn does not do yet." tone="surface" lede="If any of these matter to you, the app you use now may be the better fit for today.">
+        <Rows
+          columns={2}
+          items={[
+            { title: "Questions and answers", body: "There is no storefront Q&A widget." },
+            { title: "Review translation", body: "Reviews are shown in the language they were written in." },
+            { title: "Social and marketplace sync", body: "No Meta, TikTok Shop, Etsy, Amazon or Shop app syndication." },
+            { title: "An integrations marketplace", body: "A few native connections, not a directory of third-party apps." },
+          ]}
+        />
+      </Block>
+
+      <Block index="03" label="Compare" title="Against the app you use now.">
+        <LinkIndex
+          links={[
+            { label: "Imagyn and Judge.me", href: "/compare/judge-me" },
+            { label: "Imagyn and Loox", href: "/compare/loox" },
+            { label: "Imagyn and Stamped", href: "/compare/stamped" },
+            { label: "About Imagyn", href: "/about" },
+          ]}
+        />
+      </Block>
+
+      <CloseCta title="See it running on your own store." secondary={{ label: "See pricing", href: "/pricing" }} />
     </>
   );
 }

@@ -1,214 +1,105 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container } from "@/components/Container";
-import { Eyebrow } from "@/components/Section";
-import { Button } from "@/components/Button";
-import { JsonLd } from "@/components/JsonLd";
+import { Migration } from "@/components/home/Migration";
+import { Block, Checklist, CloseCta, LinkIndex, PageHero, Questions, Rows } from "@/components/page/kit";
+import { COMPARISONS } from "@/lib/comparisons";
 import { MIGRATION_GUIDES, getMigrationGuide } from "@/lib/migrationGuides";
-import { getComparison } from "@/lib/comparisons";
-import { pageMetadata, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return MIGRATION_GUIDES.map((guide) => ({ source: guide.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ source: string }> }): Promise<Metadata> {
-  const { source: slug } = await params;
-  const guide = getMigrationGuide(slug);
-  if (!guide) {
-    return pageMetadata({ title: "Migration guide", description: "", path: `/migrate/${slug}` });
-  }
-  // guide.title ("How to migrate from Judge.me to Imagyn Reviews") is the right copy for
-  // the on-page H1, but repeats the brand name that pageMetadata's title template already
-  // appends — strip the trailing mention so the <title> tag reads once, not twice.
-  const tagTitle = guide.title.replace(/ to Imagyn Reviews$/, "");
-  return pageMetadata({ title: tagTitle, description: guide.metaDescription, path: `/migrate/${guide.slug}` });
+  const { source } = await params;
+  const guide = getMigrationGuide(source);
+  if (!guide) return pageMetadata({ title: "Migrate", description: "", path: `/migrate/${source}` });
+  return pageMetadata({ title: guide.title, description: guide.metaDescription, path: `/migrate/${guide.slug}` });
 }
 
-const FACT_ROWS = (guide: NonNullable<ReturnType<typeof getMigrationGuide>>) => [
-  { label: "Verification", value: guide.verification },
-  { label: "Duplicate handling", value: guide.duplicateHandling },
-  { label: "Product matching", value: guide.productMatching },
-  { label: "Customer matching", value: guide.customerMatching },
-  { label: "Media handling", value: guide.mediaHandling },
-  { label: "Publication status", value: guide.publicationStatus },
-];
+const STATUS_NOTE = {
+  verified: "Verified against real export files.",
+  supported: "Built against the documented export format.",
+  unsupported: "Not a direct import source yet. The CSV route below works today.",
+} as const;
 
 export default async function MigrationGuidePage({ params }: { params: Promise<{ source: string }> }) {
-  const { source: slug } = await params;
-  const guide = getMigrationGuide(slug);
-  if (!guide) {
-    notFound();
-  }
-
-  const otherGuides = MIGRATION_GUIDES.filter((g) => g.slug !== guide.slug);
-  const comparison = getComparison(guide.slug);
+  const { source } = await params;
+  const guide = getMigrationGuide(source);
+  if (!guide) notFound();
+  const comparison = COMPARISONS.find((item) => item.slug === guide.slug);
 
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Migrate", path: "/migrate" },
-          { name: guide.sourceName, path: `/migrate/${guide.slug}` },
-        ])}
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Migration guides", href: "/migrate" },
+          { name: guide.sourceName, href: `/migrate/${guide.slug}` },
+        ]}
+        label={`Switch from ${guide.sourceName}`}
+        title={`Move your reviews from ${guide.sourceName}.`}
+        lede={guide.intro}
+        note={STATUS_NOTE[guide.status]}
+        secondary={{ label: "How importing works", href: guide.importHref }}
       />
-      {guide.troubleshooting.length > 0 ? <JsonLd data={faqJsonLd(guide.troubleshooting)} /> : null}
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-        <Container className="max-w-3xl">
-          <Eyebrow>Migration guide</Eyebrow>
-          <h1 className="mt-4 text-hero font-semibold leading-[1.1] tracking-[-0.035em] text-foreground">
-            {guide.title}
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{guide.intro}</p>
-          <p className="mt-3 text-[15px] text-muted-foreground">
-            <span className="font-semibold text-foreground">Who this is for: </span>
-            {guide.whoFor}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Button href={siteConfig.appStoreUrl} size="lg">
-              Get Started
-            </Button>
-            <Button href={guide.importHref} variant="secondary" size="lg">
-              See the {guide.sourceName} import page
-            </Button>
-          </div>
-        </Container>
-      </section>
 
-      {guide.whatMigrates.length > 0 ? (
-        <section className="border-t border-border py-[var(--section-y-tight)]">
-          <Container className="max-w-3xl">
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-              <div>
-                <p className="text-sm font-semibold text-foreground">What migrates</p>
-                <ul className="mt-4 flex flex-col gap-3">
-                  {guide.whatMigrates.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[14px] text-foreground">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-foreground">What does not migrate</p>
-                <ul className="mt-4 flex flex-col gap-3">
-                  {guide.whatDoesNotMigrate.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[14px] text-muted-foreground">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-border" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+      <Block index="01" label="What moves" title="What comes across, and what does not." lede={guide.whoFor}>
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
+          <div className="border-t border-border pt-5">
+            <h3 className="font-mono text-[12.5px] text-muted-foreground">Imported</h3>
+            <div className="mt-4">
+              <Checklist items={guide.whatMigrates} />
             </div>
-          </Container>
-        </section>
-      ) : (
-        <section className="border-t border-border py-[var(--section-y-tight)]">
-          <Container className="max-w-3xl">
-            <div className="rounded-2xl border border-border bg-surface p-7">
-              <p className="text-sm font-semibold text-foreground">No direct import yet</p>
-              <ul className="mt-4 flex flex-col gap-3">
-                {guide.whatDoesNotMigrate.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-[14px] text-muted-foreground">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-border" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Container>
-        </section>
-      )}
-
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="max-w-3xl">
-          <h2 className="text-sm font-semibold text-foreground">Step by step</h2>
-          <div className="mt-8 flex flex-col gap-8">
-            {guide.steps.map((step, index) => (
-              <div key={step.title} className="flex gap-5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-foreground">
-                  {index + 1}
-                </span>
-                <div>
-                  <h3 className="text-base font-semibold text-foreground">{step.title}</h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{step.description}</p>
-                </div>
-              </div>
-            ))}
           </div>
-        </Container>
-      </section>
-
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="max-w-3xl">
-          <p className="text-sm font-semibold text-foreground">The details that matter</p>
-          <div className="mt-6 flex flex-col divide-y divide-border rounded-2xl border border-border bg-surface">
-            {FACT_ROWS(guide).map((row) => (
-              <div key={row.label} className="grid grid-cols-1 gap-2 p-6 sm:grid-cols-[180px_1fr] sm:gap-6">
-                <p className="text-sm font-semibold text-foreground">{row.label}</p>
-                <p className="text-[14px] leading-relaxed text-muted-foreground">{row.value}</p>
-              </div>
-            ))}
+          <div className="border-t border-border pt-5">
+            <h3 className="font-mono text-[12.5px] text-muted-foreground">Not imported</h3>
+            <ul className="mt-4 grid gap-2.5">
+              {guide.whatDoesNotMigrate.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-[15px] leading-snug text-muted-foreground">
+                  <span aria-hidden="true" className="mt-[9px] h-px w-3 shrink-0 bg-border-strong" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="max-w-3xl">
-          <h2 className="text-sm font-semibold text-foreground">Troubleshooting</h2>
-          <div className="mt-6 flex flex-col gap-6">
-            {guide.troubleshooting.map((item) => (
-              <div key={item.q}>
-                <h3 className="text-base font-semibold text-foreground">{item.q}</h3>
-                <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <Block index="02" label="Steps" title="Five steps, with a dry run before anything is written." tone="surface">
+        <Rows columns={guide.steps.length > 3 ? 2 : 3} items={guide.steps.map((step) => ({ title: step.title, body: step.description }))} />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Other migration guides</p>
-          <div className="flex flex-wrap gap-6">
-            {otherGuides.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/migrate/${other.slug}`}
-                className="text-[15px] font-medium text-foreground hover:text-accent"
-              >
-                {other.sourceName} →
-              </Link>
-            ))}
-            <Link href="/import" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Import & Migration →
-            </Link>
-            {comparison ? (
-              <Link href={`/compare/${comparison.slug}`} className="text-[15px] font-medium text-foreground hover:text-accent">
-                Imagyn Reviews vs {comparison.name} →
-              </Link>
-            ) : null}
-          </div>
-        </Container>
-      </section>
+      <Migration index="03" />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <div className="flex flex-col items-center gap-6 rounded-[32px] bg-surface px-8 py-16 text-center shadow-soft md:px-16">
-            <h2 className="max-w-2xl text-section font-semibold leading-[1.1] tracking-[-0.035em] text-foreground">
-              Bring your {guide.sourceName} reviews to Imagyn.
-            </h2>
-            <Button href={siteConfig.appStoreUrl} size="lg">
-              Get Started
-            </Button>
-          </div>
-        </Container>
-      </section>
+      <Block index="04" label="The details" title="What happens to each part of a review.">
+        <Rows
+          columns={2}
+          items={[
+            { title: "Verification", body: guide.verification },
+            { title: "Duplicates", body: guide.duplicateHandling },
+            { title: "Product matching", body: guide.productMatching },
+            { title: "Customers", body: guide.customerMatching },
+            { title: "Photos", body: guide.mediaHandling },
+            { title: "Publishing", body: guide.publicationStatus },
+          ]}
+        />
+      </Block>
+
+      <Questions items={guide.troubleshooting} index="05" title="Troubleshooting" heading="If something looks wrong." />
+
+      <Block index="06" label="Related" title="Before and after you switch." tone="surface">
+        <LinkIndex
+          links={[
+            ...(comparison ? [{ label: `Imagyn and ${guide.sourceName} compared`, href: `/compare/${comparison.slug}`, note: "Side by side, including where it does more." }] : []),
+            { label: "All migration guides", href: "/migrate", note: "Judge.me, Loox, Stamped, Ali Reviews and Rivyo." },
+            { label: "Trust and verification", href: "/trust", note: "Why imported reviews keep their own verification note." },
+            { label: "Pricing", href: "/pricing", note: "Imports are unlimited on every plan." },
+          ]}
+        />
+      </Block>
+
+      <CloseCta title={`Bring your ${guide.sourceName} reviews with you.`} lede="Install the Free plan, run a dry run on your export, and see every row before anything is imported." />
     </>
   );
 }

@@ -1,56 +1,54 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/Container";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
+import { Migration } from "@/components/home/Migration";
+import { Block, CloseCta, LinkIndex, PageHero, Rows } from "@/components/page/kit";
 import { MIGRATION_GUIDES } from "@/lib/migrationGuides";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Migration Guides",
+  title: "Switch review apps without losing reviews",
   description:
-    "Step by step guides for migrating your reviews to Imagyn from Judge.me, Loox, Stamped, Ali Reviews or Rivyo, written from the real import capabilities, never fabricated.",
+    "Migration guides for moving to Imagyn Reviews from Judge.me, Loox, Stamped, Ali Reviews and Rivyo: what transfers, what does not, and every step, with a dry run before import.",
   path: "/migrate",
 });
+
+const NOTE = {
+  verified: "Verified against real export files.",
+  supported: "Built against the documented export format.",
+  unsupported: "Not a direct source yet; the CSV route works.",
+} as const;
 
 export default function MigrateIndexPage() {
   return (
     <>
-      <section className="pt-24 pb-20 md:pt-32 md:pb-24">
-        <Container>
-          <SectionHeading
-            level="h1"
-            eyebrow="Migration guides"
-            title="Bring your reviews with you, in detail."
-            description="A dedicated, accurate guide for every platform Imagyn can import from today, and an honest one for the platform it cannot yet."
-          />
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Migration guides", href: "/migrate" },
+        ]}
+        label="Switching"
+        title="Bring every review with you."
+        lede="Export from the app you use now and import the file. Imagyn matches each review to your catalogue, shows a dry run first, tells you exactly which rows it could not place, and can undo the whole import."
+        secondary={{ label: "Compare apps", href: "/compare" }}
+      />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {MIGRATION_GUIDES.map((guide, index) => (
-            <Reveal key={guide.slug} delayMs={index * 70}>
-              <a
-                href={`/migrate/${guide.slug}`}
-                className="flex h-full flex-col gap-2 rounded-2xl border border-border bg-surface p-7 transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-soft motion-reduce:hover:translate-y-0"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-lg font-semibold text-foreground">{guide.sourceName}</h2>
-                  {guide.status === "verified" ? (
-                    <span className="rounded-full bg-lime-soft px-3 py-1 text-xs font-semibold text-lime-ink">Verified</span>
-                  ) : guide.status === "unsupported" ? (
-                    <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-muted-foreground">
-                      Not yet direct
-                    </span>
-                  ) : null}
-                </div>
-                <p className="text-[15px] leading-relaxed text-muted-foreground">{guide.intro}</p>
-                <span className="mt-2 text-[14px] font-medium text-foreground">Read the guide →</span>
-              </a>
-            </Reveal>
-          ))}
-        </Container>
-      </section>
+      <Block index="01" label="Guides" title="Pick the app you are leaving.">
+        <LinkIndex links={MIGRATION_GUIDES.map((guide) => ({ label: guide.sourceName, href: `/migrate/${guide.slug}`, note: NOTE[guide.status] }))} />
+      </Block>
+
+      <Migration index="02" />
+
+      <Block index="03" label="Promises" title="What an import never does." tone="surface">
+        <Rows
+          columns={3}
+          items={[
+            { title: "Never guesses a product", body: "A row that cannot be matched confidently is reported to you, not attached to the nearest title." },
+            { title: "Never inflates verification", body: "Another app's verified flag is kept as a note and never becomes an Imagyn Verified Buyer mark." },
+            { title: "Never fixed for good", body: "Each import is its own batch, and can be undone without touching any other review." },
+          ]}
+        />
+      </Block>
+
+      <CloseCta title="Switch without starting over." lede="Imports are unlimited on every plan, including Free." secondary={{ label: "Compare apps", href: "/compare" }} />
     </>
   );
 }

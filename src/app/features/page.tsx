@@ -1,253 +1,169 @@
-import type { ComponentType } from "react";
 import type { Metadata } from "next";
-import { Container } from "@/components/Container";
-import { Eyebrow } from "@/components/Section";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { WidgetPreview } from "@/components/visuals/WidgetPreview";
-import { CollectionFlow } from "@/components/visuals/CollectionFlow";
-import { ModerationFlow } from "@/components/visuals/ModerationFlow";
-import { AISummaryVisual } from "@/components/visuals/AISummaryVisual";
-import { BrandTransformation } from "@/components/visuals/BrandTransformation";
-import { SEOVisual } from "@/components/visuals/SEOVisual";
-import { RewardsVisual } from "@/components/visuals/RewardsVisual";
-import { DistributionVisual } from "@/components/visuals/DistributionVisual";
-import { TrustCertificationVisual } from "@/components/visuals/TrustCertificationVisual";
-import { ImportMigrationVisual } from "@/components/visuals/ImportMigrationVisual";
+import { AiBand } from "@/components/home/AiBand";
+import { CollectDemo, DisplayDemo, ManageDemo, TrustDemo } from "@/components/home/Lifecycle";
+import { Migration } from "@/components/home/Migration";
+import { ArrowLink, DemoNote } from "@/components/home/parts";
+import { Block, CloseCta, LinkIndex, PageHero, Rows, Stage } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
 
 export const metadata: Metadata = pageMetadata({
   title: "Features",
   description:
-    "Collection, moderation, AI insights, widgets and brand customization, everything Imagyn Reviews does for your Shopify store's customer reviews.",
+    "Every Imagyn Reviews feature: review requests, photo and video reviews, moderation, ten widgets, Brand Studio, AI summaries, trust certification and imports.",
   path: "/features",
 });
 
-const DETAIL_SECTIONS = [
+// The product overview: the four stages of a review's life, each with its real demonstration,
+// then every feature on one index. Judge.me's "all features" page is the structural reference;
+// the difference is that every line here links to something that ships.
+
+const INDEX: { label: string; links: { label: string; href: string; note: string; pro?: boolean }[] }[] = [
   {
-    eyebrow: "Collection",
-    title: "Collect reviews the way customers actually give them.",
-    description:
-      "Star ratings, written reviews and customer photos, submitted directly on your storefront, or through a review request sent after a real purchase.",
-    points: [
-      "Manual and automated review requests, timed after fulfillment",
-      "Photo reviews, with a moderated media gallery per product",
-      "Verified Buyer badges on any review tied to a real order",
+    label: "Collect",
+    links: [
+      { label: "Review requests", href: "/review-requests", note: "Automatic after fulfilment, or by order, customer or CSV." },
+      { label: "Photo and video reviews", href: "/features/photo-video-reviews", note: "Customer media on every plan." },
+      { label: "Import and migration", href: "/import", note: "Judge.me, Loox, Stamped, Ali Reviews or any CSV." },
+      { label: "Rewards, coupons and referrals", href: "/rewards", note: "Real Shopify discount codes." },
     ],
-    visual: "collection",
-    href: "/features/photo-video-reviews",
-    exploreLabel: "Explore Photo & Video Reviews",
   },
   {
-    eyebrow: "Moderation",
-    title: "A moderation queue that respects your time.",
-    description:
-      "Configure once, minimum rating, verified purchase requirement, banned words and links, and let trustworthy reviews auto-publish while everything else waits for a quick look.",
-    points: [
-      "Rule-based auto-publish and auto-hold, no manual triage needed for most reviews",
-      "One scannable queue for everything that needs a human decision",
-      "Reply publicly to any review, right from the same screen",
+    label: "Manage",
+    links: [
+      { label: "Moderation", href: "/features/review-moderation", note: "Rules that publish the trustworthy and hold the rest." },
+      { label: "AI summaries and replies", href: "/ai", note: "What reviewers agree on, and a reply in your voice.", pro: true },
+      { label: "Analytics", href: "/analytics", note: "Ratings, volume and request completion." },
     ],
-    visual: "moderation",
-    href: "/features/review-moderation",
-    exploreLabel: "Explore Review Moderation",
   },
   {
-    eyebrow: "AI Insights",
-    title: "Know what customers think, without reading every review.",
-    description:
-      "Every product gets a generated summary of what reviewers consistently praise and what they flag, refreshed automatically as new reviews come in.",
-    points: [
-      "Plain language summary of themes across all approved reviews",
-      "Surfaced directly in your moderation queue and dashboard",
-      "Regenerates automatically as review volume grows",
+    label: "Display",
+    links: [
+      { label: "Ten storefront widgets", href: "/widgets", note: "From the product page to every page." },
+      { label: "Brand Studio", href: "/brand-studio", note: "One look for every widget.", pro: true },
+      { label: "Public review site", href: "/public-review-site", note: "A shareable page of your approved reviews." },
     ],
-    visual: "ai",
-    href: "/ai",
-    exploreLabel: "Explore AI Insights",
   },
   {
-    eyebrow: "Widgets",
-    title: "Storefront widgets that match your brand, not ours.",
-    description:
-      "Product review lists, star rating badges and collection grid ratings, styled through Brand Studio so nothing looks bolted on.",
-    points: [
-      "Product Reviews Widget: full review list, histogram and write a review form",
-      "Product Rating Badge: a compact star and count signal near the buy box",
-      "Collection Rating Badge: ratings across your collection and search grids",
+    label: "Trust and reach",
+    links: [
+      { label: "Trust and certification", href: "/trust", note: "Verified Buyer marks and a badge that can be lost." },
+      { label: "Integrations", href: "/integrations", note: "Google Shopping feed, Shopify Flow, structured data." },
     ],
-    visual: "widgets",
-    href: "/widgets",
-    exploreLabel: "Explore Widgets",
-  },
-  {
-    eyebrow: "Brand Studio",
-    title: "Design your review experience without touching a theme file.",
-    description:
-      "Pick a starting style, then fine tune color, typography, spacing and corner radius, every change previews live before you save.",
-    points: [
-      "Five starting styles: Minimal, Modern, Editorial, Luxury and Custom",
-      "Full control over button style, border radius and text size",
-      "Changes apply instantly across every widget on your storefront",
-    ],
-    visual: "brand",
-    href: "/brand-studio",
-    exploreLabel: "Explore Brand Studio",
-  },
-  {
-    eyebrow: "Trust & Certification",
-    title: "A trust badge that has to earn it.",
-    description:
-      "Four independent checks, calculated from your store's own real data on their own schedule. No pillar can be talked into passing, and none of them are ever marked passed by hand.",
-    points: [
-      "Transparent review practices, secure payment methods, transparent policy and store history",
-      "A review only earns a Verified Buyer badge when Imagyn can check it against an actual order",
-      "Never affiliated with or a substitute for Shopify's own Built for Shopify program",
-    ],
-    visual: "trust",
-    href: "/trust",
-    exploreLabel: "Explore Trust & Certification",
-  },
-  {
-    eyebrow: "SEO",
-    title: "Reviews that help you get found, too.",
-    description:
-      "Approved reviews are synced as schema.org structured data on every product page, the kind of rich snippet markup search engines use to show star ratings directly in results.",
-    points: [
-      "Automatic Product / AggregateRating / Review JSON-LD",
-      "Kept in sync as reviews are approved, edited or removed",
-      "Zero extra requests on your storefront, rendered server-side",
-    ],
-    visual: "seo",
-  },
-  {
-    eyebrow: "Rewards, Coupons & Referrals",
-    title: "Give customers a real reason to come back.",
-    description:
-      "Three independent mechanisms, each issuing a real Shopify discount code automatically, no manual code generation, ever.",
-    points: [
-      "Review Rewards: a discount for a review meeting your own conditions, rating, verified purchase, photo or video",
-      "Coupons: a standalone promotional campaign, independent of any review",
-      "Referrals: a code your customers share, rewarding them the moment a friend's real order uses it",
-    ],
-    visual: "rewards",
-    href: "/rewards",
-    exploreLabel: "Explore Rewards, Coupons & Referrals",
-  },
-  {
-    eyebrow: "Distribution",
-    title: "Reviews that work beyond your storefront.",
-    description:
-      "The same approved reviews your widgets show, published in the formats other channels actually accept.",
-    points: [
-      "A Google Shopping ready feed, in the format Merchant Center accepts",
-      "A public, shareable review page for an email signature, social bio or ad landing page",
-      "A plain JSON feed for any ad network, affiliate feed or script that isn't Google Merchant Center",
-    ],
-    visual: "distribution",
-    href: "/integrations",
-    exploreLabel: "Explore Integrations",
-  },
-  {
-    eyebrow: "Import & Migration",
-    title: "Bring every review with you.",
-    description:
-      "Import your existing reviews from Judge.me, Loox, Stamped, Ali Reviews or a plain CSV, with a full preview before anything is committed and nothing ever fabricated along the way.",
-    points: [
-      "A full preview of matched, unmatched and duplicate rows before anything is imported",
-      "An imported review never becomes an Imagyn verified review by itself",
-      "Every import can be undone on its own, without touching any other review",
-    ],
-    visual: "import",
-    href: "/import",
-    exploreLabel: "Explore Import & Migration",
   },
 ];
-
-const VISUALS: Record<string, ComponentType> = {
-  collection: CollectionFlow,
-  moderation: ModerationFlow,
-  ai: AISummaryVisual,
-  widgets: WidgetPreview,
-  brand: BrandTransformation,
-  trust: TrustCertificationVisual,
-  seo: SEOVisual,
-  rewards: RewardsVisual,
-  distribution: DistributionVisual,
-  import: ImportMigrationVisual,
-};
 
 export default function FeaturesPage() {
   return (
     <>
-      <section className="pt-24 pb-20 md:pt-32 md:pb-24">
-        <Container>
-          <SectionHeading
-            level="h1"
-            eyebrow="Features"
-            title="Everything you need to turn customers into proof."
-            description="A complete review system for Shopify, from the first star rating to the widget that shows it off."
-          />
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Features", href: "/features" },
+        ]}
+        label="Product"
+        title="One system, from the order to the proof."
+        lede="Imagyn Reviews asks for a review after every order, decides what to publish by your rules, shows it in your own look, and stands behind it with checks a shopper can inspect."
+        secondary={{ label: "See pricing", href: "/pricing" }}
+      />
 
-      {DETAIL_SECTIONS.map((section, index) => {
-        const Visual = section.visual ? VISUALS[section.visual] : null;
-
-        return (
-        <section key={section.title} className="border-t border-border py-[var(--section-y)]">
-          <Container
-            className={section.visual ? "grid items-center gap-14 lg:grid-cols-2" : ""}
-          >
-            {Visual ? (
-              <div className={index % 2 === 1 ? "order-2 lg:order-1" : "order-2"}>
-                <Visual />
-              </div>
-            ) : null}
-
-            <div
-              className={`flex flex-col gap-5 ${section.visual ? (index % 2 === 1 ? "order-1 lg:order-2" : "order-1") : "max-w-2xl"}`}
-            >
-              <Eyebrow>{section.eyebrow}</Eyebrow>
-              <h2 className="text-subsection font-semibold leading-[1.15] tracking-[-0.035em] text-foreground">
-                {section.title}
-              </h2>
-              <p className="text-lg leading-relaxed text-muted-foreground">{section.description}</p>
-              <ul className="mt-2 flex flex-col gap-3">
-                {section.points.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-[15px] text-foreground">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              {"href" in section && section.href ? (
-                <a
-                  href={section.href}
-                  className="mt-1 text-[15px] font-medium text-foreground hover:text-accent"
-                >
-                  {section.exploreLabel} →
-                </a>
-              ) : null}
-            </div>
-          </Container>
-        </section>
-        );
-      })}
-
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <div className="flex flex-col items-center gap-6 rounded-[32px] bg-surface px-8 py-16 text-center shadow-soft md:px-16">
-            <h2 className="max-w-2xl text-section font-semibold leading-[1.1] tracking-[-0.035em] text-foreground">
-              See it running on your own store.
-            </h2>
-            <Button href={siteConfig.appStoreUrl} size="lg">
-              Get Started
-            </Button>
+      <Block index="01" label="Collect" title="Ask once the order has arrived." lede="A request goes out after fulfilment, on the delay you choose. Customers rate with one tap in the email, then add words, photos or a video.">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center">
+          <Stage>
+            <CollectDemo />
+          </Stage>
+          <div>
+            <Rows
+              items={[
+                { title: "Automatic or by hand", body: "After every fulfilled order, or for chosen orders, customers or a CSV list." },
+                { title: "Reminders that stop", body: "Two reminders on Pro, three and seven days later by default, ending the moment a review arrives.", pro: true },
+                { title: "A real unsubscribe", body: "Every email carries one, and an opted-out customer is never emailed again by that store." },
+              ]}
+            />
+            <ArrowLink href="/review-requests" className="mt-4 pl-9">
+              Review requests
+            </ArrowLink>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Block>
+
+      <Block index="02" label="Manage" title="Publish the trustworthy. Look at the rest." tone="surface" lede="Set a minimum rating, require a verified purchase if you like, and hold anything with a link, profanity or a word you choose. Everything else publishes on its own.">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-center">
+          <div className="order-2 lg:order-1">
+            <Rows
+              items={[
+                { title: "Rules you set once", body: "Minimum rating, verified buyers only, links, profanity and banned words." },
+                { title: "A reason for every hide", body: "Hiding a review records why, from a fixed list, so the history stays honest." },
+                { title: "Replies, drafted or written", body: "Reply publicly by hand, or start from an AI draft in one of three voices.", pro: true },
+              ]}
+            />
+            <ArrowLink href="/features/review-moderation" className="mt-4 pl-9">
+              Moderation
+            </ArrowLink>
+          </div>
+          <Stage className="order-1 lg:order-2">
+            <ManageDemo />
+          </Stage>
+        </div>
+      </Block>
+
+      <Block index="03" label="Display" title="Put the proof where the decision happens." lede="Ten theme blocks, from a badge beside the price to a tab on every page. Added from the Theme Editor, styled once in Brand Studio.">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center">
+          <Stage>
+            <DisplayDemo />
+          </Stage>
+          <div>
+            <Rows
+              items={[
+                { title: "Ten widgets", body: "Product page, homepage, collection grids and every page in between." },
+                { title: "One look", body: "Five themes and four widget styles in Brand Studio, applied to every widget.", pro: true },
+                { title: "Nothing until it's true", body: "A widget shows nothing until there is a real review to show." },
+              ]}
+            />
+            <ArrowLink href="/widgets" className="mt-4 pl-9">
+              All ten widgets
+            </ArrowLink>
+          </div>
+        </div>
+      </Block>
+
+      <Block index="04" label="Build trust" title="A badge shoppers can check." tone="surface" lede="The Trust Badge shows your rating from verified purchases only, and opens to explain what it is built from. Certification comes from four checks against your own store.">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-center">
+          <div className="order-2 lg:order-1">
+            <Rows
+              items={[
+                { title: "Verified Buyer", body: "Marked only on reviews tied to a real order in your store." },
+                { title: "Certification that can be lost", body: "Recalculated on its own schedule, and withdrawn if a check stops passing." },
+                { title: "Structured data", body: "Ratings published as schema.org markup on product pages." },
+              ]}
+            />
+            <ArrowLink href="/trust" className="mt-4 pl-9">
+              Trust and certification
+            </ArrowLink>
+          </div>
+          <Stage className="order-1 lg:order-2">
+            <TrustDemo />
+          </Stage>
+        </div>
+        <div className="mt-5">
+          <DemoNote>Sample store, orders and reviews, for demonstration.</DemoNote>
+        </div>
+      </Block>
+
+      <AiBand index="05" />
+      <Migration index="06" />
+
+      <Block index="07" label="Everything" title="Every feature, by what it is for.">
+        <div className="grid gap-y-12">
+          {INDEX.map((group) => (
+            <div key={group.label}>
+              <h3 className="mb-2 font-mono text-[12.5px] text-muted-foreground">{group.label}</h3>
+              <LinkIndex links={group.links} />
+            </div>
+          ))}
+        </div>
+      </Block>
+
+      <CloseCta title="See it on your own store." secondary={{ label: "See pricing", href: "/pricing" }} />
     </>
   );
 }

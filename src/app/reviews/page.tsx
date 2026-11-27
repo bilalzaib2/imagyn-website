@@ -48,9 +48,9 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Sear
   const hasFilters = ["verified", "withPhotos", "withVideo", "rating", "category", "store"].some((k) => one(params[k]));
 
   return (
-    <Container as="main" className="py-8 md:py-12">
+    <Container as="div" className="py-8 md:py-12">
       <header className="mb-6 max-w-[62ch]">
-        <h1 className="text-hero font-semibold leading-[1.05] tracking-[-0.04em]">Browse real customer reviews</h1>
+        <h1 className="text-hero font-medium leading-[1.05] tracking-[-0.04em]">Browse real customer reviews</h1>
         {discover ? (
           // A live, literal description of the network. True at 77 reviews and true at 77
           // million — never a rounded-up or aspirational figure.

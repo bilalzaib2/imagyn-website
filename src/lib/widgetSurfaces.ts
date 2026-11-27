@@ -1,8 +1,8 @@
 // Source of truth for the widget ecosystem hub at /widgets and each detail page at
 // /widgets/[slug]. Every entry here is a real Shopify theme app block that ships in the
-// imagyn-review-widgets extension (a separate codebase), kept in sync by hand. Deliberately
-// excludes Medals Showcase: it is a real block, but it displays earned achievements, not
-// review content, so it is covered on the Rewards page instead of here.
+// imagyn-review-widgets extension (a separate codebase), kept in sync by hand with the app's
+// own catalog (app/components/widgets/widgetCatalog.shared.ts) — ten blocks, the same ten the
+// merchant sees in the app.
 export interface WidgetSurface {
   slug: string;
   name: string;
@@ -94,8 +94,65 @@ export const WIDGET_SURFACES: WidgetSurface[] = [
     placement: "Typically the homepage or an about page, as a store wide trust summary.",
     capabilities: [
       "Overall rating and histogram, rolled up from real product reviews",
-      "Currently earned achievement medals shown alongside the rollup",
       "Links to your product catalog. There is no separate store level review form",
+    ],
+  },
+  {
+    slug: "floating-reviews",
+    name: "Floating Reviews",
+    summary: "A reviews tab on every page that opens your rating, distribution and recent reviews in a drawer.",
+    description:
+      "A small tab fixed to the edge of every storefront page. Opening it slides in a drawer with your rating, the star distribution and recent reviews, so a shopper can check what customers think without leaving the page they are on. On a product page the drawer shows that product's reviews; everywhere else it shows your store's. It is an app embed, enabled once in the Shopify Theme Editor.",
+    placement: "Every page of the storefront, as an app embed rather than a section block.",
+    capabilities: [
+      "A fixed tab showing your rating and review count",
+      "A drawer with the rating summary, star distribution and recent reviews",
+      "Product reviews on a product page, store-wide reviews everywhere else",
+      "One embed, switched on once, styled through Brand Studio",
+    ],
+  },
+  {
+    slug: "product-ai-summary",
+    name: "Product AI Summary",
+    summary: "The AI summary and recommendation for one product, placeable anywhere on its page.",
+    description:
+      "A short, plain-language summary of what reviewers of one product consistently say, with a recommendation line, as its own block. It can sit anywhere on the product page, with or without the full Product Reviews Widget. A summary is generated from that product's approved reviews inside the app first; the block shows nothing until one exists.",
+    placement: "Anywhere on a product page, often directly under the description.",
+    plan: "pro",
+    capabilities: [
+      "Generated only from the product's own approved reviews",
+      "Shows the number of reviews the summary is based on",
+      "Renders nothing until a summary has been generated, never placeholder text",
+      "Independent of the full reviews widget, so it can sit higher on the page",
+    ],
+  },
+  {
+    slug: "store-ai-summary",
+    name: "Store AI Summary",
+    summary: "One store-wide AI summary, synthesised across every approved review.",
+    description:
+      "A single summary of what customers say about the store as a whole, drawn from every approved review rather than one product. It needs no product selection, so it can be placed on the homepage, an about page or a landing page. The summary is generated in the app from Settings, and the block shows nothing until one exists.",
+    placement: "Any page: typically the homepage or an about page.",
+    plan: "pro",
+    capabilities: [
+      "Synthesised across every approved review in the store",
+      "No product to select, so it works on any template",
+      "Renders nothing until a summary has been generated",
+      "Styled through Brand Studio like every other block",
+    ],
+  },
+  {
+    slug: "trust-badge",
+    name: "Trust Badge",
+    summary: "Your rating across verified purchases only, with a details panel shoppers can open.",
+    description:
+      "A compact badge showing your rating calculated from verified purchases alone, with a Certified mark when the store currently meets Imagyn's certification criteria. Selecting it opens a panel that explains what the numbers are built from, so the badge is a claim a shopper can check rather than a decoration.",
+    placement: "Near the buy box, in the header or footer, or on a trust-focused page section.",
+    capabilities: [
+      "A rating built from verified-purchase reviews only",
+      "A Certified mark that appears only while the criteria are met",
+      "A details panel shoppers can open and inspect",
+      "Styled through Brand Studio, with its own per-surface override",
     ],
   },
 ];

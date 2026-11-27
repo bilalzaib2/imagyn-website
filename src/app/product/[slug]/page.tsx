@@ -69,7 +69,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   };
 
   return (
-    <Container as="main" className="py-8 md:py-12">
+    <Container as="div" className="py-8 md:py-12">
       <JsonLd data={jsonLd} />
 
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[12px] text-muted-foreground">
@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         <Link href={`/store/${product.store.slug}`} className="transition-colors hover:text-foreground">{product.store.name}</Link>
       </nav>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-12">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-12">
         <div className="lg:sticky lg:top-6 lg:self-start">
           <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-accent-soft">
             {product.image ? (
@@ -109,7 +109,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               {product.store.name}
             </Link>
             {product.verifiedCount > 0 ? (
-              <> · <span className="font-medium text-lime">{formatCount(product.verifiedCount)} verified {plural(product.verifiedCount, "purchase", "purchases")}</span></>
+              <> · <span className="font-medium text-brand">{formatCount(product.verifiedCount)} verified {plural(product.verifiedCount, "purchase", "purchases")}</span></>
             ) : null}
           </p>
 
@@ -136,7 +136,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           <section className="mt-10">
             <SectionBar title="Reviews" count={reviews.total} />
             {reviews.reviews.length > 0 ? (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {reviews.reviews.map((review) => (
                   <ReviewCard key={review.id} review={review} showProduct={false} />
                 ))}

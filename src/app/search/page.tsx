@@ -33,7 +33,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const totals = results ? results.products.length + results.stores.length + results.reviews.length : 0;
 
   return (
-    <Container as="main" className="py-8 md:py-12">
+    <Container as="div" className="py-8 md:py-12">
       <div className="mx-auto max-w-[680px]">
         <h1 className="text-panel font-semibold leading-[1.1] tracking-[-0.035em]">Search</h1>
         <div className="mt-5">

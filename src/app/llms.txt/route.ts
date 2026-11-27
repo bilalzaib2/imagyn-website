@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/constants";
 import { COMPARISONS } from "@/lib/comparisons";
+import { FREE_FEATURES, PLAN_PRICE, PLAN_TRIAL_DAYS, PRO_FEATURES } from "@/lib/plans";
 
 // A supplementary AI-discovery resource, not a ranking mechanism: a short, factual summary
 // an AI system can read directly instead of inferring from a full crawl. Every line here
@@ -19,23 +20,19 @@ App Extensions.
 ## Who it's for
 
 Shopify merchants who want to collect, moderate and display customer reviews (including photo
-and video reviews) without a separate dashboard, an iframe embed, or a data export requirement.
+and video reviews) inside Shopify admin, with no separate account or data export.
 
 ## Plans and pricing
 
-- Free: unlimited reviews and review requests, photo and video reviews, review widgets and
-  rating badges, moderation and merchant replies, unlimited CSV imports, Verified Buyer badge,
-  core analytics, SEO structured data. No time limit, no credit card required.
-- Pro: $9.99/month with a 7-day free trial. Everything in Free, plus AI review summaries,
-  automatic email reminders, multiple email templates, custom branding, multiple widget
-  themes, Brand Studio, and priority support.
-- Full pricing detail: ${url}/pricing
+- Free (no time limit, no card): ${FREE_FEATURES.join("; ")}.
+- Pro, ${PLAN_PRICE} a month after a ${PLAN_TRIAL_DAYS}-day free trial. Everything in Free, plus: ${PRO_FEATURES.join("; ")}.
+- Full comparison: ${url}/pricing
 
 ## Core features
 
 - Review collection (manual and automated requests): ${url}/review-requests
 - AI-generated review summaries, built only from a store's own approved reviews: ${url}/ai
-- Storefront widgets (product reviews, rating badges, review carousel): ${url}/widgets
+- Ten storefront widgets (product reviews, rating badges, collection stars, review and video carousels, store reviews, floating reviews, AI summaries, trust badge): ${url}/widgets
 - Photo & video reviews: ${url}/features/photo-video-reviews
 - Review moderation: ${url}/features/review-moderation
 - Brand Studio (no-code widget styling): ${url}/brand-studio

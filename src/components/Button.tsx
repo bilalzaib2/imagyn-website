@@ -8,7 +8,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 // round because it is a static label, not a control, and the two are meant to read as
 // different things at a glance.
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold transition-[background-color,color,border-color,transform] duration-200 ease-out active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-colors motion-reduce:active:translate-y-0";
+  "inline-flex items-center justify-center gap-2 rounded-[10px] font-medium tracking-[-0.005em] transition-[background-color,color,border-color,transform] duration-200 ease-out active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-colors motion-reduce:active:translate-y-0";
 
 // Compact, deliberate proportions rather than an oversized pill: enough height for a
 // confident tap target, tight enough padding that the label sets the width, not the box.
@@ -31,6 +31,9 @@ const VARIANTS = {
   // CTA color would turn the one accent into wallpaper. Reserve `lime` (below) for the one
   // or two places on the whole site where a green CTA is a deliberate, earned moment.
   light: "bg-white text-foreground hover:bg-white/90 focus-visible:outline-white",
+  // The forest-section primary: mint fill, forest ink. The one place a green control is earned,
+  // because on a forest ground mint is the highest-contrast thing available (9.6:1).
+  mint: "bg-art-mint text-brand-strong hover:bg-white focus-visible:outline-art-mint",
   lime: "bg-lime text-lime-ink hover:brightness-95 focus-visible:outline-foreground",
   "outline-light":
     "bg-transparent text-white border border-white/35 hover:border-white/70 hover:bg-white/10 focus-visible:outline-white",

@@ -1,106 +1,73 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container } from "@/components/Container";
-import { Eyebrow } from "@/components/Section";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { ClosingCTA } from "@/components/ClosingCTA";
-import { JsonLd } from "@/components/JsonLd";
+import { Block, Checklist, CloseCta, LinkIndex, PageHero } from "@/components/page/kit";
 import { AI_SURFACES, getAiSurface } from "@/lib/aiSurfaces";
-import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
+import { PLAN_PRICE, PLAN_TRIAL_DAYS } from "@/lib/plans";
+import { pageMetadata } from "@/lib/seo";
+import { WidgetLab } from "@/widget-demo/WidgetLab";
+
+const WIDGET: Record<string, { slug: "product-ai-summary" | "store-ai-summary"; store: "beauty" | "wellness"; href: string }> = {
+  "product-summary": { slug: "product-ai-summary", store: "beauty", href: "/widgets/product-ai-summary" },
+  "store-summary": { slug: "store-ai-summary", store: "wellness", href: "/widgets/store-ai-summary" },
+};
 
 export function generateStaticParams() {
   return AI_SURFACES.map((surface) => ({ topic: surface.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }): Promise<Metadata> {
-  const { topic: slug } = await params;
-  const surface = getAiSurface(slug);
-  if (!surface) {
-    return pageMetadata({ title: "AI", description: "", path: `/ai/${slug}` });
-  }
-  return pageMetadata({
-    title: surface.name,
-    description: `${surface.summary} Generated only from real, approved reviews, never invented.`,
-    path: `/ai/${surface.slug}`,
-  });
+  const { topic } = await params;
+  const surface = getAiSurface(topic);
+  if (!surface) return pageMetadata({ title: "AI", description: "", path: `/ai/${topic}` });
+  return pageMetadata({ title: surface.name, description: `${surface.summary} Part of Imagyn Reviews Pro.`, path: `/ai/${surface.slug}` });
 }
 
-export default async function AiSurfacePage({ params }: { params: Promise<{ topic: string }> }) {
-  const { topic: slug } = await params;
-  const surface = getAiSurface(slug);
-  if (!surface) {
-    notFound();
-  }
-
-  const other = AI_SURFACES.find((s) => s.slug !== surface.slug);
+export default async function AiTopicPage({ params }: { params: Promise<{ topic: string }> }) {
+  const { topic } = await params;
+  const surface = getAiSurface(topic);
+  if (!surface) notFound();
+  const widget = WIDGET[surface.slug];
+  const other = AI_SURFACES.find((item) => item.slug !== surface.slug);
 
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "AI Insights", path: "/ai" },
-          { name: surface.name, path: `/ai/${surface.slug}` },
-        ])}
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "AI", href: "/ai" },
+          { name: surface.name, href: `/ai/${surface.slug}` },
+        ]}
+        label="AI · Pro"
+        title={surface.name}
+        lede={surface.description}
+        secondary={{ label: "All AI features", href: "/ai" }}
+        note={`Part of Pro: ${PLAN_PRICE} a month after a ${PLAN_TRIAL_DAYS}-day free trial.`}
       />
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-        <Container>
-          <Eyebrow>AI Insights</Eyebrow>
-          <h1 className="mt-4 text-hero font-semibold leading-[1.08] tracking-[-0.035em] text-foreground">
-            {surface.name}.
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{surface.description}</p>
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Button href={siteConfig.appStoreUrl} size="lg">
-              Get Started
-            </Button>
-            <Button href="/ai" variant="secondary" size="lg">
-              See AI Insights
-            </Button>
+
+      {widget ? (
+        <section className="border-t border-border py-[var(--section-y-tight)]" aria-label={`${surface.name}, live`}>
+          <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
+            <WidgetLab slug={widget.slug} initialStore={widget.store} label={`${surface.name} on a sample store`} />
           </div>
-        </Container>
-      </section>
+        </section>
+      ) : null}
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="Where it appears" title={surface.placement} align="left" />
-        </Container>
-      </section>
+      <Block index="01" label="Where it appears" title={surface.placement}>
+        <Checklist items={surface.capabilities} />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="What it does" title="Generated from real reviews, never invented." align="left" />
-          <ul className="mt-10 flex max-w-2xl flex-col gap-4">
-            {surface.capabilities.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[15px] text-foreground">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <Block index="02" label="Related" title="The rest of the AI features." tone="surface">
+        <LinkIndex
+          links={[
+            ...(other ? [{ label: other.name, href: `/ai/${other.slug}`, note: other.summary, pro: true }] : []),
+            ...(widget ? [{ label: `The ${surface.name} widget`, href: widget.href, note: "Settings and placement.", pro: true }] : []),
+            { label: "AI reply drafts", href: "/ai", note: "A reply in one of three voices, for you to send.", pro: true },
+            { label: "Pricing", href: "/pricing", note: "Everything in Pro." },
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Related</p>
-          <div className="flex flex-wrap gap-6">
-            {other ? (
-              <Link href={`/ai/${other.slug}`} className="text-[15px] font-medium text-foreground hover:text-accent">
-                {other.name} →
-              </Link>
-            ) : null}
-            <Link href="/analytics" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Analytics →
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      <ClosingCTA title="Let your reviews tell you what's working." />
+      <CloseCta title="Let your reviews tell you what's working." secondary={{ label: "See pricing", href: "/pricing" }} />
     </>
   );
 }

@@ -1,47 +1,76 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------------------------------
+   IMAGYN Reviews — public website tokens.
+
+   The redesigned embedded app (imagyn-reviews: app/styles/design-system.css and DESIGN.md) is
+   the source of truth for every value here. This file mirrors that palette rather than
+   inventing a parallel one, so the website and the product read as the same object:
+
+     warm paper   #f6f5f2   the canvas everything sits on
+     white        #ffffff   cards and raised surfaces
+     subtle       #f1f0ec   inset panels, hover fills
+     hairline     #e4e1da   dividers and card edges
+     ink          #1e1f1c   primary text, and the primary button (never green — see below)
+     secondary    #666b63   secondary text (5.0:1 on paper, 5.5:1 on white)
+     forest       #1f3a34   the brand colour: deep sections, marks, selected states
+     artwork      mint / sage / pale green / fog / ivory / gold — illustration only
+
+   Green is deliberately rare. Forest carries whole sections (the footer, one feature band, the
+   closing call to action) and small marks; it is never the default button and never running
+   text. Mint belongs to artwork and to type sitting on forest.
+
+   The token NAMES below predate this palette (`lime`, `sage`, `accent`). They are kept because
+   roughly forty pages already compose from them — re-pointing the values re-skins every one of
+   those pages at once, where renaming would mean touching each call site for no visual gain.
+   New code should prefer the `brand-*` and `art-*` names.
+   ------------------------------------------------------------------------------------------ */
 :root {
-  /* IMAGYN off white — the brand's actual, specified background value (not a generic
-     off-white approximation). Sits under everything as 60 to 70% of the page. */
-  --background: #f1f1f1;
-  --foreground: #0a0a0a;
-  --muted-foreground: #6b6b6b;
-  /* --accent (eyebrows, links, bullets) stays near-black — hierarchy comes from
-     typography/spacing/weight, not a separate brand color for body-level text. The green
-     below is reserved for the signature moments, never for running text or links, so it
-     keeps its impact instead of becoming wallpaper. */
+  --background: #f6f5f2;
+  --foreground: #1e1f1c;
+  --muted-foreground: #666b63;
   --accent: var(--foreground);
-  --accent-soft: #f2f2f2;
-  --border: #e0e0e0;
-  --surface: #fafafa;
+  --accent-soft: #eceae5;
+  --border: #e4e1da;
+  --border-strong: #cfcbc1;
+  --surface: #ffffff;
+  --surface-muted: #f1f0ec;
 
   --button-primary: var(--foreground);
-  --button-primary-hover: #262626;
+  --button-primary-hover: #121310;
 
-  /* IMAGYN green (#5C9754) — the brand's one restrained color accent: a handful of
-     full-bleed section backgrounds, small label pills, the decorative circle motif, star
-     ratings and small UI moments. Kept to roughly 5 to 10% of any given screen, per brand
-     guidelines. Never body text, never a wash over the whole page. Token names below stay
-     "lime" for historical reasons (this file used to hold a chartreuse accent before the
-     brand guidelines specified a real green) — renaming them would mean touching every
-     `bg-lime`/`text-lime-ink` call site across the codebase for no visual benefit, so only
-     the actual color values changed here. --lime-ink is near-black text sitting on top of
-     the accent (same foreground, named separately so its intent at each call site is
-     obvious), except where the accent itself is used as a text color on a light surface,
-     where it needs to be the accent's own darker read for contrast. */
-  --lime: #5c9754;
-  --lime-soft: #e7efe4;
-  --lime-ink: var(--foreground);
+  /* Brand */
+  --brand: #1f3a34;
+  --brand-strong: #173029;
+  --brand-deep: #10231e;
+  --brand-soft: #e6f0ec;
+  --brand-border: #c5dacf;
 
-  /* A tonal system built outward from the one brand green, for the site's dark sections —
-     never an unrelated dark navy or gray. --forest is a deep, desaturated green-black (not
-     pure black) used as a dark section's own background; --sage is a muted, lower-contrast
-     green for secondary text and borders sitting on top of it; --forest-border is a barely-
-     there green-tinted hairline for dividing content within a dark section. */
-  --forest: #0e1710;
-  --forest-surface: #16221a;
-  --sage: #9db797;
-  --forest-border: rgba(157, 183, 151, 0.16);
+  /* Artwork tier — illustration and type on forest only. */
+  --art-forest: #1e3d35;
+  --art-teal: #245247;
+  --art-sage: #7fa489;
+  --art-mint: #bfe6cb;
+  --art-fresh-mint: #91d7a8;
+  --art-pale-green: #e6f3ec;
+  --art-fog: #eef1ee;
+  --art-ivory: #faf8f3;
+  --art-gold: #d7be6a;
+
+  /* Stars: the darker gold on light grounds (4.2:1 on white), the palette gold on forest. */
+  --star: #9a7620;
+  --star-on-forest: #d7be6a;
+
+  /* Legacy names, re-pointed. `lime` is a FILL that takes dark ink (`lime-ink`); it is not
+     legible as text on a light ground, which is what `brand` is for. */
+  --lime: #91d7a8;
+  --lime-soft: #e6f0ec;
+  --lime-ink: #173029;
+
+  --forest: #173029;
+  --forest-surface: #1f3a34;
+  --sage: #a9c4b6;
+  --forest-border: rgba(191, 230, 203, 0.14);
 }
 
 @theme inline {
@@ -51,9 +80,27 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-button-primary: var(--button-primary);
   --color-button-primary-hover: var(--button-primary-hover);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
+  --color-art-forest: var(--art-forest);
+  --color-art-teal: var(--art-teal);
+  --color-art-sage: var(--art-sage);
+  --color-art-mint: var(--art-mint);
+  --color-art-fresh-mint: var(--art-fresh-mint);
+  --color-art-pale-green: var(--art-pale-green);
+  --color-art-fog: var(--art-fog);
+  --color-art-ivory: var(--art-ivory);
+  --color-art-gold: var(--art-gold);
+  --color-star: var(--star);
+  --color-star-on-forest: var(--star-on-forest);
   --color-lime: var(--lime);
   --color-lime-soft: var(--lime-soft);
   --color-lime-ink: var(--lime-ink);
@@ -62,51 +109,40 @@
   --color-sage: var(--sage);
   --color-forest-border: var(--forest-border);
 
-  --font-sans: Helvetica, Arial, sans-serif;
+  /* Geist Sans and Geist Mono, self-hosted through next/font (see layout.tsx) — the same
+     family the embedded app is set in. Helvetica is the stated fallback there too: it is
+     metrically close enough that a swap mid-load does not reflow the page. */
+  --font-sans: var(--font-geist-sans), Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* The site's three display sizes, formalized as tokens instead of the hand-typed
-     clamp() string every page's hero/section heading used to carry individually — one
-     source of truth so hero, section and sub-section headings can't quietly drift apart
-     from each other across ~20 files. text-display is reserved for the marketing home
-     page's own <h1> and nothing else; text-hero is any other page's <h1>; text-section is
-     SectionHeading/ClosingCTA's <h2>; text-subsection is the smaller in-panel <h2> used
-     inside two-column split sections; text-panel is the smallest display step, for headings
-     inside cards and panels.
+  /* The display scale. Closed on purpose: a new heading picks the nearest step. */
+  --text-display: clamp(2.6rem, 5.4vw, 4.75rem);
+  --text-hero: clamp(2.1rem, 4.2vw, 3.5rem);
+  --text-section: clamp(1.85rem, 3.3vw, 2.9rem);
+  --text-subsection: clamp(1.5rem, 2.4vw, 2.1rem);
+  --text-panel: clamp(1.25rem, 1.8vw, 1.6rem);
 
-     These five are the whole display scale and it is deliberately closed. They replaced 15
-     separately hand-typed clamp() strings whose values had drifted apart by a few hundredths
-     of a vw each — visually almost identical in isolation, collectively the reason the site
-     read as several different products. A new heading picks the nearest step; it does not
-     add a sixteenth clamp. */
-  --text-display: clamp(2.75rem, 5.6vw, 4.5rem);
-  --text-hero: clamp(2rem, 4.2vw, 3.25rem);
-  --text-section: clamp(1.75rem, 3.4vw, 2.75rem);
-  --text-subsection: clamp(1.75rem, 3.4vw, 2.5rem);
-  --text-panel: clamp(1.5rem, 2.8vw, 2.1rem);
+  /* One vertical rhythm for every section. Padding-block only — Container owns the gutter. */
+  --section-y: clamp(80px, 9.5vw, 144px);
+  --section-y-tight: clamp(56px, 6vw, 96px);
 
-  /* ONE vertical rhythm for every marketing section, replacing the per-page py-24/py-28/py-36
-     that had drifted across ~34 pages. 96px is the measured median gap in the premium-SaaS
-     reference set; below roughly 64px two sections read as a single crammed block. Sections
-     use padding-block only — never a `padding` shorthand, which would silently zero the
-     horizontal gutter Container owns. */
-  --section-y: clamp(72px, 9vw, 128px);
-  --section-y-tight: clamp(56px, 6vw, 88px);
+  /* Section labels: small, mono, sentence case. Not uppercase, not tracked — the app's own
+     rule ("hierarchy from size and weight, no letter-spaced micro-headings"). */
+  --text-eyebrow: 12.5px;
+  --tracking-eyebrow: 0em;
 
-  /* Editorial eyebrow: small, uppercase, widely tracked. Muted rather than near-black so it
-     labels the section without competing with the heading directly beneath it. */
-  --text-eyebrow: 11px;
-  --tracking-eyebrow: 0.12em;
+  /* Shadow ink is the text colour's own rgb, so a card's shadow belongs to the same warm
+     family as its border instead of casting a cool halo onto the paper. */
+  --shadow-soft: 0 1px 2px rgba(30, 31, 28, 0.04), 0 8px 24px rgba(30, 31, 28, 0.05);
+  --shadow-elevated: 0 1px 2px rgba(30, 31, 28, 0.05), 0 12px 32px rgba(30, 31, 28, 0.07),
+    0 32px 72px rgba(30, 31, 28, 0.07);
+  --shadow-stage: 0 1px 1px rgba(23, 48, 41, 0.06), 0 18px 40px -12px rgba(23, 48, 41, 0.18),
+    0 48px 96px -32px rgba(23, 48, 41, 0.22);
 
-  /* Soft, layered shadows built from the same neutral rather than a generic Tailwind
-     gray — this is what keeps cards/panels feeling like they belong to the same product
-     instead of looking like a default UI-kit shadow. */
-  --shadow-soft: 0 1px 2px rgba(10, 10, 10, 0.04), 0 8px 24px rgba(10, 10, 10, 0.06);
-  --shadow-elevated: 0 2px 6px rgba(10, 10, 10, 0.05), 0 16px 40px rgba(10, 10, 10, 0.08),
-    0 40px 80px rgba(10, 10, 10, 0.07);
+  /* One easing for entrances and one for state changes, used everywhere. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Used by ProductCarousel's slide transition (`animate-[fadeIn_...]`) — a plain opacity
-     and rise, respected by the same `motion-reduce:` convention every other animated
-     component on this site already follows. */
   --animate-fade-in: fadeIn 400ms ease-out;
 
   @keyframes fadeIn {
@@ -121,12 +157,8 @@
   }
 }
 
-/* Tailwind v4 emits its own utilities inside a `utilities` cascade layer. Any plain,
-   unlayered rule (like a bare `a { color: inherit }`) sits OUTSIDE that layer system and
-   silently wins over every utility class regardless of specificity or source order — that
-   bug is exactly what made `text-white`/`text-button-primary` never actually apply to any
-   Link-rendered button. Wrapping these element resets in `@layer base` puts them in the
-   same layer Tailwind's own base styles use, so utility classes correctly win again. */
+/* Tailwind v4 emits its utilities inside a cascade layer; an unlayered element rule would win
+   over every utility regardless of specificity. Element resets therefore live in `base`. */
 @layer base {
   * {
     box-sizing: border-box;
@@ -134,6 +166,7 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -155,8 +188,8 @@
   }
 
   ::selection {
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
+    background: var(--art-mint);
+    color: var(--brand-strong);
   }
 
   a:focus-visible,
@@ -164,8 +197,792 @@
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible,
+  summary:focus-visible,
   [tabindex]:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
+
+/* A number that sits in a column or changes in place. */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring for anything sitting on a forest ground, where the ink ring disappears. */
+@utility focus-on-forest {
+  &:focus-visible {
+    outline-color: var(--art-mint);
+  }
+}
+
+/* A mega-menu panel settles into place as it opens. It is shown and hidden with the `hidden`
+   attribute, so the entrance is an animation on appearance rather than a transition. */
+.menu-panel {
+  animation: menu-panel 220ms var(--ease-out-expo) both;
+  transform-origin: top center;
+}
+
+@keyframes menu-panel {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel {
+    animation: none;
+  }
+}
+
+/* ============================================================== Entrances (shared by every page hero) */
+
+/* The hero's own staggered entrance. One keyframe, offset by animation-delay, so the column
+   reads as a single motion rather than five effects. */
+.hero-rise {
+  animation: hero-rise 900ms var(--ease-out-expo) both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+  }
+}
+
+/* ============================================================== Lifecycle (lc-) */
+
+/* ---- tabs. A vertical list on desktop where the selected tab opens like an accordion; a
+   horizontal row on small screens with the explanation moved underneath. */
+.lc-tab {
+  position: relative;
+  border-top: 1px solid var(--border);
+}
+
+.lc-tab:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.lc-tab-button {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  width: 100%;
+  padding: 1.15rem 0;
+  text-align: left;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 200ms ease-out;
+}
+
+.lc-tab-button:hover,
+.lc-tab[data-selected] .lc-tab-button {
+  color: var(--foreground);
+}
+
+.lc-tab-detail {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 520ms var(--ease-out-expo),
+    opacity 320ms ease-out;
+}
+
+.lc-tab[data-selected] .lc-tab-detail {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* The hairline on top of the selected tab. While the tabs are advancing on their own it
+   fills over the same seven seconds the timer runs, so the wait is visible. */
+.lc-tab-progress {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--foreground);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.lc-tab[data-selected] .lc-tab-progress {
+  transform: scaleX(1);
+}
+
+.lc-tab-progress[data-running] {
+  animation: lc-progress 7000ms linear both;
+}
+
+@keyframes lc-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 1023px) {
+  .lc-tab,
+  .lc-tab:last-child {
+    border: 0;
+  }
+
+  .lc-tab-button {
+    gap: 0.6rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
+    white-space: nowrap;
+  }
+
+  .lc-tab[data-selected] .lc-tab-button {
+    border-color: var(--foreground);
+    background: var(--surface);
+  }
+
+  .lc-tab-progress {
+    display: none;
+  }
+}
+
+/* ---- the demonstration panel */
+.lc-panel {
+  position: relative;
+  /* A fixed height on desktop, so the page below never moves as the tabs advance. The
+     tallest demonstration (the storefront) is allowed to run off the bottom edge. */
+  height: 700px;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 22px;
+  background: var(--art-fog);
+  overflow: hidden;
+}
+
+.lc-panel-inner {
+  animation: lc-enter 600ms var(--ease-out-expo) both;
+}
+
+@keyframes lc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Reduced motion: every staged child is shown in its finished state, at once. */
+.lc-panel-inner[data-static],
+.lc-panel-inner[data-static] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---- collect */
+.lc-collect {
+  display: grid;
+  gap: 26px;
+}
+
+.lc-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 6px 0 0;
+  list-style: none;
+}
+
+.lc-timeline::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 11px;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.lc-node {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+  animation: lc-node 500ms var(--ease-out-expo) both;
+}
+
+@keyframes lc-node {
+  from {
+    opacity: 0.25;
+  }
+}
+
+.lc-node-dot {
+  width: 11px;
+  height: 11px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px var(--art-fog);
+  animation: lc-dot 500ms var(--ease-out-expo) both;
+  animation-delay: inherit;
+}
+
+@keyframes lc-dot {
+  from {
+    transform: scale(0.4);
+    background: var(--border-strong);
+  }
+}
+
+.lc-node-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--foreground);
+}
+
+.lc-node-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.lc-email {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.lc-email-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lc-email-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #111111;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lc-email-body {
+  padding: 20px 22px 22px;
+}
+
+.lc-email-thumb {
+  display: block;
+  width: 100%;
+  height: 132px;
+  border-radius: 10px;
+}
+
+.lc-email-stars {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.lc-email-stars svg {
+  width: 38px;
+  height: 38px;
+  fill: #111111;
+  stroke: #111111;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  animation: lc-star 420ms var(--ease-out-expo) both;
+}
+
+@keyframes lc-star {
+  from {
+    fill: transparent;
+    stroke: var(--border-strong);
+    transform: scale(0.9);
+  }
+}
+
+/* ---- manage */
+.lc-manage {
+  display: grid;
+  gap: 14px;
+}
+
+.lc-queue,
+.lc-reply {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.lc-queue-head,
+.lc-queue-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+}
+
+.lc-queue-head {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  border-bottom: 1px solid var(--border);
+}
+
+.lc-queue-row + .lc-queue-row {
+  border-top: 1px solid var(--border);
+}
+
+.lc-queue-row {
+  animation: lc-enter 520ms var(--ease-out-expo) both;
+}
+
+.lc-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The app's own status colours: a 12% tint of the status hue under its darkened text. */
+.lc-badge-approved {
+  background: rgba(31, 122, 69, 0.14);
+  color: #17603a;
+}
+
+.lc-badge-held {
+  background: rgba(176, 106, 6, 0.14);
+  color: #975b05;
+}
+
+.lc-badge-swap {
+  position: relative;
+  display: inline-grid;
+}
+
+.lc-badge-swap > * {
+  grid-area: 1 / 1;
+  justify-self: end;
+}
+
+.lc-badge-swap > :first-child {
+  animation: lc-swap-out 400ms ease-out 1300ms both;
+}
+
+.lc-badge-swap > :last-child {
+  animation: lc-swap-in 500ms var(--ease-out-expo) 1450ms both;
+}
+
+@keyframes lc-swap-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes lc-swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+.lc-reply {
+  padding: 16px 18px;
+  animation: lc-enter 560ms var(--ease-out-expo) 520ms both;
+}
+
+.lc-tones {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface-muted);
+}
+
+.lc-tone {
+  padding: 3px 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+
+.lc-tone[data-selected] {
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(30, 31, 28, 0.08);
+}
+
+.lc-reply-text {
+  min-height: 4.9em;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  border-left: 2px solid var(--brand);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--brand-strong);
+}
+
+.lc-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.16em;
+  background: var(--brand);
+  animation: lc-caret 900ms steps(1) infinite;
+}
+
+@keyframes lc-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---- display */
+.lc-display {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.lc-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+.lc-browser-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.lc-browser-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.lc-browser-url {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lc-pdp {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 22px 22px 6px;
+}
+
+.lc-pdp-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+}
+
+.lc-place {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  animation: lc-place 700ms var(--ease-out-expo) both;
+}
+
+.lc-place-block {
+  display: block;
+  margin: 18px 22px 0;
+  padding: 22px 0 22px;
+  border-top: 1px solid;
+}
+
+@keyframes lc-place {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* The annotation naming each widget. It belongs to the page, not to the storefront, so it is
+   set in the site's mono and forest regardless of the store's own colours. */
+.lc-callout {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--brand);
+  color: var(--art-mint);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.lc-callout-top {
+  position: absolute;
+  right: 0;
+  top: -11px;
+}
+
+.lc-display .imagyn-summary {
+  margin-bottom: 10px;
+  gap: 14px;
+}
+
+.lc-display .imagyn-reviews--layout-list .imagyn-review-card {
+  padding-top: 16px;
+}
+
+/* ---- trust */
+.lc-trust {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.lc-trust-badge {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.lc-trust-arrow {
+  color: var(--art-sage);
+}
+
+.lc-trust-panel {
+  width: 100%;
+  max-width: 520px;
+  padding: 20px 22px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.lc-pillar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  animation: lc-enter 520ms var(--ease-out-expo) both;
+}
+
+.lc-pillar + .lc-pillar {
+  border-top: 1px solid var(--border);
+}
+
+.lc-pillar-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--art-mint);
+}
+
+@media (max-width: 1023px) {
+  .lc-panel {
+    height: auto;
+  }
+}
+
+@media (max-width: 560px) {
+
+  .lc-timeline {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 0;
+  }
+
+  .lc-timeline::before {
+    left: 5px;
+    right: auto;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    height: auto;
+  }
+
+  .lc-node {
+    grid-template-columns: 11px minmax(0, 1fr) auto;
+    justify-items: start;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .lc-node-dot {
+    margin: 0;
+  }
+
+  .lc-pdp {
+    grid-template-columns: 1fr;
+    padding: 16px 16px 4px;
+  }
+
+  .lc-place-block {
+    margin-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-tab-detail,
+  .lc-tab-button {
+    transition: none;
+  }
+
+  .lc-tab-progress[data-running] {
+    animation: none;
+  }
+}
+
+
+/* ============================================================== FAQ */
+
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 7px;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 14px;
+  height: 1.5px;
+  background: var(--foreground);
+  transition: transform 300ms var(--ease-out-expo);
+}
+
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+
+.faq[open] .faq-icon::after {
+  transform: rotate(0deg);
+}
+
+/* Where the browser can animate a <details> opening, let it. Elsewhere it simply opens. */
+@supports (interpolate-size: allow-keywords) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 420ms var(--ease-out-expo),
+      content-visibility 420ms allow-discrete;
+  }
+
+  .faq[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-icon::before,
+  .faq-icon::after,
+  .faq::details-content {
+    transition: none;
+  }
+}
+
+/* ============================================================== Widget gallery (wg-) */
+
+.wg-art {
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 600ms var(--ease-out-expo);
+}
+
+/* The artwork frame brings its own radius; inside a clipped parent it lifts as one piece. */
+.group:hover .wg-art,
+.group:focus-visible .wg-art {
+  transform: translateY(-4px);
+}
+
+.wg-art svg {
+  transition: transform 900ms var(--ease-out-expo);
+}
+
+.group:hover .wg-art svg,
+.group:focus-visible .wg-art svg {
+  transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wg-art,
+  .wg-art svg {
+    transition: none;
+  }
+
+  .group:hover .wg-art,
+  .group:hover .wg-art svg {
+    transform: none;
+  }
+}
+

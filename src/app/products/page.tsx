@@ -35,9 +35,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
   const categories = discover?.facets.categories ?? [];
 
   return (
-    <Container as="main" className="py-8 md:py-12">
+    <Container as="div" className="py-8 md:py-12">
       <header className="mb-6 max-w-[62ch]">
-        <h1 className="text-hero font-semibold leading-[1.05] tracking-[-0.04em]">Products people have reviewed</h1>
+        <h1 className="text-hero font-medium leading-[1.05] tracking-[-0.04em]">Products people have reviewed</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
           {products.length > 0
             ? `${formatCount(products.length)} ${plural(products.length, "product", "products")} with published customer reviews. Every rating here is calculated from reviews you can read.`

@@ -1,50 +1,44 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/Container";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
-import { LinkCard } from "@/components/LinkCard";
-import { ClosingCTA } from "@/components/ClosingCTA";
+import { Block, CloseCta, LinkIndex, PageHero, Rows } from "@/components/page/kit";
 import { COMPARISONS } from "@/lib/comparisons";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Compare",
-  description:
-    "How Imagyn Reviews compares to Judge.me, Loox and Stamped on pricing, review collection, photo and video reviews, moderation, AI features and customization.",
+  title: "Compare Shopify review apps",
+  description: "Dated, side-by-side comparisons of Imagyn Reviews with Judge.me, Loox and Stamped, including where each competitor does more.",
   path: "/compare",
 });
 
-export default function ComparePage() {
+export default function CompareIndexPage() {
   return (
     <>
-      <section className="pt-24 pb-20 md:pt-32 md:pb-24">
-        <Container>
-          <SectionHeading
-            level="h1"
-            eyebrow="Compare"
-            title="How Imagyn Reviews compares."
-            description="A factual, feature-by-feature look at Imagyn Reviews next to the other Shopify review apps merchants consider most often. Not a hit piece, just the real differences."
-          />
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Compare", href: "/compare" },
+        ]}
+        label="Compare"
+        title="How Imagyn compares, including where it doesn't win."
+        lede="Each comparison is read from the competitor's own public listing, dated, and lists the rows where they do more. Imagyn is newer; it is cheaper and does fewer things."
+        secondary={{ label: "Migration guides", href: "/migrate" }}
+      />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {COMPARISONS.map((comparison, index) => (
-            <Reveal key={comparison.slug} delayMs={index * 80}>
-              <LinkCard
-                headingLevel="h2"
-                href={`/compare/${comparison.slug}`}
-                title={`Imagyn Reviews vs ${comparison.name}`}
-                description={comparison.whatItIs}
-                ctaLabel="See the comparison"
-              />
-            </Reveal>
-          ))}
-        </Container>
-      </section>
+      <Block index="01" label="Comparisons" title="Pick the app you use now.">
+        <LinkIndex links={COMPARISONS.map((item) => ({ label: `Imagyn and ${item.name}`, href: `/compare/${item.slug}`, note: item.whatItIs }))} />
+      </Block>
 
-      <ClosingCTA title="See the difference on your own store." primaryLabel="Get Started Free" />
+      <Block index="02" label="What stays the same" title="Rules every comparison follows." tone="surface">
+        <Rows
+          columns={3}
+          items={[
+            { title: "Their own source", body: "Competitor facts come from their public Shopify App Store listing or pricing page, never a third-party roundup." },
+            { title: "Dated", body: "Every comparison says when it was read. Plans change; check theirs before deciding." },
+            { title: "Both directions", body: "Rows where the competitor does more are shown, and each page says who should stay where they are." },
+          ]}
+        />
+      </Block>
+
+      <CloseCta title="Try it next to the app you have." lede="Install the Free plan and import a copy of your reviews. Nothing changes on your store until you add a widget." />
     </>
   );
 }

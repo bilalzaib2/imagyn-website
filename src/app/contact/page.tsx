@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
-import { SectionHeading } from "@/components/SectionHeading";
 import { ContactForm } from "@/components/ContactForm";
-import { pageMetadata } from "@/lib/seo";
+import { PageHero } from "@/components/page/kit";
 import { siteConfig } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Get in touch with the Imagyn Reviews team.",
+  description: "Send the Imagyn Reviews team a message, or email support directly. A person reads every message and replies by email.",
   path: "/contact",
 });
 
@@ -15,20 +15,24 @@ export default function ContactPage() {
   const isEmailConfigured = Boolean(process.env.RESEND_API_KEY);
 
   return (
-    <section className="pt-24 pb-28 md:pt-32 md:pb-36">
-      <Container className="max-w-2xl">
-        <SectionHeading
-          level="h1"
-          eyebrow="Contact"
-          title="Let's talk."
-          description={`Have a question about Imagyn Reviews? Send us a message, or email us directly at ${siteConfig.supportEmail}.`}
-          align="left"
-        />
-
-        <div className="mt-12">
-          <ContactForm isEmailConfigured={isEmailConfigured} />
-        </div>
-      </Container>
-    </section>
+    <>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Contact", href: "/contact" },
+        ]}
+        label="Contact"
+        title="Send us a message."
+        lede={`A person reads every message and replies by email, usually within one business day. You can also write to ${siteConfig.supportEmail}.`}
+        primary={null}
+      />
+      <section className="border-t border-border pb-[var(--section-y)] pt-[var(--section-y-tight)]">
+        <Container>
+          <div className="max-w-2xl rounded-[20px] border border-border bg-surface p-6 md:p-10">
+            <ContactForm isEmailConfigured={isEmailConfigured} />
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

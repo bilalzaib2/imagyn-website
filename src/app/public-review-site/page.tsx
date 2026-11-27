@@ -1,93 +1,67 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/Container";
-import { Eyebrow } from "@/components/Section";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
-import { NumberedList } from "@/components/NumberedList";
-import { ClosingCTA } from "@/components/ClosingCTA";
-import { DistributionVisual } from "@/components/visuals/DistributionVisual";
+import { Block, CloseCta, LinkIndex, PageHero, Rows } from "@/components/page/kit";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Public Review Site",
+  title: "Public review site",
   description:
-    "A shareable, public review page for every product on your Shopify store, built from your real approved reviews, for an email signature, social bio or ad landing page.",
+    "A shareable, public page of your approved reviews for every product, always in sync with your storefront, for an email signature, a social profile or an ad landing page.",
   path: "/public-review-site",
 });
 
-const DETAILS = [
-  {
-    title: "A real page for every product",
-    description: "Every product with approved reviews gets its own public page, generated automatically, never hand built.",
-  },
-  {
-    title: "Always current",
-    description: "The same reviews your storefront widgets show. Approve, edit or remove a review, and the public page reflects it immediately.",
-  },
-  {
-    title: "Made to be shared",
-    description: "A clean, fast page built for a place your storefront theme cannot reach: an email signature, a social bio, or an ad landing page.",
-  },
-];
+// The app route reviews-site.$slug (services/reviewSite.server.ts), styled by Brand Studio's
+// public_review_site surface. Approved reviews also appear on this website's shopper-facing
+// Discover pages, which read the same public API.
 
 export default function PublicReviewSitePage() {
   return (
     <>
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-        <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <Eyebrow>Public Review Site</Eyebrow>
-            <h1 className="text-hero font-semibold leading-[1.08] tracking-[-0.035em] text-foreground">
-              Your reviews, off your storefront too.
-            </h1>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              A shareable, public page for every product, built from your real approved
-              reviews, for the places your storefront theme cannot reach.
-            </p>
-            <div className="mt-2 flex flex-wrap gap-4">
-              <Button href={siteConfig.appStoreUrl} size="lg">
-                Get Started
-              </Button>
-              <Button href="/integrations" variant="secondary" size="lg">
-                See integrations
-              </Button>
-            </div>
-          </div>
-          <Reveal>
-            <DistributionVisual />
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Features", href: "/features" },
+          { name: "Public review site", href: "/public-review-site" },
+        ]}
+        label="Public review site · Every plan"
+        title="Your reviews, off your storefront too."
+        lede="Every product with approved reviews gets a public page of its own, generated from the same reviews your widgets show. Share it anywhere a theme cannot reach."
+        secondary={{ label: "Browse reviews on Discover", href: "/discover" }}
+      />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="How it works" title="Generated from your real reviews, always current." align="left" />
-          <div className="mt-14">
-            <NumberedList items={DETAILS} />
-          </div>
-        </Container>
-      </section>
+      <Block index="01" label="How it works" title="Generated from your reviews, always current.">
+        <Rows
+          columns={3}
+          items={[
+            { title: "A page for every product", body: "Created automatically for each product with approved reviews. Nothing to build or maintain." },
+            { title: "Always in sync", body: "Approve, edit or remove a review and the public page reflects it, just as your widgets do." },
+            { title: "In your look", body: "Styled by Brand Studio, with its own look if you want one.", pro: true },
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Related</p>
-          <div className="flex flex-wrap gap-6">
-            <a href="/trust" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Trust & Certification →
-            </a>
-            <a href="/integrations" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Integrations →
-            </a>
-            <a href="/features" className="text-[15px] font-medium text-foreground hover:text-accent">
-              All features →
-            </a>
-          </div>
-        </Container>
-      </section>
+      <Block index="02" label="Where to share it" title="Anywhere a storefront theme cannot go." tone="surface">
+        <Rows
+          columns={3}
+          items={[
+            { title: "Email signatures", body: "A link to proof in every message your team sends." },
+            { title: "Social profiles", body: "One link in a bio that shows what customers actually said." },
+            { title: "Ad landing pages", body: "A clean page of real reviews for a campaign that needs one." },
+          ]}
+        />
+      </Block>
 
-      <ClosingCTA title="Give your reviews somewhere else to live." />
+      <Block index="03" label="Related" title="The other places your reviews reach.">
+        <LinkIndex
+          links={[
+            { label: "Integrations", href: "/integrations", note: "Google Shopping feed, JSON feed, structured data." },
+            { label: "Discover", href: "/discover", note: "Approved reviews, browsable by shoppers." },
+            { label: "Brand Studio", href: "/brand-studio", note: "Give the public site its own look.", pro: true },
+            { label: "Trust and certification", href: "/trust", note: "The same verified counts." },
+          ]}
+        />
+      </Block>
+
+      <CloseCta title="Give your reviews somewhere else to live." secondary={{ label: "See pricing", href: "/pricing" }} />
     </>
   );
 }

@@ -1,144 +1,86 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container } from "@/components/Container";
-import { Eyebrow } from "@/components/Section";
-import { Button } from "@/components/Button";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/Reveal";
-import { JsonLd } from "@/components/JsonLd";
-import { CollectionFlow } from "@/components/visuals/CollectionFlow";
-import { pageMetadata, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { siteConfig } from "@/lib/constants";
+import { Media } from "@/components/home/Media";
+import { Block, CloseCta, LinkIndex, PageHero, Questions, Rows } from "@/components/page/kit";
+import { pageMetadata } from "@/lib/seo";
+import { WidgetLab } from "@/widget-demo/WidgetLab";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Photo & Video Reviews",
+  title: "Photo and video reviews for Shopify",
   description:
-    "Collect photo and video reviews on your Shopify store, included on the Free plan, with a moderated media gallery on every product.",
+    "Collect customer photos and video with every review on the Free plan. Up to ten photos and one video per review, moderated like any review, shown inside the review and in a gallery on each product.",
   path: "/features/photo-video-reviews",
 });
 
-const FAQS = [
+// Limits from the app's app/services/reviewMedia.server.ts: MAX_IMAGES_PER_REVIEW 10 at 5 MB,
+// MAX_VIDEOS_PER_REVIEW 1 at 100 MB and 60 seconds. Collecting video is free on every plan
+// (permissions.ts canUseVideoReviews); only the dedicated carousel is Pro.
+
+const QUESTIONS = [
   {
-    q: "Are photo and video reviews included on the Free plan?",
-    a: "Yes. Both are included on the Free plan, with no separate charge or upgrade required to turn them on.",
+    q: "Are photo and video reviews on the Free plan?",
+    a: "Yes. Collecting photos and video, and showing them inside the Product Reviews widget, is included on every plan. Pro adds the Video Reviews Carousel, a dedicated row of customer video for the homepage or a product page.",
   },
   {
-    q: "Where do customer photos and videos show up?",
-    a: "In the Product Reviews Widget's media gallery on the product page, alongside the review they were submitted with, styled through Brand Studio like every other widget.",
+    q: "How much can a customer upload?",
+    a: "Up to ten photos of up to 5 MB each, and one video of up to 100 MB and 60 seconds, with each review.",
   },
   {
-    q: "Are photo and video reviews moderated the same way as text reviews?",
-    a: "Yes. They pass through the same moderation queue and rules as every other review, so a photo or video only publishes when it clears your own moderation settings.",
+    q: "Are photos and videos moderated?",
+    a: "Yes. They belong to the review they were submitted with, so they publish only when that review clears your moderation rules, and you can approve, hide or archive the review as a whole.",
+  },
+  {
+    q: "What happens to photos when I import from another app?",
+    a: "Photo links in your export are validated and kept with the imported review. Nothing is invented: a row without a photo imports without one.",
   },
 ];
 
-export default function PhotoVideoReviewsPage() {
+export default function PhotoVideoPage() {
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Features", path: "/features" },
-          { name: "Photo & Video Reviews", path: "/features/photo-video-reviews" },
-        ])}
+      <PageHero
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Features", href: "/features" },
+          { name: "Photo and video reviews", href: "/features/photo-video-reviews" },
+        ]}
+        label="Photo and video reviews · Every plan"
+        title="Let customers show it, not just say it."
+        lede="Customers attach photos or a short video on the same form they write the review on. The media sits under the words it belongs to, and every customer photo gathers in a gallery on the product."
+        secondary={{ label: "See the Video Reviews Carousel", href: "/widgets/video-reviews-carousel" }}
       />
-      <JsonLd data={faqJsonLd(FAQS)} />
 
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20">
-        <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-5">
-            <Eyebrow>Photo & Video Reviews</Eyebrow>
-            <h1 className="text-hero font-semibold leading-[1.08] tracking-[-0.035em] text-foreground">
-              Let customers show it, not just say it.
-            </h1>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              Star ratings and written reviews, plus real customer photos and video, submitted
-              directly on your storefront or through a review request sent after a real
-              purchase. Included on the Free plan, with a moderated media gallery on every
-              product.
-            </p>
-            <div className="mt-2 flex flex-wrap gap-4">
-              <Button href={siteConfig.appStoreUrl} size="lg">
-                Get Started Free
-              </Button>
-              <Button href="/widgets/product-reviews" variant="secondary" size="lg">
-                See the Product Reviews Widget
-              </Button>
-            </div>
-          </div>
-          <Reveal>
-            <CollectionFlow />
-          </Reveal>
-        </Container>
-      </section>
+      <Media index="01" />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <SectionHeading eyebrow="How it works" title="Part of the same review, not a separate system." align="left" />
-          <ul className="mt-10 flex max-w-2xl flex-col gap-4">
-            <li className="flex items-start gap-3 text-[15px] text-foreground">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-              Photo and video attach to a review a customer submits, either on your storefront or through a review request.
-            </li>
-            <li className="flex items-start gap-3 text-[15px] text-foreground">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-              Media appears in a moderated gallery on each product, alongside the review it belongs to.
-            </li>
-            <li className="flex items-start gap-3 text-[15px] text-foreground">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-              A review only publishes with its photo or video once it clears your moderation rules, the same as any other review.
-            </li>
-            <li className="flex items-start gap-3 text-[15px] text-foreground">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-              Switching from another platform? Photo links from your export are validated and referenced directly during import, never invented.
-            </li>
-          </ul>
-        </Container>
-      </section>
+      <Block index="02" label="How it works" title="Part of the review, not a separate system." tone="surface">
+        <Rows
+          columns={2}
+          items={[
+            { title: "Collected with the review", body: "On your storefront or from a review request. Up to ten photos and one video, up to 60 seconds." },
+            { title: "Moderated with the review", body: "Media publishes only when its review clears your rules. Hide or archive the review and its media goes with it." },
+            { title: "Shown in two places", body: "Under the review it belongs to, and in a customer photo gallery above the review list. Both open in a lightbox." },
+            { title: "Video in its own row", body: "On Pro, the Video Reviews Carousel shows vertical customer video, tap to play, one at a time, never autoplaying.", pro: true },
+          ]}
+        />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading eyebrow="Questions" title="Frequently asked questions" align="left" />
-          <div className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
-            {FAQS.map((item) => (
-              <div key={item.q} className="flex flex-col gap-2">
-                <h3 className="text-base font-semibold text-foreground">{item.q}</h3>
-                <p className="text-[15px] leading-relaxed text-muted-foreground">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <Block index="03" label="See it" title="Photos inside the review, on a real-looking store.">
+        <WidgetLab slug="product-reviews" initialStore="home" label="Product Reviews widget with customer photos on a sample store" />
+      </Block>
 
-      <section className="border-t border-border py-[var(--section-y-tight)]">
-        <Container className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">Related</p>
-          <div className="flex flex-wrap gap-6">
-            <Link href="/features/review-moderation" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Review Moderation →
-            </Link>
-            <Link href="/widgets/product-reviews" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Product Reviews Widget →
-            </Link>
-            <Link href="/pricing" className="text-[15px] font-medium text-foreground hover:text-accent">
-              Pricing →
-            </Link>
-          </div>
-        </Container>
-      </section>
+      <Questions items={QUESTIONS} index="04" />
 
-      <section className="border-t border-border py-[var(--section-y)]">
-        <Container>
-          <div className="flex flex-col items-center gap-6 rounded-[32px] bg-surface px-8 py-16 text-center shadow-soft md:px-16">
-            <h2 className="max-w-2xl text-section font-semibold leading-[1.1] tracking-[-0.035em] text-foreground">
-              Turn real customers into visual proof.
-            </h2>
-            <Button href={siteConfig.appStoreUrl} size="lg">
-              Get Started Free
-            </Button>
-          </div>
-        </Container>
-      </section>
+      <Block index="05" label="Related" title="Where customer media shows up next.">
+        <LinkIndex
+          links={[
+            { label: "Product Reviews widget", href: "/widgets/product-reviews", note: "The review list, with photos and video." },
+            { label: "Video Reviews Carousel", href: "/widgets/video-reviews-carousel", note: "Customer video in its own row.", pro: true },
+            { label: "Review Carousel", href: "/widgets/review-carousel", note: "Photo-led review cards for the homepage." },
+            { label: "Moderation", href: "/features/review-moderation", note: "The rules media passes through." },
+          ]}
+        />
+      </Block>
+
+      <CloseCta title="Turn customers into visual proof." secondary={{ label: "See pricing", href: "/pricing" }} />
     </>
   );
 }
