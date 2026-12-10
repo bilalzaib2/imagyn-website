@@ -22,16 +22,18 @@ export const WIDGET_SETTINGS: Record<string, { where: string; groups: SettingGro
     ],
   },
   "rating-badge": {
-    where: "A section block on the product template",
+    where: "A section block on the product template, styled from Widgets in the app",
     groups: [
+      { label: "Display", items: ["Review count on or off", "Write a review on or off", "Compact, standard or large", "Left, centre or right"] },
       { label: "Behaviour", items: ["Hide the badge, or show “No reviews yet”, when a product has no reviews"] },
       { label: "Appearance", items: ["Star colour", "Text colour"] },
     ],
   },
   "collection-rating-badges": {
-    where: "An app embed, switched on once for the whole theme",
+    where: "An app embed, switched on once for the whole theme, styled from Widgets in the app",
     groups: [
       { label: "Coverage", items: ["Collection pages", "Search results", "Featured collection sections", "Most related-product sections"] },
+      { label: "Display", items: ["Automatic alignment that follows the product card, or left, centre, right", "Compact, standard or large", "Review count on or off"] },
       { label: "Appearance", items: ["Star colour", "Text colour"] },
     ],
   },
@@ -68,20 +70,23 @@ export const WIDGET_SETTINGS: Record<string, { where: string; groups: SettingGro
     ],
   },
   "product-ai-summary": {
-    where: "A section block on the product template",
+    where: "A section block on the product template, styled from Widgets in the app",
     groups: [
-      { label: "Content", items: ["The summary generated for that product in the app", "Shows nothing until one has been generated"] },
+      { label: "Content", items: ["The summary generated for that product in the app", "“Loved” and “Could improve” lists from the same reviews, on or off", "Shows nothing until one has been generated"] },
+      { label: "Display", items: ["Heading on or off", "Centred or left-aligned"] },
     ],
   },
   "store-ai-summary": {
-    where: "A section block on any template",
+    where: "A section block on any template, styled from Widgets in the app",
     groups: [
-      { label: "Content", items: ["The store-wide summary generated in Settings", "No product to choose", "Shows nothing until one has been generated"] },
+      { label: "Content", items: ["The store-wide summary generated in Settings", "“Loved” and “Could improve” lists from the same reviews, on or off", "No product to choose", "Shows nothing until one has been generated"] },
+      { label: "Display", items: ["Heading on or off", "Centred or left-aligned"] },
     ],
   },
   "trust-badge": {
-    where: "A section block on any template",
+    where: "A section block on any template, styled from Widgets in the app",
     groups: [
+      { label: "Design", items: ["Compact pill, or the Verified Store seal", "The seal appears only while the store is certified; otherwise shoppers see the pill", "Seal colour, black by default"] },
       { label: "Badge", items: ["Outline or filled", "Compact, standard or large", "Filled or outline stars, and star colour", "Certified indicator on or off"] },
       { label: "Placement", items: ["Left, centre or right", "Spacing around the badge, 0 to 48px"] },
     ],

@@ -151,6 +151,7 @@ export const WIDGET_SURFACES: WidgetSurface[] = [
     capabilities: [
       "A rating built from verified-purchase reviews only",
       "A Certified mark that appears only while the criteria are met",
+      "An optional Verified Store seal, shown only while the store is certified",
       "A details panel shoppers can open and inspect",
       "Styled through Brand Studio, with its own per-surface override",
     ],

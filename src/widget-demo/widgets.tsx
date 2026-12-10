@@ -110,7 +110,7 @@ export function TrustBadge({ rating, verified }: { rating: string; verified: num
           <Stars rating={Number(rating)} />
         </span>
         <span className="imagyn-trust-badge__rating">{rating}</span>
-        <span className="imagyn-trust-badge__count">({verified} verified)</span>
+        <span className="imagyn-trust-badge__count">({verified} verified reviews)</span>
         <span className="imagyn-trust-badge__certified">
           <svg className="imagyn-trust-badge__certified-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path d="M10 1.5 12.2 6l5 .7-3.6 3.5.85 5-4.45-2.35L5.55 15.2l.85-5L2.8 6.7 7.8 6z" />
@@ -179,19 +179,25 @@ export function RatingSummary({
   histogram: [number, number, number, number, number];
   filled?: boolean;
 }) {
+  // reviews-widget.js's renderSummary: the Write a review trigger, the recommendation line,
+  // the rating headline and the star-labelled histogram. No "Verified" tag: the storefront
+  // never draws one here, and nothing it could verify would be true of the whole summary.
+  const counts = histogram;
+  const total = counts.reduce((sum, value) => sum + value, 0);
+  const recommend = total > 0 ? Math.round(((counts[0] + counts[1]) / total) * 100) : 0;
   return (
     <div className="imagyn-summary">
       <div className="imagyn-summary__quickbar">
-        <span className="imagyn-summary__quickbar-stars" aria-hidden="true">
-          <Stars rating={Number(average)} />
-        </span>
-        <span className="imagyn-summary__quickbar-rating">{average}</span>
-        <span className="imagyn-summary__quickbar-count">({count} reviews)</span>
-        <span className="imagyn-summary__quickbar-divider" />
-        <span className="imagyn-tag imagyn-tag--success">Verified</span>
         <span className="imagyn-summary__quickbar-write">Write a review</span>
       </div>
-      <Histogram counts={histogram} filled={filled} />
+      <p className="imagyn-summary__recommend">{recommend}% of customers recommend this product</p>
+      <div className="imagyn-summary__hero">
+        <div className="imagyn-summary__headline">
+          <span className="imagyn-summary__rating">{average}</span>
+          <span className="imagyn-summary__count">{count} reviews</span>
+        </div>
+        <Histogram counts={histogram} filled={filled} />
+      </div>
     </div>
   );
 }

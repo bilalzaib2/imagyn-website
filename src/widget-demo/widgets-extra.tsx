@@ -74,9 +74,6 @@ export function ReviewCarousel({
         </span>
         <span className="imagyn-carousel__summary-score">{average}</span>
         <span className="imagyn-carousel__summary-count">({count})</span>
-        <span className="imagyn-carousel__summary-badge">
-          <span className="imagyn-carousel__summary-badge-label">Verified</span>
-        </span>
       </div>
       <div className="imagyn-carousel__viewport">
         <ul className="imagyn-carousel__track">
