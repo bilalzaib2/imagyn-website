@@ -47,7 +47,7 @@ export const WIDGET_SETTINGS: Record<string, { where: string; groups: SettingGro
     ],
   },
   "video-reviews-carousel": {
-    where: "A section block on any template",
+    where: "A section block on any template; colours and card content set from Widgets in the app",
     groups: [
       { label: "Content", items: ["Heading and subheading", "Up to 24 videos", "Empty state: hide the section or show a message"] },
       { label: "Layout", items: ["2 to 5 cards on desktop, 1 to 4 on tablet, mobile with a peek of the next", "Full, wide or narrow width", "Corner radius, 0 to 28px"] },
@@ -56,14 +56,14 @@ export const WIDGET_SETTINGS: Record<string, { where: string; groups: SettingGro
     ],
   },
   "store-reviews": {
-    where: "A section block on any template",
+    where: "A section block on any template, styled from Widgets in the app",
     groups: [
       { label: "Content", items: ["Heading", "Overall rating", "Rating distribution", "Write a review button and its label", "AI summary"] },
       { label: "Layout", items: ["Compact, standard or large", "Maximum width, 480 to 1200px"] },
     ],
   },
   "floating-reviews": {
-    where: "An app embed, switched on once for the whole theme",
+    where: "An app embed, switched on once for the whole theme, styled from Widgets in the app",
     groups: [
       { label: "Tab", items: ["Right or left edge", "Vertical position, 10 to 90%", "Tab label"] },
       { label: "Drawer", items: ["Drawer heading", "Overall rating, review count, rating breakdown", "Verified Buyer badges, customer photos", "Write a review label", "Close when clicking outside"] },
