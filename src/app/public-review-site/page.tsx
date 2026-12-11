@@ -56,7 +56,7 @@ export default function PublicReviewSitePage() {
             { label: "Integrations", href: "/integrations", note: "Google Shopping feed, JSON feed, structured data." },
             { label: "Discover", href: "/discover", note: "Approved reviews, browsable by shoppers." },
             { label: "Brand Studio", href: "/brand-studio", note: "Give the public site its own look.", pro: true },
-            { label: "Trust and certification", href: "/trust", note: "The same verified counts." },
+            { label: "Imagyn Certified", href: "/trust", note: "The same verified counts." },
           ]}
         />
       </Block>

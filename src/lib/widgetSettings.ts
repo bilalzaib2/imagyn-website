@@ -86,7 +86,7 @@ export const WIDGET_SETTINGS: Record<string, { where: string; groups: SettingGro
   "trust-badge": {
     where: "A section block on any template, styled from Widgets in the app",
     groups: [
-      { label: "Design", items: ["Compact pill, or the Verified Store seal", "The seal appears only while the store is certified; otherwise shoppers see the pill", "Seal colour, black by default"] },
+      { label: "Design", items: ["Compact pill, or the Imagyn Certified seal", "The seal appears only while the store is certified; otherwise shoppers see the pill", "Seal colour, black by default"] },
       { label: "Badge", items: ["Outline or filled", "Compact, standard or large", "Filled or outline stars, and star colour", "Certified indicator on or off"] },
       { label: "Placement", items: ["Left, centre or right", "Spacing around the badge, 0 to 48px"] },
     ],

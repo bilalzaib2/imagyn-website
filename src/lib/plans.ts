@@ -14,7 +14,7 @@ export const FREE_FEATURES = [
   "Email Studio for every customer email",
   "Moderation rules and merchant replies",
   "Imports from Judge.me, Loox, Stamped, Ali Reviews or CSV",
-  "Verified Buyer badge and trust certification",
+  "Verified Buyer badge and Imagyn Certified",
   "Rewards, coupons and referrals",
   "Analytics and SEO structured data",
 ];

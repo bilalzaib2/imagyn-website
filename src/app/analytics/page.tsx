@@ -106,7 +106,7 @@ export default function AnalyticsPage() {
             { label: "Review requests", href: "/review-requests", note: "The requests behind completion and conversion." },
             { label: "Moderation", href: "/features/review-moderation", note: "What was held, and why." },
             { label: "AI summaries", href: "/ai", note: "What the reviews say, not just how many.", pro: true },
-            { label: "Trust and certification", href: "/trust", note: "Built on the same verified counts." },
+            { label: "Imagyn Certified", href: "/trust", note: "Built on the same verified counts." },
           ]}
         />
       </Block>

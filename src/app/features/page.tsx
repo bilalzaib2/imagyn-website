@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Features",
   description:
-    "Every Imagyn Reviews feature: review requests, photo and video reviews, moderation, ten widgets, Brand Studio, AI summaries, trust certification and imports.",
+    "Every Imagyn Reviews feature: review requests, photo and video reviews, moderation, ten widgets, Brand Studio, AI summaries, Imagyn Certified and imports.",
   path: "/features",
 });
 
@@ -46,7 +46,7 @@ const INDEX: { label: string; links: { label: string; href: string; note: string
   {
     label: "Trust and reach",
     links: [
-      { label: "Trust and certification", href: "/trust", note: "Verified Buyer marks and a badge that can be lost." },
+      { label: "Imagyn Certified", href: "/trust", note: "Verified Buyer marks and a badge that can be lost." },
       { label: "Integrations", href: "/integrations", note: "Google Shopping feed, Shopify Flow, structured data." },
     ],
   },
@@ -137,7 +137,7 @@ export default function FeaturesPage() {
               ]}
             />
             <ArrowLink href="/trust" className="mt-4 pl-9">
-              Trust and certification
+              Imagyn Certified
             </ArrowLink>
           </div>
           <Stage className="order-1 lg:order-2">

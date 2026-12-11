@@ -91,7 +91,7 @@ export default function ModerationPage() {
       <Block index="04" label="Related" title="What moderation feeds into.">
         <LinkIndex
           links={[
-            { label: "Trust and certification", href: "/trust", note: "Publishing what you collect is one of the four checks." },
+            { label: "Imagyn Certified", href: "/trust", note: "Publishing what you collect is one of the four checks." },
             { label: "AI summaries and replies", href: "/ai", note: "Draft replies and summaries from approved reviews.", pro: true },
             { label: "Photo and video reviews", href: "/features/photo-video-reviews", note: "Media is moderated with its review." },
             { label: "Analytics", href: "/analytics", note: "What was published, pending and not shown." },

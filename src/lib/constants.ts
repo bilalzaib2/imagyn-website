@@ -88,7 +88,7 @@ export const NAV_MENUS: NavMenu[] = [
         label: "Display and share",
         items: [
           { label: "Brand Studio", href: "/brand-studio", description: "Set your look once. Every widget follows it.", badge: "Pro" },
-          { label: "Trust and certification", href: "/trust", description: "A badge earned from checks that actually run." },
+          { label: "Imagyn Certified", href: "/trust", description: "A badge earned from checks that actually run." },
           { label: "Public review site", href: "/public-review-site", description: "A shareable page of your approved reviews." },
           { label: "Integrations", href: "/integrations", description: "Shopify Flow, Google Shopping feeds and structured data." },
         ],
@@ -261,7 +261,7 @@ export const FOOTER_COLUMNS: { title: string; links: NavItem[] }[] = [
       { label: "New stores", href: "/solutions/new-stores" },
       { label: "Growing stores", href: "/solutions/growing-stores" },
       { label: "Switching platforms", href: "/solutions/switching-platforms" },
-      { label: "Trust and certification", href: "/trust" },
+      { label: "Imagyn Certified", href: "/trust" },
       { label: "Public review site", href: "/public-review-site" },
       { label: "Integrations", href: "/integrations" },
     ],

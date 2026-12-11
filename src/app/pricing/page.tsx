@@ -69,7 +69,7 @@ const TABLE: { name: string; rows: { label: string; free: Cell; pro: Cell }[] }[
     name: "Trust and search",
     rows: [
       { label: "Verified Buyer badge", free: true, pro: true },
-      { label: "Trust certification", free: true, pro: true },
+      { label: "Imagyn Certified", free: true, pro: true },
       { label: "SEO structured data", free: true, pro: true },
       { label: "Google Shopping review feed", free: true, pro: true },
     ],

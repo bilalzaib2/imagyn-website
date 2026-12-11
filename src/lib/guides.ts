@@ -59,7 +59,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "how-verification-works",
     title: "How review verification actually works",
-    summary: "The difference between a Verified Buyer badge, Trust and Certification, and what an imported review can and cannot claim.",
+    summary: "The difference between a Verified Buyer badge, Imagyn Certified, and what an imported review can and cannot claim.",
     relatedHref: "/trust",
     relatedLabel: "Trust & Certification",
     sections: [
@@ -70,9 +70,9 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
-        heading: "Trust and Certification, separately",
+        heading: "Imagyn Certified, separately",
         body: [
-          "Trust and Certification is a different, store level signal: four independent checks (transparent review practices, payment and checkout availability, a transparent shipping and refund policy, and verified store history), calculated from your store's own real data on their own schedule.",
+          "Imagyn Certified is a different, store level signal: four requirements (transparent review practices, real completed orders, clear shipping and refund policies, and an established store), checked from your store's own data every day. It is Imagyn's own mark, not a certification by Shopify, a government or an independent consumer body.",
           "A store's certification status has no effect on whether an individual review shows a Verified Buyer badge, and the reverse is also true. The two systems are deliberately separate.",
         ],
       },

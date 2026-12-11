@@ -55,7 +55,7 @@ const STEPS = [
     body: "The Trust Badge shows your rating from verified purchases only, and opens to explain what it is built from. Certification is earned from four checks that run against your own store, and it is withdrawn if one stops passing.",
     points: ["Verified Buyer marks from real orders", "Certification that can be lost", "Structured data for search engines"],
     href: "/trust",
-    cta: "Trust and certification",
+    cta: "Imagyn Certified",
   },
 ] as const;
 
@@ -401,9 +401,9 @@ export function DisplayDemo() {
 // the thresholds it actually enforces (trustCertification.server.ts).
 const PILLARS = [
   { title: "Transparent review practices", detail: "At least 95% of verified reviews are published" },
-  { title: "Payment and checkout availability", detail: "A real order has completed through a working gateway" },
-  { title: "Transparent shipping and refund policy", detail: "Both policies state real terms and a timeframe" },
-  { title: "Verified store history", detail: "The store has been active for 90 days or more" },
+  { title: "Real completed orders", detail: "Real orders complete through checkout, Cash on Delivery included" },
+  { title: "Clear shipping and refund policies", detail: "Both policies state real terms and a timeframe" },
+  { title: "Established store", detail: "The store has been trading for 90 days or more" },
 ];
 
 export function TrustDemo() {

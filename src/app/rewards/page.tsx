@@ -69,7 +69,7 @@ export default function RewardsPage() {
           links={[
             { label: "Review requests", href: "/review-requests", note: "The email that brings the review in." },
             { label: "Photo and video reviews", href: "/features/photo-video-reviews", note: "Reward media, not ratings." },
-            { label: "Trust and certification", href: "/trust", note: "Why gating reviews is never offered." },
+            { label: "Imagyn Certified", href: "/trust", note: "Why gating reviews is never offered." },
             { label: "Pricing", href: "/pricing", note: "Rewards are on every plan." },
           ]}
         />

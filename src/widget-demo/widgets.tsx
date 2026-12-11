@@ -115,7 +115,7 @@ export function TrustBadge({ rating, verified }: { rating: string; verified: num
           <svg className="imagyn-trust-badge__certified-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path d="M10 1.5 12.2 6l5 .7-3.6 3.5.85 5-4.45-2.35L5.55 15.2l.85-5L2.8 6.7 7.8 6z" />
           </svg>
-          <span>Certified</span>
+          <span>Imagyn Certified</span>
         </span>
       </span>
     </span>
